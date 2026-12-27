@@ -1,0 +1,21 @@
+{
+ "approved_by": "Devin B. Royal",
+ "approved_on": "2026-11-24",
+ "currency": "usd",
+ "download": {
+  "amount": 3200,
+  "label": "$32 one-time",
+  "price": "price_1Ur8gCRaGs0uOYmYIspgF2pA",
+  "product": "prod_VgXMCRuwBrlXg4"
+ },
+ "hosting": {
+  "amount": 1900,
+  "label": "$19/mo",
+  "price": "price_1Ur8gDRaGs0uOYmYrUS0apKq",
+  "product": "prod_VgXMGX55eXTKV9",
+  "recurring_interval": "month"
+ },
+ "scope": "Per-API pricing applies ONLY to QUALIFIED distinct (v2) APIs in the v2_apis registry. Legacy scaffold catalog entries are not per-API purchasable.",
+ "stripe_account": "acct_1UdhL3RaGs0uOYmY",
+ "price_cut_2026_12_11": "35% cut: amounts/labels/price IDs updated to x0.65 prices per Devin directive"
+}

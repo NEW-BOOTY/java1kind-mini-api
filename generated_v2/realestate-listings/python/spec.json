@@ -1,0 +1,83 @@
+{
+  "description": "Property listings with a sales lifecycle and scheduled showings.",
+  "domain": "realestate",
+  "name": "Real Estate Listings API",
+  "resources": [
+    {
+      "fields": [
+        {
+          "name": "mls_number",
+          "required": true,
+          "type": "string",
+          "unique": true
+        },
+        {
+          "name": "address",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "min": 1,
+          "name": "price_cents",
+          "required": true,
+          "type": "integer"
+        },
+        {
+          "default": "active",
+          "enum": [
+            "active",
+            "pending",
+            "sold",
+            "withdrawn"
+          ],
+          "name": "status",
+          "type": "string"
+        }
+      ],
+      "name": "listing",
+      "plural": "listings",
+      "status_transitions": {
+        "allowed": {
+          "active": [
+            "pending",
+            "withdrawn"
+          ],
+          "pending": [
+            "sold",
+            "active",
+            "withdrawn"
+          ],
+          "sold": [],
+          "withdrawn": []
+        },
+        "field": "status"
+      }
+    },
+    {
+      "fields": [
+        {
+          "name": "listing_id",
+          "references": {
+            "resource": "listings"
+          },
+          "required": true,
+          "type": "integer"
+        },
+        {
+          "name": "agent",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "scheduled_at",
+          "required": true,
+          "type": "datetime"
+        }
+      ],
+      "name": "showing",
+      "plural": "showings"
+    }
+  ],
+  "slug": "realestate-listings",
+  "version": "1.0.0"
+}

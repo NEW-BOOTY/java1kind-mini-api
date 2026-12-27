@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live Engineering Lab — JAVA1KIND™ API-Mini</title>
+<meta name="description" content="Run genuine API-mini platform functionality in isolated demonstrations: generate an API, execute a qualified API in a disposable sandbox, verify an attestation, score a request with ThreatShield, and read qualification evidence.">
+<link rel="canonical" href="https://api-mini.java1kind.xyz/lab/">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<style>
+  :root{--bg:#05070f;--surface:#0d1120;--border:rgba(99,120,255,.18);--border-bright:rgba(99,120,255,.45);--ink:#e8eaf6;--muted:#7b8abf;--accent:#6378ff;--accent2:#a259ff;--cyan:#00e5ff;--green:#00e096;--red:#ff4d6d;--radius:14px;--glow:rgba(99,120,255,.35)}
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:-apple-system,"Segoe UI",system-ui,sans-serif;font-size:14px;line-height:1.6}
+  header{max-width:1100px;margin:0 auto;padding:28px 24px 8px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  .brand{font-weight:900;font-size:17px}
+  nav a{color:var(--muted);text-decoration:none;margin-left:16px;font-weight:700;font-size:13px}
+  nav a:hover{color:var(--ink)}
+  main{max-width:1100px;margin:0 auto;padding:16px 24px 70px}
+  h1{font-size:28px;font-weight:900;margin:10px 0 8px}
+  .lede{color:var(--muted);max-width:760px;margin-bottom:8px}
+  .note{font-size:12.5px;color:var(--muted);border:1px solid var(--border);border-radius:10px;padding:10px 14px;background:rgba(99,120,255,.05);margin:14px 0 22px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:860px){.grid{grid-template-columns:1fr}}
+  section.panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px}
+  section.panel h2{font-size:16px;font-weight:800;margin-bottom:6px}
+  section.panel p{color:var(--muted);font-size:13px;margin-bottom:12px}
+  label{display:block;font-size:12px;font-weight:700;color:var(--muted);margin:10px 0 4px}
+  input,select,textarea{width:100%;background:#0a0e1c;border:1px solid var(--border-bright);border-radius:9px;padding:9px 12px;font-size:13.5px;color:var(--ink);font-family:inherit}
+  textarea{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px}
+  button{margin-top:14px;padding:10px 18px;border:none;border-radius:9px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-weight:800;font-size:13.5px;cursor:pointer}
+  button:disabled{opacity:.5;cursor:wait}
+  pre{background:#070a16;border:1px solid var(--border);border-radius:10px;padding:12px;font-size:11.8px;line-height:1.5;overflow:auto;max-height:340px;white-space:pre-wrap;word-break:break-word;margin-top:12px;display:none}
+  .err{color:var(--red)}
+  footer{max-width:1100px;margin:0 auto;padding:0 24px 40px;color:var(--muted);font-size:12px}
+  footer a{color:var(--muted)}
+  :focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+  @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">JAVA1KIND™ API-Mini</div>
+  <nav aria-label="Main">
+    <a href="/">Home</a>
+    <a href="/marketplace/">Marketplace</a>
+    <a href="/status/">Platform Status</a>
+    <a href="/trust/">Trust Center</a>
+    <a href="/app/">Dashboard</a>
+  </nav>
+</header>
+<main>
+  <h1>Live Engineering Lab</h1>
+  <p class="lede">Every panel below runs the real platform — the same generator, the same
+  qualified APIs, the same ThreatShield detectors, the same attestation verifier that
+  customers use. Nothing here is a mock-up. Demonstrations run in disposable sandboxes
+  with temporary credentials and are rate-limited.</p>
+  <div class="note"><strong>Isolation:</strong> executions run in a fresh copy of the API with a
+  scrubbed environment (no outbound network, no service credentials) and are deleted when the
+  response returns. Generations are built in a temp directory, tested, and deleted.
+  Per-minute limits: score 10 · execute 4 · generate 2 · reads 30.</div>
+
+  <div class="grid">
+    <section class="panel" aria-labelledby="h-score">
+      <h2 id="h-score">1 · Security analysis — ThreatShield</h2>
+      <p>Submit a sample API request. The platform's three detectors (NLP, behavioral,
+      provenance) score it exactly as they score live gateway traffic.</p>
+      <label for="score-path">Request path</label>
+      <input id="score-path" value="/api/v1/invoices">
+      <label for="score-method">Method</label>
+      <select id="score-method"><option>GET</option><option>POST</option><option>PUT</option><option>DELETE</option></select>
+      <label for="score-body">Request body</label>
+      <textarea id="score-body" rows="3">list my invoices</textarea>
+      <button id="score-btn" type="button">Score this request</button>
+      <pre id="score-out" aria-live="polite"></pre>
+    </section>
+
+    <section class="panel" aria-labelledby="h-execute">
+      <h2 id="h-execute">2 · Execute a qualified API</h2>
+      <p>Pick one of the 25 qualified APIs. The lab boots it in a disposable sandbox and
+      performs a real list → create → list → fetch interaction against it.</p>
+      <label for="exec-slug">Qualified API</label>
+      <select id="exec-slug"></select>
+      <button id="exec-btn" type="button">Run in sandbox</button>
+      <pre id="exec-out" aria-live="polite"></pre>
+    </section>
+
+    <section class="panel" aria-labelledby="h-verify">
+      <h2 id="h-verify">3 · Verify an artifact</h2>
+      <p>Recomputes the delivery package checksum and verifies the qualification
+      attestation's HMAC-SHA256 signature with the platform's own verifier.</p>
+      <label for="verify-slug">Qualified API</label>
+      <select id="verify-slug"></select>
+      <button id="verify-btn" type="button">Verify</button>
+      <pre id="verify-out" aria-live="polite"></pre>
+    </section>
+
+    <section class="panel" aria-labelledby="h-evidence">
+      <h2 id="h-evidence">4 · Qualification evidence</h2>
+      <p>Reads the API's signed qualification attestation record live and summarizes the
+      evidence: unit tests, HTTP verification, digests, and the security disclaimer.</p>
+      <label for="ev-slug">Qualified API</label>
+      <select id="ev-slug"></select>
+      <button id="ev-btn" type="button">Read evidence</button>
+      <pre id="ev-out" aria-live="polite"></pre>
+    </section>
+
+    <section class="panel" aria-labelledby="h-generate" style="grid-column:1/-1">
+      <h2 id="h-generate">5 · Generate an API — Generator v2</h2>
+      <p>Describe a small API. The real Generator v2 builds the complete package
+      (application, tests, OpenAPI metadata, attestation placeholder, Docker files),
+      runs its generated test suite, and shows you the results. The package is a
+      demonstration and is deleted afterwards — it is not qualified or purchasable.</p>
+      <div class="grid">
+        <div>
+          <label for="gen-name">API name</label>
+          <input id="gen-name" value="Harbor Berth Registry">
+          <label for="gen-resource">Resource name (singular, lowercase)</label>
+          <input id="gen-resource" value="berth">
+          <label for="gen-domain">Domain</label>
+          <input id="gen-domain" value="maritime">
+        </div>
+        <div>
+          <label for="gen-fields">Fields — one per line: name:type (types: string, integer, number, boolean, date; append * for required)</label>
+          <textarea id="gen-fields" rows="6">berth_code:string*
+capacity_tons:integer*
+occupied:boolean</textarea>
+        </div>
+      </div>
+      <button id="gen-btn" type="button">Generate and test</button>
+      <pre id="gen-out" aria-live="polite"></pre>
+    </section>
+  </div>
+</main>
+<footer>
+  <p>Copyright © 2026 JAVA1KIND™. All Rights Reserved.
+  · Lab demonstrations use a dedicated demo context; no customer data is touched.
+  · Support: <a href="mailto:Java1kind@programmer.net">Java1kind@programmer.net</a></p>
+</footer>
+<script>
+const $ = id => document.getElementById(id);
+async function callJson(url, opts) {
+  const r = await fetch(url, opts);
+  const text = await r.text();
+  try { return { status: r.status, data: JSON.parse(text) }; }
+  catch { return { status: r.status, data: { raw: text.slice(0, 500) } }; }
+}
+function show(id, status, data) {
+  const el = $(id);
+  el.style.display = "block";
+  el.textContent = "HTTP " + status + "\n" + JSON.stringify(data, null, 2);
+}
+async function busy(btn, fn) {
+  btn.disabled = true; const t = btn.textContent; btn.textContent = "Working…";
+  try { await fn(); } finally { btn.disabled = false; btn.textContent = t; }
+}
+(async () => {
+  const { data } = await callJson("/lab/info");
+  const apis = (data && data.qualified_apis) || [];
+  for (const id of ["exec-slug", "verify-slug", "ev-slug"]) {
+    const sel = $(id);
+    sel.innerHTML = apis.map(a => `<option value="${a.slug}">${a.name} (${a.slug})</option>`).join("")
+      || "<option value=''>unavailable</option>";
+  }
+})();
+$("score-btn").addEventListener("click", () => busy($("score-btn"), async () => {
+  const { status, data } = await callJson("/lab/score", {
+    method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ path: $("score-path").value, method: $("score-method").value, body: $("score-body").value })
+  });
+  show("score-out", status, data);
+}));
+$("exec-btn").addEventListener("click", () => busy($("exec-btn"), async () => {
+  const { status, data } = await callJson("/lab/execute", {
+    method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ slug: $("exec-slug").value })
+  });
+  show("exec-out", status, data);
+}));
+$("verify-btn").addEventListener("click", () => busy($("verify-btn"), async () => {
+  const { status, data } = await callJson("/lab/verify/" + encodeURIComponent($("verify-slug").value));
+  show("verify-out", status, data);
+}));
+$("ev-btn").addEventListener("click", () => busy($("ev-btn"), async () => {
+  const { status, data } = await callJson("/lab/evidence/" + encodeURIComponent($("ev-slug").value));
+  show("ev-out", status, data);
+}));
+$("gen-btn").addEventListener("click", () => busy($("gen-btn"), async () => {
+  const fields = $("gen-fields").value.split("\n").map(s => s.trim()).filter(Boolean).map(line => {
+    const required = line.endsWith("*");
+    const [name, type] = line.replace(/\*$/, "").split(":");
+    return { name: (name || "").trim(), type: (type || "string").trim(), required };
+  });
+  const { status, data } = await callJson("/lab/generate", {
+    method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ name: $("gen-name").value, resource: $("gen-resource").value, domain: $("gen-domain").value, fields })
+  });
+  show("gen-out", status, data);
+}));
+</script>
+</body>
+</html>
+<!-- Copyright © 2026 JAVA1KIND™. All Rights Reserved. -->

@@ -1,0 +1,36 @@
+{
+  "folder": "library-catalog",
+  "source": "v2",
+  "language": "python",
+  "spec_hash": "a1d30e5c0e6716a314069619525a06e02d616516a82db7b085a8d39aaa0939da",
+  "tests_passed": "13 passed, 1 warning in 0.41s",
+  "qualification_state": "QUALIFIED",
+  "files": [
+    "attestation/20261124T031233Z-qual-library-catalog.json",
+    "python/Dockerfile",
+    "python/LICENSE",
+    "python/Makefile",
+    "python/Makefile.orig",
+    "python/README.md",
+    "python/app/__init__.py",
+    "python/app/db.py",
+    "python/app/main.py",
+    "python/app/security.py",
+    "python/attestation.json",
+    "python/docker-compose.yml",
+    "python/openapi.metadata.json",
+    "python/requirements.txt",
+    "python/royalty.yaml",
+    "python/spec.json",
+    "python/tests/test_main.py",
+    "qualification.json",
+    "spec.json",
+    "test-results.json"
+  ],
+  "attestation": {
+    "file": "attestation/20261124T031233Z-qual-library-catalog.json",
+    "sha256": "902118cb98290cf9d7c226ed83fc880b40b6728dc99c23b65145f437adbdb5fb",
+    "algorithm": "hmac-sha256",
+    "signature_status": "signed"
+  }
+}

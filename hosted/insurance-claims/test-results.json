@@ -1,0 +1,18 @@
+{
+  "slug": "insurance-claims",
+  "domain": "insurance",
+  "spec_hash": "386f232c5e050fe00bfe546b97dc81272219f0fc80bcc807a828e7b53c44dc11",
+  "gen_secs": 0.004,
+  "pytest_exit": 0,
+  "pytest_summary": "16 passed, 1 warning in 0.48s",
+  "test_secs": 0.94,
+  "smoke": {
+    "create": "PASS",
+    "read": "PASS",
+    "violation": "PASS (missing policy_number -> 422); auth-401 PASS",
+    "persistence": "PASS"
+  },
+  "smoke_ok": true,
+  "smoke_secs": 1.7,
+  "counted": true
+}

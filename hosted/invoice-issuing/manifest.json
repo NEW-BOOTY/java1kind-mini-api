@@ -1,0 +1,36 @@
+{
+  "folder": "invoice-issuing",
+  "source": "v2",
+  "language": "python",
+  "spec_hash": "e1f3fd6accb4ecf6762466e636fd57df3557e494e64a3b57d799109d43a937e5",
+  "tests_passed": "16 passed, 1 warning in 0.47s",
+  "qualification_state": "QUALIFIED",
+  "files": [
+    "attestation/20261124T031232Z-qual-invoice-issuing.json",
+    "python/Dockerfile",
+    "python/LICENSE",
+    "python/Makefile",
+    "python/Makefile.orig",
+    "python/README.md",
+    "python/app/__init__.py",
+    "python/app/db.py",
+    "python/app/main.py",
+    "python/app/security.py",
+    "python/attestation.json",
+    "python/docker-compose.yml",
+    "python/openapi.metadata.json",
+    "python/requirements.txt",
+    "python/royalty.yaml",
+    "python/spec.json",
+    "python/tests/test_main.py",
+    "qualification.json",
+    "spec.json",
+    "test-results.json"
+  ],
+  "attestation": {
+    "file": "attestation/20261124T031232Z-qual-invoice-issuing.json",
+    "sha256": "b995cfccfd7376deac5fc624be8cd4ae836d98210c2809f153d1f2a323990c44",
+    "algorithm": "hmac-sha256",
+    "signature_status": "signed"
+  }
+}

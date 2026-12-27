@@ -1,0 +1,15 @@
+{
+  "domain": "licensing",
+  "generator": "api-factory-v2/0.1.0",
+  "name": "Licensing Permits API",
+  "persistence": "sqlite",
+  "resources": [
+    "permits",
+    "inspections"
+  ],
+  "rules": 1,
+  "slug": "licensing-permits",
+  "spec_hash": "66c78b4d2a4e61b53b93cb7bdba6b6ab8b231387b6e9e203a16db0899ec839ec",
+  "title": "Licensing Permits API",
+  "version": "1.0.0"
+}

@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trust Center — JAVA1KIND™ API-Mini</title>
+<meta name="description" content="Evidence-backed information about API-Mini security architecture, data handling, cryptographic implementation, availability, and disclosure policies — including what the platform does not claim.">
+<link rel="canonical" href="https://api-mini.java1kind.xyz/trust/">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<style>
+  :root{--bg:#05070f;--surface:#0d1120;--border:rgba(99,120,255,.18);--border-bright:rgba(99,120,255,.45);--ink:#e8eaf6;--muted:#7b8abf;--accent:#6378ff;--accent2:#a259ff;--cyan:#00e5ff;--green:#00e096;--amber:#ffb020;--radius:14px}
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:-apple-system,"Segoe UI",system-ui,sans-serif;font-size:14.5px;line-height:1.65}
+  header,main,footer{max-width:960px;margin:0 auto;padding-left:24px;padding-right:24px}
+  header{padding-top:26px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  .brand{font-weight:900;font-size:17px}
+  nav a{color:var(--muted);text-decoration:none;margin-left:16px;font-weight:700;font-size:13px}
+  nav a:hover{color:var(--ink)}
+  main{padding-top:18px;padding-bottom:60px}
+  h1{font-size:27px;font-weight:900;margin:8px 0 6px}
+  h2{font-size:17px;font-weight:800;margin:30px 0 10px}
+  p{color:#c3cbe8;margin-bottom:10px}
+  ul{margin:6px 0 12px 20px;color:#c3cbe8}
+  .muted{color:var(--muted)} .small{font-size:12.5px}
+  .box{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px 20px;margin:14px 0}
+  .warn{border-color:rgba(255,176,32,.5);background:rgba(255,176,32,.05)}
+  code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;color:var(--cyan);word-break:break-all}
+  a{color:var(--cyan)}
+  footer{padding-bottom:36px;color:var(--muted);font-size:12px}
+  footer a{color:var(--muted)}
+  :focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+  @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">JAVA1KIND™ API-Mini</div>
+  <nav aria-label="Main">
+    <a href="/">Home</a><a href="/marketplace/">Marketplace</a><a href="/products/">Qualified APIs</a><a href="/lab/">Live Lab</a><a href="/status/">Status</a><a href="/app/">Dashboard</a>
+  </nav>
+</header>
+<main>
+  <h1>Trust Center</h1>
+  <p>This page states what the API-Mini platform actually does, with evidence — including
+  the limits. Where a capability is partial, simulated, or not yet independently audited,
+  it says so here first.</p>
+
+  <h2>Security architecture</h2>
+  <div class="box">
+    <ul>
+      <li><strong>Zero-trust gateway.</strong> Every API call is authenticated by an API key
+      (<code>fac_</code> customer keys are validated against the key store on every request;
+      revoked keys are rejected immediately). The tenant is derived from the key itself —
+      a caller cannot assert another tenant's identity.</li>
+      <li><strong>ThreatShield scoring.</strong> Requests are scored by three detectors
+      (NLP pattern analysis, behavioral analysis, provenance checks). High-scoring requests
+      are blocked at the gateway. Honest limit: if the scoring service is down, the gateway
+      fails open (requests are proxied unscored) to preserve availability.</li>
+      <li><strong>Passwords</strong> are hashed with scrypt. Session cookies are HttpOnly,
+      Secure, SameSite=Lax; only a SHA-256 hash of each session token is stored.</li>
+      <li><strong>Tenant isolation</strong> is enforced in every query (keys, usage,
+      entitlements, downloads are all tenant-scoped) and was verified end-to-end in the
+      2026-11-25 lifecycle qualification (Phase 3 report).</li>
+      <li><strong>Operator functions</strong> (factory generation/test/build actions) are
+      restricted to an operator key; customer keys receive 403 on those routes.</li>
+      <li><strong>Rate limiting:</strong> the gateway enforces a per-tenant request bucket;
+      the public Lab enforces stricter per-IP limits.</li>
+    </ul>
+  </div>
+
+  <h2>Cryptographic implementation — stated precisely</h2>
+  <div class="box">
+    <ul>
+      <li><strong>Attestations</strong> are HMAC-SHA256 signatures over a canonical JSON
+      payload, keyed by a locally held factory key. They prove the origin and integrity of
+      qualification evidence. They are <em>not</em> Ed25519 or ML-DSA signatures.</li>
+      <li><strong>Post-quantum:</strong> the platform's Kyber-1024 component is a
+      <em>simulated interface</em> used for architecture evaluation. It is <strong>not</strong>
+      a deployed NIST ML-KEM (FIPS 203) implementation, and no production traffic is
+      protected by post-quantum key exchange today.</li>
+      <li><strong>"Zero-knowledge":</strong> the identity proof mechanism is an HMAC
+      challenge–response protocol. It is not a zero-knowledge proof system (no ZK-SNARK /
+      ZK-STARK is deployed).</li>
+      <li><strong>Transport:</strong> TLS is provided by Cloudflare for public endpoints.</li>
+    </ul>
+  </div>
+  <div class="box warn">
+    <p><strong>Independent audit status.</strong> Cryptographic audit CRYPTO-AUDIT-2026-001
+    (2026-10-28) concluded <strong>NOT RECOMMENDED FOR SENSITIVE DATA</strong>. One finding
+    (CRYPTO-010, the proprietary Aura-7 cipher) remains open and no post-remediation
+    re-audit has been performed. Do not use this platform for regulated or highly
+    sensitive data until that changes; this page will be updated when a re-audit exists.</p>
+  </div>
+
+  <h2>Data handling &amp; privacy</h2>
+  <div class="box">
+    <ul>
+      <li>Account data: email address, scrypt password hash, tenant record.</li>
+      <li>Operational data: API keys (only SHA-256 hashes of customer keys are stored),
+      usage events (timestamp, subject, units), entitlements, and payment-event records
+      (Stripe event IDs for idempotency). Card data never touches this platform — Stripe
+      hosts checkout and stores payment instruments.</li>
+      <li>Data is stored in a PostgreSQL database on the platform's single host.
+      Customer data is not sold or shared with third parties for marketing.</li>
+      <li>There is currently <strong>no email verification, password reset, or MFA</strong>.
+      Protect your account password accordingly; account recovery is manual via support.</li>
+    </ul>
+    <p class="small muted">Full draft policy: <a href="/trust/privacy-draft.html">Privacy Policy (DRAFT — pending legal review)</a>.</p>
+  </div>
+
+  <h2>Software supply chain</h2>
+  <div class="box">
+    <ul>
+      <li>Every qualified API package carries a dependency digest and source digest inside
+      its signed qualification attestation, plus SBOM/attestation material in the delivery
+      package.</li>
+      <li>Package integrity is verifiable: each product page publishes the package SHA-256,
+      and the <a href="/lab/">Live Lab</a> recomputes it and verifies the attestation
+      signature on request.</li>
+      <li>The platform's own services are standard-library Python (customers/gateway)
+      and a pinned runner virtualenv for hosted APIs, minimizing third-party surface.</li>
+    </ul>
+  </div>
+
+  <h2>Compliance evidence capability</h2>
+  <div class="box">
+    <p>The platform generates <em>evidence</em> — signed qualification records, audit-chain
+    entries, and compliance-structured exports of its own verification results. This is
+    evidence <em>about the platform's own testing</em>. API-Mini is <strong>not</strong>
+    certified to GDPR, HIPAA, SOC 2, or FedRAMP, and its exports are not a substitute for
+    an independent auditor's assessment of your organization.</p>
+  </div>
+
+  <h2>Availability &amp; operations</h2>
+  <div class="box">
+    <ul>
+      <li>Live service state: <a href="/status/">Platform Status</a> (backend-derived,
+      timestamped).</li>
+      <li>Services run under systemd with watchdog supervision: failed services are
+      restarted automatically, and the full stack self-restores after host replacement.</li>
+      <li>Honest limit: the platform runs on a single host. A hard host outage takes the
+      platform down until restoration; there is no multi-region failover.</li>
+    </ul>
+  </div>
+
+  <h2>Backup &amp; disaster recovery</h2>
+  <div class="box">
+    <p>A portable recovery archive of the complete platform (frontend, backend services,
+    database schema, deployment and restoration procedures) is maintained and its
+    restoration is test-verified. Secrets are never included in ordinary archives; they
+    are restored separately from the owner's credential store.</p>
+  </div>
+
+  <h2>Incident reporting &amp; vulnerability disclosure</h2>
+  <div class="box">
+    <p>Report security issues to <a href="mailto:Java1kind@programmer.net">Java1kind@programmer.net</a>
+    with the subject line "SECURITY". Please give us a reasonable opportunity to remediate
+    before public disclosure (90 days is customary). We do not operate a paid bug bounty.
+    Suspected account compromise or a platform incident can be reported to the same address.</p>
+  </div>
+
+  <h2>Release history</h2>
+  <div class="box">
+    <ul>
+      <li>2026-10-28 — FINAL_PRODUCTION_QUALIFICATION v1.5.0: 622 tests, 619 passed, 3 skipped.</li>
+      <li>2026-11-24 — SaaS launch: customer accounts, gateway key validation and metering,
+      entitlements, per-API pricing ($32 download / $19/mo hosted) for the 25 qualified APIs;
+      PostgreSQL cutover for the factory store.</li>
+      <li>2026-11-25 — Live operational metrics, Live Engineering Lab, Trust Center,
+      per-API product pages (this qualification program).</li>
+    </ul>
+  </div>
+
+  <h2>Licensing &amp; support</h2>
+  <div class="box">
+    <p>Qualified APIs are licensed per the terms delivered with each package and summarized
+    on the <a href="/pricing/">pricing page</a>. Platform intellectual property is owned by
+    JAVA1KIND™. Support is provided by email at
+    <a href="mailto:Java1kind@programmer.net">Java1kind@programmer.net</a>.</p>
+    <p class="small muted">Draft legal documents (pending owner and legal review, not yet
+    in force): <a href="/trust/terms-draft.html">Terms of Service — DRAFT</a> ·
+    <a href="/trust/privacy-draft.html">Privacy Policy — DRAFT</a>.</p>
+  </div>
+</main>
+<footer>
+  <p>Copyright © 2026 JAVA1KIND™. All Rights Reserved.</p>
+</footer>
+</body>
+</html>
+<!-- Copyright © 2026 JAVA1KIND™. All Rights Reserved. -->

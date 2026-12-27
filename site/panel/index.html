@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Operator Control Panel — JAVA1KIND™ API-mini</title>
+<meta name="description" content="The JAVA1KIND operator control panel: what it does, where it runs, and its verified current state.">
+<link rel="canonical" href="https://api-mini.java1kind.xyz/panel/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JAVA1KIND™">
+<meta property="og:title" content="Operator Control Panel — JAVA1KIND™ API-mini">
+<meta property="og:description" content="The JAVA1KIND operator control panel: what it does, where it runs, and its verified current state.">
+<meta property="og:url" content="https://api-mini.java1kind.xyz/panel/">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<style>
+:root{--bg:#05070f;--surface:#0d1120;--surface2:#121828;--border:rgba(99,120,255,.18);--border-bright:rgba(99,120,255,.45);--ink:#e8eaf6;--muted:#7b8abf;--accent:#6378ff;--accent2:#a259ff;--cyan:#00e5ff;--green:#00e096;--warn:#ff9d00;--red:#ff4f7b;--radius:14px}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,"Segoe UI",system-ui,sans-serif;font-size:15px;line-height:1.65}
+a{color:var(--accent)}a:hover{color:var(--cyan)}
+nav{position:sticky;top:0;z-index:50;background:rgba(5,7,15,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);padding:14px 24px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+nav .brand{font-weight:800;color:var(--ink);text-decoration:none;font-size:16px;margin-right:8px}
+nav a.nl{color:var(--muted);text-decoration:none;font-size:13.5px;padding:6px 10px;border-radius:8px}
+nav a.nl:hover{color:var(--ink);background:rgba(99,120,255,.1)}
+main{max-width:1080px;margin:0 auto;padding:44px 24px 60px}
+h1{font-size:32px;line-height:1.25;margin-bottom:12px}
+h2{font-size:21px;margin:34px 0 12px;color:var(--ink)}
+h3{font-size:16px;margin:20px 0 8px}
+p.lede{color:var(--muted);font-size:16.5px;max-width:760px}
+p,li{color:#c6cdea} .muted{color:var(--muted)} .small{font-size:13px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px 22px;margin:14px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin:14px 0}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:11.5px;font-weight:700;letter-spacing:.3px}
+.pill.ok{background:rgba(0,224,150,.14);color:var(--green)} .pill.warn{background:rgba(255,157,0,.14);color:var(--warn)}
+.pill.bad{background:rgba(255,79,123,.14);color:var(--red)} .pill.info{background:rgba(0,229,255,.12);color:var(--cyan)}
+.pill.mut{background:rgba(123,138,191,.15);color:var(--muted)}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13.5px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--border);vertical-align:top}
+th{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.5px}
+pre{background:#070a16;border:1px solid var(--border);border-radius:10px;padding:14px;overflow-x:auto;font-size:12.5px;color:#a9f0d1;white-space:pre-wrap;word-break:break-word}
+code{font-family:ui-monospace,Menlo,Consolas,monospace}
+button{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border:0;border-radius:10px;padding:9px 16px;font-weight:700;cursor:pointer;font-size:13.5px}
+button.sec{background:var(--surface2);color:var(--ink);border:1px solid var(--border-bright)}
+textarea{width:100%;background:#070a16;color:var(--ink);border:1px solid var(--border);border-radius:10px;padding:12px;font-family:ui-monospace,Menlo,monospace;font-size:13px;min-height:84px}
+footer{border-top:1px solid var(--border);padding:22px 24px;text-align:center;color:var(--muted);font-size:13px}
+.kpi{display:flex;gap:14px;flex-wrap:wrap;margin:18px 0}
+.kpi .k{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px 18px;min-width:150px}
+.kpi .k .v{font-size:24px;font-weight:800}.kpi .k .l{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.5px}
+</style>
+</head>
+<body>
+<nav>
+  <a class="brand" href="/">JAVA1KIND™ API-mini</a>
+  <a class="nl" href="/auth/login">Sign in</a>
+  <a class="nl" href="/app/">Dashboard</a>
+  <a class="nl" href="/marketplace/">Marketplace</a>
+  <a class="nl" href="/platform/">Platform</a>
+  <a class="nl" href="/gateway/">Live Gateway</a>
+  <a class="nl" href="/evidence/">Evidence</a>
+  <a class="nl" href="/panel/">Control Panel</a>
+  <a class="nl" href="/pricing/">Pricing</a>
+  <a class="nl" href="/customer/">Customer</a>
+</nav>
+<main>
+<h1>Operator control panel</h1>
+<p class="lede">The panel is the operator's single control surface for the whole platform — a Python stdlib web app (<code>services/control_panel/panel.py</code>, port 8099, localhost on the operator's machine) exposed to the owner through a Cloudflare Tunnel at <a href="https://panel.java1kind.xyz">panel.java1kind.xyz</a>. It is key-authenticated and fails closed without its key. The password is intentionally not published here.</p>
+<div class="card"><h3>Verified state — 2026-11-23</h3>
+<ul>
+<li><b>Reachable:</b> GET https://panel.java1kind.xyz/ returned 200 today; the served page is byte-identical to the drive source (key-normalised), and the login endpoint accepts the panel's injected key (200) while rejecting a wrong key (401).</li>
+<li><b>Login-screen bug — root cause found:</b> the panel's own Content-Security-Policy (<code>default-src 'self'</code>, no inline-script allowance) blocks the page's <i>inline</i> client script, so the browser never runs the boot code. It was not a server bug and not Cloudflare caching (the live response is CF-Cache-Status: DYNAMIC, and panel responses are no-store).</li>
+<li><b>Fix prepared:</b> the client logic now loads as an external script and boots inside DOMContentLoaded; verified against the panel's own test suite on a sandbox copy. The fix is awaiting the owner's one-tap Bridge write-back approval before it reaches the drive copy — until then the live panel still shows the bug.</li>
+<li>Cloudflare cache for panel.java1kind.xyz was purged on 2026-11-23 as part of the fix process.</li>
+</ul></div>
+<h2>The 8 tabs</h2>
+<div class="grid"><div class='card'><h3>1 · Platform lifecycle</h3><p>Start / stop / restart / heal / status for all platform services, brokered through the supervisor script.</p></div><div class='card'><h3>2 · API generation + qualification</h3><p>Triggers API design and engineering scripts and the qualification worker; streams progress live over SSE.</p></div><div class='card'><h3>3 · Gateway + ThreatShield demo</h3><p>Sends live requests through the gateway — benign, SQL-injection and XSS samples — and shows verdicts, ThreatShield scores and the gateway audit chain.</p></div><div class='card'><h3>4 · Royalty SDK — Node.js</h3><p>Runs generate-proof and validation flows and displays the resulting token output.</p></div><div class='card'><h3>5 · Royalty SDK — Python</h3><p>Runs the full Sovereign.enforce() pipeline demo: proof tokens, AES field encryption, KEM key agreement, audit-chain verification.</p></div><div class='card'><h3>6 · Proof panel</h3><p>Pulls the platform's real numbers: test totals, qualification attestations, audit-chain entries, ThreatShield detection stats.</p></div><div class='card'><h3>7 · Customer delivery guide</h3><p>The full customer workflow from API request to delivered, qualified API package.</p></div><div class='card'><h3>8 · Audit log</h3><p>A tamper-evident, SHA-256-chained log of every panel action; integrity is verified on read.</p></div></div>
+</main>
+<footer>Copyright © 2026 JAVA1KIND™. All Rights Reserved.<br><span class="small"></span></footer>
+</body>
+</html>

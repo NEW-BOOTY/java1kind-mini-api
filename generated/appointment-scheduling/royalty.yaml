@@ -1,0 +1,6 @@
+# Copyright © 2026 Devin B. Royal. All Rights Reserved.
+api: appointment-scheduling
+domain: healthcare
+spec_hash: 41c6ae41401906e600e2d6768b76de2fa7fafee4723785556162a7474c33e655
+generator: api-factory-v2/0.1.0
+royalty_model: platform-standard

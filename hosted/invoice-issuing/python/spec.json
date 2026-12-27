@@ -1,0 +1,92 @@
+{
+  "description": "Invoices whose total is the computed sum of their lines, with a payment lifecycle.",
+  "domain": "invoicing",
+  "name": "Invoice Issuing API",
+  "resources": [
+    {
+      "fields": [
+        {
+          "name": "invoice_number",
+          "required": true,
+          "type": "string",
+          "unique": true
+        },
+        {
+          "name": "customer",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "default": "draft",
+          "enum": [
+            "draft",
+            "sent",
+            "paid",
+            "void"
+          ],
+          "name": "status",
+          "type": "string"
+        },
+        {
+          "name": "issued_on",
+          "required": true,
+          "type": "date"
+        },
+        {
+          "computed": {
+            "aggregate": "sum",
+            "field": "amount_cents",
+            "fk": "invoice_id",
+            "resource": "invoice_lines"
+          },
+          "name": "total_cents",
+          "type": "integer"
+        }
+      ],
+      "name": "invoice",
+      "plural": "invoices",
+      "status_transitions": {
+        "allowed": {
+          "draft": [
+            "sent",
+            "void"
+          ],
+          "paid": [],
+          "sent": [
+            "paid",
+            "void"
+          ],
+          "void": []
+        },
+        "field": "status"
+      }
+    },
+    {
+      "fields": [
+        {
+          "name": "invoice_id",
+          "references": {
+            "resource": "invoices"
+          },
+          "required": true,
+          "type": "integer"
+        },
+        {
+          "name": "description",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "min": 0,
+          "name": "amount_cents",
+          "required": true,
+          "type": "integer"
+        }
+      ],
+      "name": "invoice_line",
+      "plural": "invoice_lines"
+    }
+  ],
+  "slug": "invoice-issuing",
+  "version": "1.0.0"
+}

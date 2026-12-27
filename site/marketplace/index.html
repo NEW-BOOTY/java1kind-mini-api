@@ -1,0 +1,477 @@
+<!--
+  JAVA1KIND™ Marketplace — Futuristic v2.0
+  Copyright © 2026 JAVA1KIND™. All Rights Reserved.
+-->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Marketplace — JAVA1KIND™</title>
+  <meta name="description" content="Browse the JAVA1KIND™ marketplace: sovereign API security, compliance, automation, privacy, analytics, and algorithm products — plus 9,702 factory-generated APIs.">
+  <link rel="canonical" href="https://api-mini.java1kind.xyz/marketplace/">
+  <meta name="theme-color" content="#05070f">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="JAVA1KIND™">
+  <meta property="og:title" content="Marketplace — JAVA1KIND™">
+  <meta property="og:description" content="Browse the JAVA1KIND™ marketplace: sovereign API security, compliance, automation, privacy, analytics, and algorithm products — plus 9,702 factory-generated APIs.">
+  <meta property="og:url" content="https://api-mini.java1kind.xyz/marketplace/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Marketplace — JAVA1KIND™">
+  <meta name="twitter:description" content="Browse the JAVA1KIND™ marketplace: sovereign API security, compliance, automation, privacy, analytics, and algorithm products — plus 9,702 factory-generated APIs.">
+  <meta name="robots" content="index,follow">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <style>
+    :root {
+      --bg:#05070f; --surface:#0d1120; --border:rgba(99,120,255,.18);
+      --border-bright:rgba(99,120,255,.45); --ink:#e8eaf6; --muted:#7b8abf;
+      --accent:#6378ff; --accent2:#a259ff; --cyan:#00e5ff; --green:#00e096;
+      --radius:14px; --transition:.22s cubic-bezier(.4,0,.2,1);
+      --glow:rgba(99,120,255,.35);
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+    html{scroll-behavior:smooth;}
+    body{background:var(--bg);color:var(--ink);font-family:-apple-system,"Segoe UI",system-ui,sans-serif;font-size:14px;line-height:1.6;overflow-x:hidden;}
+    #bg-canvas{position:fixed;inset:0;z-index:0;pointer-events:none;}
+
+    /* TOOLTIP */
+    .tip-host{position:relative;}
+    .tooltip{position:absolute;bottom:calc(100% + 10px);left:50%;transform:translateX(-50%) translateY(6px) scale(.94);background:linear-gradient(135deg,#1a2040,#0d1428);border:1px solid var(--border-bright);border-radius:12px;padding:11px 14px;min-width:210px;max-width:270px;pointer-events:none;opacity:0;transition:opacity .18s ease,transform .18s ease;z-index:9999;box-shadow:0 8px 32px rgba(0,0,0,.6);}
+    .tooltip::after{content:'';position:absolute;top:100%;left:50%;transform:translateX(-50%);border:7px solid transparent;border-top-color:var(--border-bright);}
+    .tooltip-title{font-size:11px;font-weight:800;color:var(--cyan);text-transform:uppercase;letter-spacing:.6px;margin-bottom:4px;}
+    .tooltip-body{font-size:12px;color:#b0bcd8;line-height:1.5;}
+    .tooltip-action{margin-top:6px;font-size:11px;color:var(--accent);font-weight:700;}
+    .tip-host:hover .tooltip,.tip-host:focus-within .tooltip{opacity:1;transform:translateX(-50%) translateY(0) scale(1);}
+    .tooltip.down{bottom:auto;top:calc(100% + 10px);transform:translateX(-50%) translateY(-6px) scale(.94);}
+    .tooltip.down::after{top:auto;bottom:100%;border-top-color:transparent;border-bottom-color:var(--border-bright);}
+    .tip-host:hover .tooltip.down,.tip-host:focus-within .tooltip.down{transform:translateX(-50%) translateY(0) scale(1);}
+
+    /* NAV */
+    header{position:sticky;top:0;z-index:200;height:60px;display:flex;align-items:center;justify-content:space-between;padding:0 32px;background:rgba(5,7,15,.9);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);}
+    .brand{font-size:17px;font-weight:900;background:linear-gradient(90deg,#fff,var(--accent) 60%,var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+    .header-right{display:flex;gap:8px;align-items:center;}
+    .btn{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:8px;font-weight:700;font-size:13px;cursor:pointer;text-decoration:none;transition:var(--transition);border:none;}
+    .btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;box-shadow:0 4px 16px var(--glow);}
+    .btn-primary:hover{box-shadow:0 6px 28px var(--glow);transform:translateY(-1px);}
+    .btn-outline{background:rgba(99,120,255,.08);color:var(--ink);border:1px solid var(--border-bright);}
+    .btn-outline:hover{background:rgba(99,120,255,.15);}
+    .btn-sm{padding:6px 12px;font-size:12px;}
+
+    /* HERO */
+    .hero{position:relative;z-index:1;text-align:center;padding:52px 24px 36px;}
+    .hero h1{font-size:clamp(26px,4vw,40px);font-weight:900;margin-bottom:10px;}
+    .hero h1 .grad{background:linear-gradient(135deg,var(--cyan),var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+    .hero p{color:var(--muted);max-width:520px;margin:0 auto 24px;}
+    .search-row{display:flex;gap:10px;max-width:480px;margin:0 auto;}
+    .search-row input{flex:1;background:var(--surface);border:1px solid var(--border-bright);border-radius:9px;padding:11px 16px;font-size:14px;color:var(--ink);}
+    .search-row input::placeholder{color:var(--muted);}
+    .search-row input:focus{outline:2px solid var(--accent);border-color:transparent;}
+
+    /* FILTERS */
+    .filters{position:relative;z-index:1;max-width:1100px;margin:0 auto 24px;padding:0 24px;display:flex;gap:8px;flex-wrap:wrap;}
+    .filter-btn{padding:7px 16px;border:1px solid var(--border);border-radius:20px;font-size:12px;font-weight:700;background:var(--surface);cursor:pointer;color:var(--muted);transition:var(--transition);}
+    .filter-btn:hover{border-color:var(--border-bright);color:var(--ink);}
+    .filter-btn.active{background:linear-gradient(135deg,var(--accent),var(--accent2));border-color:transparent;color:#fff;box-shadow:0 0 16px var(--glow);}
+
+    /* GRID */
+    .grid{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:0 24px 80px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+
+    /* CARD */
+    .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:22px;display:flex;flex-direction:column;transition:var(--transition);position:relative;overflow:hidden;}
+    .card::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 0%,rgba(99,120,255,.06),transparent 70%);opacity:0;transition:opacity var(--transition);pointer-events:none;}
+    .card:hover{border-color:var(--border-bright);box-shadow:0 12px 40px rgba(0,0,0,.5),0 0 24px var(--glow);transform:translateY(-5px);}
+    .card:hover::before{opacity:1;}
+    .card-category{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;padding:3px 10px;border-radius:5px;display:inline-block;margin-bottom:12px;}
+    .cat-security  {background:rgba(255,79,123,.12);color:#ff6b9d;}
+    .cat-compliance{background:rgba(162,89,255,.15);color:#c084fc;}
+    .cat-automation{background:rgba(99,120,255,.15);color:#818cf8;}
+    .cat-privacy   {background:rgba(0,224,150,.12);color:#34d399;}
+    .cat-analytics {background:rgba(255,157,0,.12);color:#fbbf24;}
+    .cat-algorithm {background:rgba(0,229,255,.1);color:#22d3ee;}
+    .card h2{font-size:15px;font-weight:800;margin-bottom:6px;color:var(--ink);}
+    .card .tagline{color:var(--muted);font-size:13px;margin-bottom:12px;}
+    .benefit-line{display:flex;align-items:flex-start;gap:7px;font-size:12.5px;color:#b0bcd8;margin-bottom:5px;}
+    .benefit-line .check{color:var(--green);flex-shrink:0;}
+    .card-footer{margin-top:auto;padding-top:14px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+    .price{font-size:13px;font-weight:800;color:var(--ink);}
+    .price small{font-size:11px;font-weight:400;color:var(--muted);}
+    .badge{display:inline-block;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:700;}
+    .badge-green{background:rgba(0,224,150,.12);color:var(--green);}
+    .badge-blue {background:rgba(99,120,255,.15);color:#818cf8;}
+    .empty{position:relative;z-index:1;text-align:center;padding:60px 24px;color:var(--muted);}
+
+    /* FACTORY CATALOG */
+    .catalog{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:0 24px 80px;}
+    .catalog-head h2{font-size:22px;font-weight:900;margin-bottom:6px;}
+    .catalog-head p{color:var(--muted);max-width:760px;margin-bottom:6px;}
+    .catalog-note{font-size:12px;color:var(--muted);border:1px solid var(--border);border-radius:10px;padding:10px 14px;margin:12px 0 18px;background:rgba(99,120,255,.05);}
+    .catalog-note b{color:var(--ink);}
+    .catalog-controls{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;}
+    .catalog-controls input,.catalog-controls select{background:var(--surface);border:1px solid var(--border-bright);border-radius:9px;padding:10px 14px;font-size:14px;color:var(--ink);}
+    .catalog-controls input{flex:1;min-width:220px;}
+    .catalog-controls input:focus,.catalog-controls select:focus{outline:2px solid var(--accent);border-color:transparent;}
+    .catalog-count{font-size:13px;color:var(--muted);margin-bottom:12px;}
+    .catalog-list{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+    .api-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px;display:flex;flex-direction:column;gap:6px;}
+    .api-card:hover{border-color:var(--border-bright);}
+    .api-card h3{font-size:14px;font-weight:800;line-height:1.35;}
+    .api-card .slug{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;color:var(--muted);word-break:break-all;}
+    .api-card .desc{font-size:12.5px;color:#b0bcd8;}
+    .api-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px;}
+    .pager{display:flex;gap:8px;align-items:center;justify-content:center;margin-top:20px;flex-wrap:wrap;}
+    .pager button{padding:7px 14px;border:1px solid var(--border-bright);border-radius:8px;background:var(--surface);color:var(--ink);font-weight:700;cursor:pointer;font-size:13px;}
+    .pager button:disabled{opacity:.4;cursor:default;}
+    .pager span{font-size:13px;color:var(--muted);}
+    dialog{background:var(--surface);color:var(--ink);border:1px solid var(--border-bright);border-radius:14px;padding:24px;max-width:560px;width:calc(100% - 48px);}
+    dialog::backdrop{background:rgba(0,0,0,.7);}
+    dialog h3{font-size:17px;margin-bottom:8px;}
+    dialog p{font-size:13.5px;color:#b0bcd8;margin-bottom:10px;}
+    dialog code{font-size:12px;word-break:break-all;color:var(--cyan);}
+    @media(max-width:860px){.catalog-list{grid-template-columns:1fr;}}
+    footer{position:relative;z-index:1;text-align:center;padding:24px;color:var(--muted);font-size:12px;border-top:1px solid var(--border);}
+    footer a{color:var(--muted);text-decoration:none;}
+    footer a:hover{color:var(--ink);}
+    @media(max-width:860px){.grid{grid-template-columns:1fr;}.search-row{flex-direction:column;}}
+  </style>
+</head>
+<body>
+<canvas id="bg-canvas"></canvas>
+
+<header>
+  <div class="brand">JAVA1KIND™ Marketplace</div>
+  <div class="header-right">
+    <a href="/auth/login" class="btn btn-outline btn-sm">Sign in</a>
+    <a href="/app/" class="btn btn-primary btn-sm">Dashboard</a>
+    <a href="../index.html" class="btn btn-outline btn-sm tip-host" tabindex="0">
+      ← Home
+      <div class="tooltip down">
+        <div class="tooltip-title">Back to Home</div>
+        <div class="tooltip-body">Return to the main JAVA1KIND™ landing page with pricing, features, and onboarding.</div>
+      </div>
+    </a>
+    <a href="../customer/index.html" class="btn btn-primary btn-sm tip-host" tabindex="0">
+      My Dashboard →
+      <div class="tooltip down">
+        <div class="tooltip-title">Customer Dashboard</div>
+        <div class="tooltip-body">Go to your control panel to manage API keys, download packages, run compliance exports, and view usage.</div>
+        <div class="tooltip-action">→ Open dashboard</div>
+      </div>
+    </a>
+  </div>
+</header>
+
+<div class="hero">
+  <h1>Find the right tool <span class="grad">for the job</span></h1>
+  <p>Every product is built, tested, secured, and ready to deploy. No assembly required.</p>
+  <div class="search-row">
+    <input id="q" placeholder='Search everything on this page (e.g. "ledger", "security", "compliance")…' oninput="renderAll()">
+    <button class="btn btn-primary" onclick="renderAll()">Search</button>
+  </div>
+</div>
+
+<div class="filters">
+  <button class="filter-btn active tip-host" data-cat="all" onclick="setFilter(this,'all')" tabindex="0">All Products<div class="tooltip down"><div class="tooltip-title">All Products</div><div class="tooltip-body">Show every product in the catalog — security, compliance, automation, privacy, analytics, and algorithms.</div></div></button>
+  <button class="filter-btn tip-host" data-cat="Security"   onclick="setFilter(this,'Security')"   tabindex="0">Security<div class="tooltip down"><div class="tooltip-title">Security Products</div><div class="tooltip-body">Gateway key authentication, ThreatShield request scoring, and HMAC-signed attestations for your APIs.</div></div></button>
+  <button class="filter-btn tip-host" data-cat="Compliance" onclick="setFilter(this,'Compliance')" tabindex="0">Compliance<div class="tooltip down"><div class="tooltip-title">Compliance Products</div><div class="tooltip-body">Compliance-structured evidence exports of the platform's own verification results — HMAC-signed, with published checksums. Evidence for your auditors, not a regulatory certification.</div></div></button>
+  <button class="filter-btn tip-host" data-cat="Automation" onclick="setFilter(this,'Automation')" tabindex="0">Automation<div class="tooltip down"><div class="tooltip-title">Automation Products</div><div class="tooltip-body">The API Factory and provenance certificates — autonomous API generation and tamper-proof ownership records.</div></div></button>
+  <button class="filter-btn tip-host" data-cat="Privacy"    onclick="setFilter(this,'Privacy')"    tabindex="0">Privacy<div class="tooltip down"><div class="tooltip-title">Privacy Products</div><div class="tooltip-body">Federated learning and differential privacy for GDPR-compliant AI model training on customer data.</div></div></button>
+  <button class="filter-btn tip-host" data-cat="Analytics"  onclick="setFilter(this,'Analytics')"  tabindex="0">Analytics<div class="tooltip down"><div class="tooltip-title">Analytics Products</div><div class="tooltip-body">Behavioral anomaly detection and recommendation engines — learn your traffic, flag deviations, personalize discovery.</div></div></button>
+  <button class="filter-btn tip-host" data-cat="Algorithm"  onclick="setFilter(this,'Algorithm')"  tabindex="0">Algorithms<div class="tooltip down"><div class="tooltip-title">Algorithm Products</div><div class="tooltip-body">Production-grade Go, Rust, and Node.js algorithm implementations — priority queue, stream dedup, fair throttling.</div></div></button>
+</div>
+
+<div class="grid" id="grid"></div>
+
+<!-- Distinct working APIs: generator-v2 spec-built APIs. An API is counted
+     only after spec-driven generation, its generated test suite passing, a
+     live two-boot smoke test, and a recorded factory qualification run.
+     Data: /data/v2-apis.json, generated from the platform registry. -->
+<section class="catalog" id="distinct" aria-label="Distinct working APIs">
+  <div class="catalog-head">
+    <h2>Distinct working APIs — <span id="v2-total">25</span> APIs</h2>
+    <p>Built by generator v2 from individual specifications. Each of these APIs has its own resources, validation rules, status transitions, and SQLite persistence — no shared template behaviour. Customers with a hosting entitlement can call them through the gateway today; downloads include the full specification, test results, and qualification record.</p>
+    <p><b>Per-API pricing (live):</b> these QUALIFIED APIs are the only APIs sold per API — <b>$32 one-time</b> for the download package, <b>$19/mo</b> for hosted execution. <a href="/app/" style="color:var(--accent)">Sign in to your dashboard to purchase</a> — checkout is handled by Stripe. The legacy catalog below is not sold per API.</p>
+    <div class="catalog-note"><b>Honest status:</b> <b>25 distinct working APIs (spec-built, test-verified).</b> Factory qualification (qualify_worker) steps 1–12 pass for all 25 — QUALIFIED (the worker was patched on 2026-11-24 to probe each API's spec-declared resource routes for the auth and negative-security steps; legacy-route packages are unaffected). All 25 pilot APIs carry signed VM-side qualification attestations (HMAC-SHA256, VM platform key), issued and signature-verified on 2026-11-24; the drive's historical attestations remain unsigned. These 25 are separate from the legacy catalog below, whose entries are name variants of one scaffold template.</div>
+  </div>
+  <div class="catalog-count" id="v2count">Loading distinct APIs…</div>
+  <div class="catalog-list" id="v2list"></div>
+</section>
+<script>
+(function(){
+  var V2=null;
+  function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+  function topQ(){var el=document.getElementById("q");return (el&&el.value||"").trim().toLowerCase();}
+  function card(a){
+    var steps = a.qualification_steps||{};
+    var passed = Object.keys(steps).filter(function(k){return steps[k];}).length;
+    var total = Object.keys(steps).length;
+    return '<article class="api-card"><h3>'+esc(a.name)+'</h3>'
+      + '<div class="slug">'+esc(a.slug)+'</div>'
+      + '<p class="desc">'+esc(a.description)+'</p>'
+      + '<div class="api-tags"><span class="card-category">'+esc(a.domain)+'</span></div>'
+      + '<p class="desc">Spec hash: <code>'+esc((a.spec_hash||"").slice(0,12))+'…</code><br>'
+      + 'Tests: '+a.tests_passed+'/'+a.tests_total+' passed · Smoke: '+(a.smoke_ok?'PASS':'FAIL')
+      + '<br>Qualification: '+esc(a.qualification_state)+' ('+passed+'/'+total+' steps passed)</p>'
+      + '<p class="desc"><b>$32</b> download · <b>$19/mo</b> hosted — <a href="/app/" style="color:var(--accent)">buy in your dashboard</a> · <a href="/products/'+esc(a.slug)+'/" style="color:var(--accent)">Full product page →</a></p></article>';
+  }
+  function renderV2(){
+    if(!V2) return;
+    var q=topQ();
+    var apis=V2.apis.filter(function(a){return !q || (a.name+" "+a.slug+" "+(a.domain||"")+" "+(a.description||"")).toLowerCase().indexOf(q)>=0;});
+    document.getElementById("v2count").textContent = q
+      ? apis.length+" of "+V2.count+" distinct working APIs match \u201c"+q+"\u201d."
+      : V2.count + " distinct working APIs — spec-built, test-verified. Registry data generated " + V2.generated_at + ".";
+    document.getElementById("v2list").innerHTML = apis.length ? apis.map(card).join("")
+      : '<div class="empty" style="grid-column:1/-1">No distinct working APIs match your search.</div>';
+  }
+  window.renderV2=renderV2;
+  fetch("/data/v2-apis.json").then(function(r){return r.json();}).then(function(d){
+    V2=d;
+    document.getElementById("v2-total").textContent = d.count;
+    renderV2();
+  }).catch(function(){
+    document.getElementById("v2count").textContent = "Distinct API data is unavailable right now.";
+  });
+})();
+</script>
+
+<!-- Factory API catalog: every archived + generated API on the drive, listed by folder name. -->
+<section class="catalog" id="catalog" aria-label="Factory API catalog">
+  <div class="catalog-head">
+    <h2>Factory API catalog — <span id="catalog-total">9,702</span> APIs</h2>
+    <p>Every factory-generated API in the API-mini project, listed from the live drive inventory of 2026-11-23: <b style="color:var(--ink)">9,702 archived</b> (including 40 first listed as generated and since absorbed into archived_apis). Search by name, domain, or capability, filter by domain or source, and open any API for its folder details.</p>
+    <div class="catalog-note"><b>Honest status:</b> this catalog lists APIs by folder name and factory README wording only. Per-API test, attestation, language, and production status are <b>not</b> individually verified on this site. The platform is QUALIFIED_FOR_PILOT, NOT production-ready (Commercial Readiness Report 2026-10-01: 30 open failures, 4 critical). To verify a specific API for a pilot, contact <a href="mailto:Java1kind@programmer.net" style="color:var(--accent)">Java1kind@programmer.net</a>.</div>
+  </div>
+  <div class="catalog-controls">
+    <input id="cq" placeholder='Search the catalog (e.g. "identity", "payments", "atlas")…' aria-label="Search the API catalog">
+    <select id="cdomain" aria-label="Filter by domain"><option value="all">All domains</option></select>
+    <select id="csource" aria-label="Filter by source">
+      <option value="all">Archived + Generated</option>
+      <option value="archived">Archived only</option>
+      <option value="generated">Generated only</option>
+    </select>
+  </div>
+  <div class="catalog-count" id="ccount">Loading catalog…</div>
+  <div class="catalog-list" id="clist"></div>
+  <div class="pager" id="cpager"></div>
+</section>
+
+<dialog id="api-dialog">
+  <h3 id="dlg-title"></h3>
+  <p id="dlg-desc"></p>
+  <p>Source folder: <code id="dlg-path"></code></p>
+  <p id="dlg-meta"></p>
+  <p>This API is factory-generated. Its individual tests, attestation, and implementation language have not been verified on this site — request a pilot verification before relying on it in production.</p>
+  <div id="dlg-actions" style="margin-bottom:12px"></div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap">
+    <a id="dlg-mail" class="btn btn-primary btn-sm" href="/pricing/">See pilot & licensing pricing →</a>
+    <button class="btn btn-outline btn-sm" onclick="document.getElementById('api-dialog').close()">Close</button>
+  </div>
+</dialog>
+
+<footer>
+  JAVA1KIND™ &nbsp;·&nbsp; Copyright © 2026 JAVA1KIND™. All Rights Reserved.<br>
+  <a href="../customer/index.html">Customer Portal</a> &nbsp;·&nbsp; <a href="../index.html">Home</a>
+</footer>
+
+<script>
+const CATALOG=[
+  {id:'royalty-spec-wrapper',name:'Royalty Specification Security Wrapper',category:'Security',tagline:'Gateway security for any existing API — zero code changes.',benefits:['Gateway API-key authentication and tenant isolation applied at the edge','ThreatShield request scoring (NLP, behavioral, provenance) on every call','HMAC-SHA256 signed qualification attestation for the wrapped API'],price:'Platform capability — see pricing',status:'Ready',license:'SaaS',tip:'Wraps any existing API via a declarative YAML overlay. No rewrite, no migration. Adds gateway key auth and ThreatShield scoring in minutes.'},
+  {id:'threatshield-ai',name:'ThreatShield AI',category:'Security',tagline:'Real-time threat detection on every API call, powered by behavioral AI.',benefits:['Detects phishing, impersonation, and anomalies in real time','Behavioral baseline analysis — catches attacks standard firewalls miss','Runs automatically in the gateway; no integration work required'],price:'Platform capability — see pricing',status:'Live',license:'SaaS',tip:'Every authenticated request through the gateway is scored by the ThreatShield service (NLP, behavioral, provenance). High-scoring requests are blocked at the gateway and audited.'},
+  {id:'compliance-export',name:'Instant Compliance Exports',category:'Compliance',tagline:'Compliance-structured evidence packages for GDPR, HIPAA, SOC 2, and FedRAMP review, generated from the platform\'s own verification records.',benefits:['One click generates an HMAC-signed evidence package structured per framework','Package checksums are published so recipients can verify integrity','Cuts evidence-gathering time from weeks to minutes'],price:'Platform capability — see pricing',status:'Ready',license:'SaaS',tip:'Every export is sealed with HMAC-SHA256 and carries the platform\'s qualification evidence — evidence for your auditors, not a certification. Available from your dashboard compliance tab.'},
+  {id:'uprs-risk-scoring',name:'UPRS Compliance Risk Scoring',category:'Compliance',tagline:'Continuous automated compliance monitoring with scored risk reports.',benefits:['Machine-readable policies converted to real-time composite risk scores','Signed attestation records for every audit cycle','Full decision audit trail — every risk score is explainable'],price:'Platform capability — see pricing',status:'Ready',license:'SaaS',tip:'The UPRS worker continuously scans your policy state and produces a scored risk report with a signed attestation record per cycle.'},
+  {id:'api-factory',name:'API Factory — Autonomous Builder',category:'Automation',tagline:'Describe what you need and get a tested API package in minutes.',benefits:['Design → Build → Test → Package automated pipeline','Python (FastAPI) generation from a single spec — the route used by all 25 qualified APIs','Every qualified output includes a test suite, attestation, and SBOM material'],price:'Platform capability — see pricing',status:'Ready',license:'SaaS',tip:'Generator v2 builds from your spec and runs the generated test suite — try it live in the Lab. The 9,702-entry catalog was produced from one scaffold template.'},
+  {id:'provenance-certificates',name:'Provenance Certificates',category:'Automation',tagline:'Tamper-proof ownership certificates for everything your team ships.',benefits:['Every artifact gets a cryptographic lineage from source to delivery','Proves who created it, when, and that it hasn\'t been altered','Embeds directly into your CI/CD pipeline'],price:'Platform capability — see pricing',status:'Ready',license:'SaaS',tip:'SHA-256 hash chain, HMAC-SHA256 signature, SBOM material, and Merkle-DAG audit trail per artifact.'},
+  {id:'royal-secure-ai',name:'RoyalSecureAI — Privacy ML',category:'Privacy',tagline:'Train AI models on customer data without ever exposing individual records.',benefits:['Federated learning — model improves without centralizing sensitive data','Differential privacy engine adds calibrated noise to protect individual records','SHAP model explainer produces audit-ready AI decision reports'],price:'Platform capability — see pricing',status:'Ready',license:'SaaS',tip:'8 ML security algorithms: Federated Learning, Differential Privacy, Anomaly Detector, Vulnerability Patcher, SHAP Explainer, Visual Explainer, and more.'},
+  {id:'anomaly-detector',name:'Adaptive Anomaly Detector',category:'Analytics',tagline:'Baseline behavioral monitoring that learns your normal and alerts on deviation.',benefits:['Learns what normal looks like for your specific API traffic patterns','Flags silent attacks — credential stuffing, slow-drip exfiltration','Integrates with ThreatShield for full-spectrum coverage'],price:'Platform capability — see pricing',status:'Ready',license:'SaaS',tip:'Python ML service that builds a behavioral baseline from your traffic and raises alerts when patterns deviate significantly.'},
+  {id:'recommendation-engine',name:'Recommendation Engine',category:'Analytics',tagline:'Personalized product and API discovery for your marketplace or platform.',benefits:['Node.js native — drop into any existing Express or Fastify service','Learns user preferences from interaction history','Powers JAVA1KIND™ marketplace discovery internally'],price:'Platform capability — see pricing',status:'Ready',license:'SaaS',tip:'Node.js native recommendation engine. Used internally to power JAVA1KIND™ marketplace discovery. Drop into any Express/Fastify app.'},
+  {id:'priority-queue',name:'Priority Queue Engine',category:'Algorithm',tagline:'High-performance job scheduling for workloads that can\'t afford to wait.',benefits:['Written in Go for high-throughput job scheduling','Configurable priority lanes with fairness guarantees','REST API wrapper included — no Go knowledge needed'],price:'Platform capability — see pricing',status:'Ready',license:'SaaS',tip:'Go implementation with configurable priority lanes and fairness guarantees. Comes with a REST API wrapper — no Go knowledge required.'},
+  {id:'stream-dedup',name:'Stream Deduplication',category:'Algorithm',tagline:'Remove duplicate events from high-volume data pipelines in real time.',benefits:['Rust implementation for low-latency stream processing','Probabilistic and exact-match modes','Ideal for IoT, event streaming, and data lake ingestion'],price:'Platform capability — see pricing',status:'Ready',license:'SaaS',tip:'Rust implementation for near-zero-latency duplicate removal. Probabilistic (Bloom filter) and exact-match modes. Perfect for IoT and event streaming.'},
+  {id:'fair-throttle',name:'Fair Throttling Engine',category:'Algorithm',tagline:'Multi-tenant rate limiting that\'s fair to every customer, every time.',benefits:['Token-bucket + sliding window algorithms prevent tenant starvation','Real-time dashboard shows per-tenant consumption','Plugs directly into the JAVA1KIND™ API gateway'],price:'Platform capability — see pricing',status:'Ready',license:'SaaS',tip:'Token-bucket + sliding window rate limiting. Plugs directly into the gateway. Prevents any one tenant from starving others. Visible in real-time.'},
+];
+
+let activeFilter='all';
+
+function setFilter(el,cat){
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  el.classList.add('active');
+  activeFilter=cat;
+  render();
+}
+
+function catClass(cat){return 'cat-'+cat.toLowerCase();}
+
+// Unified top search: the hero search box drives all three sections on
+// this page — the platform products grid, the Distinct working APIs, and
+// the Factory API catalog — so a term like "ledger" surfaces matches in
+// every section instead of only the 12 platform products.
+function renderAll(){
+  render();
+  if(typeof window.renderV2==='function') window.renderV2();
+  const q=(document.getElementById('q').value||'');
+  CAT_STATE.q=q; CAT_STATE.page=1;
+  const cq=document.getElementById('cq'); if(cq) cq.value=q;
+  if(CATALOG_API.length) renderCatalog();
+}
+
+function render(){
+  const q=(document.getElementById('q').value||'').toLowerCase();
+  const items=CATALOG.filter(p=>{
+    const matchCat=activeFilter==='all'||p.category===activeFilter;
+    const matchQ=!q||(p.name+p.tagline+p.category+p.benefits.join(' ')).toLowerCase().includes(q);
+    return matchCat&&matchQ;
+  });
+  if(!items.length){
+    document.getElementById('grid').innerHTML='<div class="empty" style="grid-column:1/-1"><p style="font-size:16px;margin-bottom:8px">'+(q?'No platform products match your search — matching APIs may be listed under Distinct working APIs and the Factory API catalog below.':'No products match your search.')+'</p><a href="#" onclick="document.getElementById(\'q\').value=\'\';renderAll();return false" style="color:var(--accent);font-weight:700">Clear search</a></div>';
+    return;
+  }
+  document.getElementById('grid').innerHTML=items.map(p=>`
+    <div class="card tip-host" tabindex="0">
+      <span class="card-category ${catClass(p.category)}">${p.category}</span>
+      <h2>${p.name}</h2>
+      <p class="tagline">${p.tagline}</p>
+      ${p.benefits.map(b=>`<div class="benefit-line"><span class="check">✓</span><span>${b}</span></div>`).join('')}
+      <div class="card-footer">
+        <div>
+          <div class="price">${p.price}</div>
+          <div style="margin-top:4px;display:flex;gap:6px">
+            <span class="badge badge-green">${p.status}</span>
+            <span class="badge badge-blue">${p.license}</span>
+          </div>
+        </div>
+        <a href="../customer/index.html" class="btn btn-primary btn-sm">Get Access</a>
+      </div>
+      <div class="tooltip">
+        <div class="tooltip-title">${p.name.split('—')[0].trim()}</div>
+        <div class="tooltip-body">${p.tip}</div>
+        <div class="tooltip-action">→ Available on ${p.price}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+// Particle background (shared)
+(function(){
+  const cv=document.getElementById('bg-canvas'),ctx=cv.getContext('2d');
+  let W,H,pts=[],mouse={x:-9999,y:-9999};
+  function resize(){W=cv.width=window.innerWidth;H=cv.height=window.innerHeight;}
+  resize();window.addEventListener('resize',resize);
+  document.addEventListener('mousemove',e=>{mouse.x=e.clientX;mouse.y=e.clientY;});
+  for(let i=0;i<70;i++)pts.push({x:Math.random()*9999,y:Math.random()*9999,vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.3,a:Math.random()*.5+.1});
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){
+      const dx=pts[i].x-pts[j].x,dy=pts[i].y-pts[j].y,d=Math.sqrt(dx*dx+dy*dy);
+      if(d<120){ctx.beginPath();ctx.moveTo(pts[i].x,pts[i].y);ctx.lineTo(pts[j].x,pts[j].y);ctx.strokeStyle=`rgba(99,120,255,${(1-d/120)*.15})`;ctx.lineWidth=.5;ctx.stroke();}
+    }
+    for(const p of pts){ctx.beginPath();ctx.arc(p.x,p.y,Math.random()*.4+.5,0,Math.PI*2);ctx.fillStyle=`rgba(99,120,255,${p.a})`;ctx.fill();}
+    for(const p of pts){
+      const dx=p.x-mouse.x,dy=p.y-mouse.y,d=Math.sqrt(dx*dx+dy*dy);
+      if(d<90&&d>0){p.vx+=dx/d*.07;p.vy+=dy/d*.07;}
+      p.vx*=.98;p.vy*=.98;p.x+=p.vx;p.y+=p.vy;
+      if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
+    }
+    requestAnimationFrame(draw);
+  }
+  // init positions properly
+  pts.forEach(p=>{p.x=Math.random()*W;p.y=Math.random()*H;});
+  draw();
+})();
+
+/* ---- Factory API catalog (catalog.json: [slug, source] for all 9,702 APIs) ---- */
+let CATALOG_API=[], CAT_STATE={q:'',domain:'all',source:'all',page:1};
+const CAT_PAGE=24;
+function apiInfo(slug,src){
+  const m=slug.match(/^(.*)-(\d{10})-[0-9a-z-]+$/);
+  const core=m?m[1]:slug;
+  const words=core.split('-').filter(Boolean);
+  const title=words.map(w=>w.charAt(0).toUpperCase()+w.slice(1)).join(' ')+' API';
+  const domain=words[1]||words[0]||'';
+  const capability=words.slice(2).join(' ')||'';
+  const desc='Generated from API Factory for the '+domain+' domain.'+(capability?' Capability: '+capability+'.':'');
+  return {title,domain,capability,desc,path:(src==='generated'?'generated_apis/':'archived_apis/')+slug};
+}
+function catFiltered(){
+  const q=CAT_STATE.q.trim().toLowerCase();
+  return CATALOG_API.filter(([slug,src])=>{
+    if(CAT_STATE.source!=='all'&&src!==CAT_STATE.source) return false;
+    const info=apiInfo(slug,src);
+    if(CAT_STATE.domain!=='all'&&info.domain!==CAT_STATE.domain) return false;
+    if(q && !(slug+' '+info.title+' '+info.domain+' '+info.capability).toLowerCase().includes(q)) return false;
+    return true;
+  });
+}
+function renderCatalog(){
+  const list=document.getElementById('clist');
+  if(!CATALOG_API.length){ list.innerHTML='<div class="empty" style="grid-column:1/-1">Catalog failed to load. Please refresh — the file is /catalog.json.</div>'; document.getElementById('ccount').textContent='Catalog unavailable.'; return; }
+  const filtered=catFiltered();
+  const pages=Math.max(1,Math.ceil(filtered.length/CAT_PAGE));
+  if(CAT_STATE.page>pages) CAT_STATE.page=pages;
+  const start=(CAT_STATE.page-1)*CAT_PAGE;
+  const pageItems=filtered.slice(start,start+CAT_PAGE);
+  document.getElementById('ccount').textContent=filtered.length.toLocaleString()+' of '+CATALOG_API.length.toLocaleString()+' APIs — page '+CAT_STATE.page+' of '+pages.toLocaleString()+(CAT_STATE.q?' — matching “'+CAT_STATE.q+'”':'');
+  list.innerHTML=pageItems.map(([slug,src])=>{
+    const info=apiInfo(slug,src);
+    return `<div class="api-card"><div class="api-tags"><span class="badge ${src==='generated'?'badge-blue':'badge-green'}">${src==='generated'?'Generated':'Archived'}</span><span class="badge badge-blue">${info.domain}</span></div><h3>${info.title}</h3><div class="slug">${slug}</div><div class="desc">${info.desc}</div><div style="margin-top:auto;padding-top:8px"><button class="btn btn-outline btn-sm" onclick="openApi('${slug}','${src}')">Details →</button></div></div>`;
+  }).join('') || '<div class="empty" style="grid-column:1/-1">No APIs match your search. <a href="#" onclick="document.getElementById(\'cq\').value=\'\';CAT_STATE.q=\'\';CAT_STATE.page=1;renderCatalog();return false" style="color:var(--accent);font-weight:700">Clear search</a></div>';
+  document.getElementById('cpager').innerHTML=
+    `<button ${CAT_STATE.page<=1?'disabled':''} onclick="CAT_STATE.page--;renderCatalog();document.getElementById('catalog').scrollIntoView()">← Prev</button><span>Page ${CAT_STATE.page} of ${pages.toLocaleString()}</span><button ${CAT_STATE.page>=pages?'disabled':''} onclick="CAT_STATE.page++;renderCatalog();document.getElementById('catalog').scrollIntoView()">Next →</button>`;
+}
+async function openApi(slug,src){
+  const info=apiInfo(slug,src);
+  document.getElementById('dlg-title').textContent=info.title;
+  document.getElementById('dlg-desc').textContent=info.desc+' Source: '+src+' API.';
+  document.getElementById('dlg-path').textContent='API-mini/'+info.path;
+  document.getElementById('dlg-meta').textContent='Domain: '+info.domain+(info.capability?' · Capability: '+info.capability:'')+' · Listed in the 2026-11-23 drive inventory.';
+  document.getElementById('dlg-mail').href='/pricing/';
+  const actions=document.getElementById('dlg-actions');
+  actions.innerHTML='<p style="margin:0">This catalog entry is a scaffold-template API and is <b>not sold per API</b> — it is covered by the <a href="/pricing/">Diagnostic / PoC platform offers</a>. Per-API purchase ($32 download · $19/mo hosted) applies only to the QUALIFIED distinct APIs listed above. '+
+    'Existing entitlements are honoured: sign in and your download / hosted-run actions appear here.</p>';
+  document.getElementById('api-dialog').showModal();
+  try{
+    const r=await fetch('/api/entitlements');
+    if(!r.ok) return;
+    const d=await r.json();
+    const mine=(d.entitlements||[]).filter(e=>e.slug===slug);
+    if(!mine.length) return;
+    actions.innerHTML=mine.map(e=> e.kind==='download'
+      ? '<a class="btn btn-primary btn-sm" href="/app/download/'+slug+'">Download package (.tar.gz)</a>'
+      : '<a class="btn btn-primary btn-sm" href="/app/">Run hosted — via your dashboard &amp; API key</a>'
+    ).join(' ')+'<p class="muted" style="margin:8px 0 0">You hold '+
+      mine.map(e=>e.kind).join(' + ')+' entitlement for this API.</p>';
+  }catch(err){/* keep the pricing note */}
+}
+async function loadCatalog(){
+  try{
+    const params=new URLSearchParams(location.search);
+    CAT_STATE.q=params.get('q')||''; CAT_STATE.domain=params.get('domain')||'all'; CAT_STATE.source=params.get('source')||'all'; CAT_STATE.page=Math.max(1,parseInt(params.get('page')||'1',10)||1);
+    document.getElementById('cq').value=CAT_STATE.q;
+    document.getElementById('csource').value=CAT_STATE.source;
+    const res=await fetch('../catalog.json');
+    if(!res.ok) throw new Error('HTTP '+res.status);
+    const data=await res.json();
+    CATALOG_API=data.entries||[];
+    document.getElementById('catalog-total').textContent=(data.meta&&data.meta.total?data.meta.total:CATALOG_API.length).toLocaleString();
+    const counts={};
+    CATALOG_API.forEach(([slug])=>{const d=apiInfo(slug,'archived').domain; counts[d]=(counts[d]||0)+1;});
+    const sel=document.getElementById('cdomain');
+    Object.entries(counts).sort((a,b)=>b[1]-a[1]).forEach(([d,n])=>{const o=document.createElement('option');o.value=d;o.textContent=d+' ('+n.toLocaleString()+')';sel.appendChild(o);});
+    sel.value=CAT_STATE.domain;
+    document.getElementById('cq').addEventListener('input',e=>{CAT_STATE.q=e.target.value;CAT_STATE.page=1;renderCatalog();});
+    sel.addEventListener('change',e=>{CAT_STATE.domain=e.target.value;CAT_STATE.page=1;renderCatalog();});
+    document.getElementById('csource').addEventListener('change',e=>{CAT_STATE.source=e.target.value;CAT_STATE.page=1;renderCatalog();});
+    renderCatalog();
+    const hash=new URLSearchParams(location.hash.slice(1));
+    if(hash.get('api')){
+      const found=CATALOG_API.find(([s])=>s===hash.get('api'));
+      if(found) openApi(found[0],found[1]);
+    }
+  }catch(err){
+    document.getElementById('ccount').textContent='Catalog could not be loaded ('+err.message+').';
+    document.getElementById('clist').innerHTML='<div class="empty" style="grid-column:1/-1">Catalog failed to load. Please refresh.</div>';
+  }
+}
+loadCatalog();
+render();
+</script>
+</body>
+</html>

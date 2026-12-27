@@ -1,0 +1,64 @@
+{
+  "description": "Devices and their metric readings.",
+  "domain": "iot",
+  "name": "Sensor Telemetry API",
+  "resources": [
+    {
+      "fields": [
+        {
+          "name": "serial",
+          "required": true,
+          "type": "string",
+          "unique": true
+        },
+        {
+          "name": "model",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "location",
+          "type": "string"
+        }
+      ],
+      "name": "device",
+      "plural": "devices"
+    },
+    {
+      "fields": [
+        {
+          "name": "device_id",
+          "references": {
+            "resource": "devices"
+          },
+          "required": true,
+          "type": "integer"
+        },
+        {
+          "enum": [
+            "temperature",
+            "humidity",
+            "pressure"
+          ],
+          "name": "metric",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "value",
+          "required": true,
+          "type": "number"
+        },
+        {
+          "name": "recorded_at",
+          "required": true,
+          "type": "datetime"
+        }
+      ],
+      "name": "reading",
+      "plural": "readings"
+    }
+  ],
+  "slug": "sensor-telemetry",
+  "version": "1.0.0"
+}

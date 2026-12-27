@@ -1,0 +1,18 @@
+{
+  "slug": "contract-register",
+  "domain": "legal",
+  "spec_hash": "d4da34c7251f2908e1e719b601a875b7ab9c7e4309d1c5696b8b9c59c8169f58",
+  "gen_secs": 0.004,
+  "pytest_exit": 0,
+  "pytest_summary": "11 passed, 1 warning in 0.42s",
+  "test_secs": 0.92,
+  "smoke": {
+    "create": "PASS",
+    "read": "PASS",
+    "violation": "PASS (missing reference -> 422); auth-401 PASS",
+    "persistence": "PASS"
+  },
+  "smoke_ok": true,
+  "smoke_secs": 1.49,
+  "counted": true
+}

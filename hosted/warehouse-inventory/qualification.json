@@ -1,0 +1,217 @@
+{
+  "schema": "qualification-record-v1",
+  "copyright": "Copyright \u00a9 Devin B. Royal. All Rights Reserved.",
+  "slug": "warehouse-inventory",
+  "api_dir": "/home/hatch/workspace/api-mini-platform/api-mini/generated_v2/warehouse-inventory/python",
+  "language": "python",
+  "state": "QUALIFIED",
+  "retry_count": 0,
+  "failure_class": null,
+  "created_at": "2026-11-24T02:46:55Z",
+  "updated_at": "2026-11-24T03:12:33Z",
+  "transitions": [
+    {
+      "from": "GENERATED",
+      "to": "BUILDING",
+      "at": "2026-11-24T02:46:56Z",
+      "note": "qualification started"
+    },
+    {
+      "from": "BUILDING",
+      "to": "TESTING",
+      "at": "2026-11-24T02:46:57Z",
+      "note": "unit tests"
+    },
+    {
+      "from": "TESTING",
+      "to": "RUNNING",
+      "at": "2026-11-24T02:46:58Z",
+      "note": "starting application"
+    },
+    {
+      "from": "RUNNING",
+      "to": "VERIFYING",
+      "at": "2026-11-24T02:46:58Z",
+      "note": "HTTP verification"
+    },
+    {
+      "from": "VERIFYING",
+      "to": "QUARANTINED",
+      "at": "2026-11-24T02:46:59Z",
+      "note": "hard failure: authentication enforcement failed"
+    },
+    {
+      "from": "BUILDING",
+      "to": "BUILDING",
+      "at": "2026-11-24T03:00:47Z",
+      "note": "owner-requested requalification via CLI"
+    },
+    {
+      "from": "BUILDING",
+      "to": "TESTING",
+      "at": "2026-11-24T03:00:49Z",
+      "note": "unit tests"
+    },
+    {
+      "from": "TESTING",
+      "to": "RUNNING",
+      "at": "2026-11-24T03:00:50Z",
+      "note": "starting application"
+    },
+    {
+      "from": "RUNNING",
+      "to": "VERIFYING",
+      "at": "2026-11-24T03:00:51Z",
+      "note": "HTTP verification"
+    },
+    {
+      "from": "VERIFYING",
+      "to": "QUALIFIED",
+      "at": "2026-11-24T03:00:52Z",
+      "note": "all 12 steps passed"
+    }
+  ],
+  "diagnostics": [
+    {
+      "level": "ERROR",
+      "message": "authentication enforcement failed",
+      "at": "2026-11-24T02:46:59Z"
+    }
+  ],
+  "evidence": {
+    "step_01_03": "passed",
+    "step_04": "passed",
+    "step_06": "ready",
+    "qualification_started_at": "2026-11-24T03:00:48Z",
+    "policy_version": "1.0.0",
+    "step_01_artifact_validation": {
+      "step": "artifact_validation",
+      "missing_files": [],
+      "metadata_valid": true,
+      "metadata_error": "",
+      "source_digest": "01e2e98190ca995b5826d3f24398ddba1d5df982e405ca09589d44b5ce398264",
+      "passed": true
+    },
+    "step_02_dependency_resolution": {
+      "step": "dependency_resolution",
+      "passed": true,
+      "mode": "system-packages-in-process",
+      "versions": {
+        "fastapi": "0.115.12",
+        "uvicorn": "0.54.0",
+        "pytest": "9.2.0",
+        "pydantic": "2.14.4",
+        "httpx": "0.28.1"
+      }
+    },
+    "step_03_source_compilation": {
+      "step": "source_compilation",
+      "passed": true,
+      "returncode": 0,
+      "stdout": "tests/test_main.py::test_health_public\ntests/test_main.py::test_auth_required\ntests/test_main.py::test_warehouses_create_get_list\ntests/test_main.py::test_warehouses_persistence_across_clients\ntests/test_main.py::test_warehouses_missing_required_code\ntests/test_main.py::test_warehouses_unique_code\ntests/test_main.py::test_warehouses_min_capacity\ntests/test_main.py::test_warehouses_delete_restricted\ntests/test_main.py::test_stock_items_create_get_list\ntests/test_main.py::test_stock_items_persistence_across_clients\ntests/test_main.py::test_stock_items_missing_required_warehouse_id\ntests/test_main.py::test_stock_items_fk_warehouse_id\ntests/test_main.py::test_stock_items_unique_sku\ntests/test_main.py::test_stock_items_min_quantity\ntests/test_main.py::test_stock_items_min_reorder_level\ntests/test_main.py::test_stock_items_delete_flow\n\n=============================== warnings summary ===============================\n../../../../runner-venv/lib/python3.12/site-packages/starlette/testclient.py:37\n  /home/hatch/workspace/api-mini-platform/runner-venv/lib/python3.12/site-packages/starlette/testclient.py:37: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.\n    _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n16 tests collected in 0.37s\n",
+      "stderr": ""
+    },
+    "step_04_unit_tests": {
+      "step": "unit_tests",
+      "passed": true,
+      "returncode": 0,
+      "test_summary": {
+        "passed": 16,
+        "failed": 0,
+        "errors": 0
+      },
+      "stdout": "============================= test session starts ==============================\ncollecting ... collected 16 items\n\ntests/test_main.py::test_health_public PASSED                            [  6%]\ntests/test_main.py::test_auth_required PASSED                            [ 12%]\ntests/test_main.py::test_warehouses_create_get_list PASSED               [ 18%]\ntests/test_main.py::test_warehouses_persistence_across_clients PASSED    [ 25%]\ntests/test_main.py::test_warehouses_missing_required_code PASSED         [ 31%]\ntests/test_main.py::test_warehouses_unique_code PASSED                   [ 37%]\ntests/test_main.py::test_warehouses_min_capacity PASSED                  [ 43%]\ntests/test_main.py::test_warehouses_delete_restricted PASSED             [ 50%]\ntests/test_main.py::test_stock_items_create_get_list PASSED              [ 56%]\ntests/test_main.py::test_stock_items_persistence_across_clients PASSED   [ 62%]\ntests/test_main.py::test_stock_items_missing_required_warehouse_id PASSED [ 68%]\ntests/test_main.py::test_stock_items_fk_warehouse_id PASSED              [ 75%]\ntests/test_main.py::test_stock_items_unique_sku PASSED                   [ 81%]\ntests/test_main.py::test_stock_items_min_quantity PASSED                 [ 87%]\ntests/test_main.py::test_stock_items_min_reorder_level PASSED            [ 93%]\ntests/test_main.py::test_stock_items_delete_flow PASSED                  [100%]\n\n=============================== warnings summary ===============================\n../../../../runner-venv/lib/python3.12/site-packages/starlette/testclient.py:37\n  /home/hatch/workspace/api-mini-platform/runner-venv/lib/python3.12/site-packages/starlette/testclient.py:37: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.\n    _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n======================== 16 passed, 1 warning in 0.53s =========================\n",
+      "stderr": ""
+    },
+    "step_05_startup": {
+      "passed": true
+    },
+    "step_06_readiness": {
+      "step": "readiness",
+      "passed": true,
+      "url": "http://127.0.0.1:57247/health",
+      "timeout": 60
+    },
+    "step_07_http_health": {
+      "step": "http_health",
+      "status_code": 200,
+      "body": {
+        "status": "ok",
+        "service": "Warehouse Inventory API",
+        "spec_hash": "8d2cd1bea937a1ce40eef4bd2826fae808da16250c04e5acaab897152d6527a0"
+      },
+      "passed": true,
+      "expected_status": 200
+    },
+    "step_08_compliance_validation": {
+      "step": "openapi_validation",
+      "status_code": 200,
+      "body": {
+        "service": "Warehouse Inventory API",
+        "spec_hash": "8d2cd1bea937a1ce40eef4bd2826fae808da16250c04e5acaab897152d6527a0",
+        "domain": "inventory",
+        "resources": [
+          "warehouses",
+          "stock_items"
+        ],
+        "persistence": "sqlite",
+        "generator": "api-factory-v2/0.1.0",
+        "tenant_aware": false,
+        "metering_enabled": true,
+        "attestation": "attestation.json (unsigned - attestation signing inactive)"
+      },
+      "required_fields": [
+        "service",
+        "tenant_aware",
+        "metering_enabled",
+        "attestation"
+      ],
+      "missing_fields": [],
+      "passed": true
+    },
+    "step_09_auth": {
+      "step": "auth_verification",
+      "probe_route_source": "spec",
+      "items_url": "http://127.0.0.1:57247/api/v1/warehouses",
+      "no_key_status": 401,
+      "wrong_key_status": 401,
+      "valid_key_status": 200,
+      "no_key_rejected": true,
+      "wrong_key_rejected": true,
+      "valid_key_accepted": true,
+      "passed": true
+    },
+    "step_10_negative_security": {
+      "step": "negative_security_tests",
+      "probe_route_source": "spec",
+      "oversized_input_status": 422,
+      "invalid_enum_status": 422,
+      "empty_name_status": 422,
+      "bad_tenant_status": 200,
+      "oversized_rejected": true,
+      "invalid_enum_rejected": true,
+      "empty_name_rejected": true,
+      "bad_tenant_rejected": false,
+      "passed": true
+    },
+    "step_11_resources": {
+      "step": "resource_verification",
+      "pid": 26183,
+      "memory_mb": 47.8,
+      "cpu_pct": 0.0,
+      "within_bounds": true,
+      "passed": true
+    },
+    "step_12_shutdown": {
+      "step": "graceful_shutdown",
+      "exit_code": -15,
+      "port_free": true,
+      "process_output_tail": "",
+      "passed": true
+    },
+    "qualification_completed_at": "2026-11-24T03:00:52Z"
+  },
+  "attestation_path": "/home/hatch/workspace/api-mini-platform/api-mini/.factory_state/attestations/20261124T031233Z-qual-warehouse-inventory.json",
+  "inventory_path": null,
+  "published": false
+}

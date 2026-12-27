@@ -1,0 +1,90 @@
+{
+  "description": "Members earn and redeem loyalty points; the balance is the sum of ledger transactions and can never go negative.",
+  "domain": "loyalty",
+  "name": "Loyalty Points Ledger API",
+  "resources": [
+    {
+      "fields": [
+        {
+          "format": "email",
+          "name": "email",
+          "required": true,
+          "type": "string",
+          "unique": true
+        },
+        {
+          "name": "full_name",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "default": "bronze",
+          "enum": [
+            "bronze",
+            "silver",
+            "gold"
+          ],
+          "name": "tier",
+          "type": "string"
+        },
+        {
+          "computed": {
+            "aggregate": "sum",
+            "field": "points",
+            "fk": "member_id",
+            "resource": "points_transactions"
+          },
+          "name": "points_balance",
+          "type": "integer"
+        }
+      ],
+      "name": "member",
+      "plural": "members"
+    },
+    {
+      "fields": [
+        {
+          "name": "member_id",
+          "references": {
+            "resource": "members"
+          },
+          "required": true,
+          "type": "integer"
+        },
+        {
+          "enum": [
+            "earn",
+            "redeem",
+            "adjust"
+          ],
+          "name": "kind",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "max": 1000000,
+          "min": -1000000,
+          "name": "points",
+          "required": true,
+          "type": "integer"
+        },
+        {
+          "name": "note",
+          "type": "string"
+        }
+      ],
+      "name": "points_transaction",
+      "plural": "points_transactions",
+      "rules": [
+        {
+          "fk": "member_id",
+          "floor": 0,
+          "sum": "points",
+          "type": "aggregate_floor"
+        }
+      ]
+    }
+  ],
+  "slug": "loyalty-points-ledger",
+  "version": "1.0.0"
+}

@@ -1,0 +1,15 @@
+{
+  "domain": "accounts",
+  "generator": "api-factory-v2/0.1.0",
+  "name": "Accounts Reconciliation API",
+  "persistence": "sqlite",
+  "resources": [
+    "accounts",
+    "journal_entries"
+  ],
+  "rules": 0,
+  "slug": "accounts-reconciliation",
+  "spec_hash": "44e552edf2adb66c1d904e4e4306ce89cfca9efa096e0265f1eb8033ab222d84",
+  "title": "Accounts Reconciliation API",
+  "version": "1.0.0"
+}

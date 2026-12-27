@@ -1,0 +1,15 @@
+{
+  "domain": "inventory",
+  "generator": "api-factory-v2/0.1.0",
+  "name": "Warehouse Inventory API",
+  "persistence": "sqlite",
+  "resources": [
+    "warehouses",
+    "stock_items"
+  ],
+  "rules": 0,
+  "slug": "warehouse-inventory",
+  "spec_hash": "8d2cd1bea937a1ce40eef4bd2826fae808da16250c04e5acaab897152d6527a0",
+  "title": "Warehouse Inventory API",
+  "version": "1.0.0"
+}

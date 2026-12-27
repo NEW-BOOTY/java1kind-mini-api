@@ -1,0 +1,36 @@
+{
+  "folder": "media-transcoding",
+  "source": "v2",
+  "language": "python",
+  "spec_hash": "ef55f892721e368302971604738a0e2a07b539979250dba8b49bf83e7c19202a",
+  "tests_passed": "15 passed, 1 warning in 0.44s",
+  "qualification_state": "QUALIFIED",
+  "files": [
+    "attestation/20261124T031233Z-qual-media-transcoding.json",
+    "python/Dockerfile",
+    "python/LICENSE",
+    "python/Makefile",
+    "python/Makefile.orig",
+    "python/README.md",
+    "python/app/__init__.py",
+    "python/app/db.py",
+    "python/app/main.py",
+    "python/app/security.py",
+    "python/attestation.json",
+    "python/docker-compose.yml",
+    "python/openapi.metadata.json",
+    "python/requirements.txt",
+    "python/royalty.yaml",
+    "python/spec.json",
+    "python/tests/test_main.py",
+    "qualification.json",
+    "spec.json",
+    "test-results.json"
+  ],
+  "attestation": {
+    "file": "attestation/20261124T031233Z-qual-media-transcoding.json",
+    "sha256": "3572bbc160b31fbfa91298a2c2b57ecdccf47b9ac92ae0d67b0627f19365ab79",
+    "algorithm": "hmac-sha256",
+    "signature_status": "signed"
+  }
+}

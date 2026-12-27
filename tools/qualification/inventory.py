@@ -1,0 +1,213 @@
+#!/usr/bin/env python3
+# =============================================================================
+# Copyright © Devin B. Royal. All Rights Reserved.
+# JAVA1KIND™ API Qualification Engine — Commercial Inventory
+# =============================================================================
+"""
+Generates and maintains a machine-readable inventory of qualified APIs.
+Each record contains:
+  - API name, description, framework, endpoint count
+  - Qualification status, verification timestamp
+  - Documentation location, artifact digest
+  - Attestation reference, download package location
+
+Publication gate: qualified APIs are NOT automatically published.
+Owner must call publish_artifact() explicitly after reviewing the record.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+import re
+import shutil
+import tarfile
+import time
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any, Dict, List, Optional
+
+ROOT = Path(__file__).resolve().parents[2]
+STATE_DIR = ROOT / ".factory_state"
+INVENTORY_PATH = STATE_DIR / "qualified_inventory.json"
+PACKAGES_DIR = STATE_DIR / "packages"
+PACKAGES_DIR.mkdir(parents=True, exist_ok=True)
+
+COPYRIGHT = "Copyright © Devin B. Royal. All Rights Reserved."
+SCHEMA_VERSION = "inventory-v1"
+
+
+def _utc() -> str:
+    return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def _count_endpoints(api_dir: Path, language: str) -> int:
+    """Count route definitions in the generated source."""
+    count = 0
+    try:
+        if language == "python":
+            src = (api_dir / "app" / "main.py").read_text(encoding="utf-8")
+            count = len(re.findall(r"@app\.(get|post|put|delete|patch)\(", src))
+        elif language == "java":
+            ctrl = api_dir / "src/main/java/com/devinbroyal/apifactory/ItemController.java"
+            if ctrl.exists():
+                src = ctrl.read_text(encoding="utf-8")
+                count = len(re.findall(r"@(Get|Post|Put|Delete|Patch)Mapping", src))
+    except Exception:
+        pass
+    return max(count, 1)
+
+
+def _load_metadata(api_dir: Path) -> Dict[str, Any]:
+    meta_path = api_dir / "openapi.metadata.json"
+    if meta_path.exists():
+        try:
+            return json.loads(meta_path.read_text(encoding="utf-8"))
+        except Exception:
+            pass
+    return {}
+
+
+def _dir_digest(api_dir: Path) -> str:
+    h = hashlib.sha256()
+    skip = {".venv", "__pycache__", "target", ".git"}
+    for p in sorted(api_dir.rglob("*")):
+        if p.is_file() and not any(s in p.parts for s in skip):
+            rel = p.relative_to(api_dir).as_posix()
+            fh = hashlib.sha256(p.read_bytes()).hexdigest()
+            h.update(rel.encode() + b"\0" + fh.encode() + b"\0")
+    return h.hexdigest()
+
+
+def _load_inventory() -> Dict[str, Any]:
+    if INVENTORY_PATH.exists():
+        try:
+            return json.loads(INVENTORY_PATH.read_text(encoding="utf-8"))
+        except Exception:
+            pass
+    return {
+        "schema": SCHEMA_VERSION,
+        "copyright": COPYRIGHT,
+        "generated_at": _utc(),
+        "entries": {},
+    }
+
+
+def _save_inventory(inv: Dict[str, Any]) -> None:
+    inv["updated_at"] = _utc()
+    tmp = INVENTORY_PATH.with_suffix(".tmp")
+    tmp.write_text(json.dumps(inv, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    os.replace(tmp, INVENTORY_PATH)
+
+
+def create_package(api_dir: Path, slug: str, language: str) -> Optional[Path]:
+    """
+    Create a download-ready .tar.gz package for an API directory.
+    Returns path to the package file.
+    """
+    ts = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    pkg_name = f"{slug}-{language}-{ts}.tar.gz"
+    pkg_path = PACKAGES_DIR / pkg_name
+    try:
+        with tarfile.open(pkg_path, "w:gz") as tar:
+            tar.add(api_dir, arcname=f"{slug}/{language}",
+                    filter=lambda ti: None if any(
+                        s in (ti.name or "") for s in (".venv/", "__pycache__/", "target/", ".git/")
+                    ) else ti)
+        return pkg_path
+    except Exception as exc:
+        return None
+
+
+def upsert_inventory_record(
+    slug: str,
+    api_dir: Path,
+    language: str,
+    qual_state: str,
+    attestation_path: Optional[str],
+    verification_timestamp: str,
+) -> Dict[str, Any]:
+    """
+    Add or update an inventory entry. Does NOT set published=True.
+    Returns the inventory entry dict.
+    """
+    inv = _load_inventory()
+    meta = _load_metadata(api_dir)
+
+    pkg_path = None
+    if qual_state == "QUALIFIED":
+        existing_pkg = inv.get("entries", {}).get(slug, {}).get("download_package")
+        if not existing_pkg:
+            pkg = create_package(api_dir, slug, language)
+            if pkg:
+                pkg_path = str(pkg)
+
+    entry: Dict[str, Any] = {
+        "api_name": meta.get("title", slug),
+        "description": f"Production-grade {language} API generated by JAVA1KIND™ API Factory.",
+        "framework": "FastAPI/uvicorn" if language == "python" else "Spring Boot",
+        "language": language,
+        "endpoint_count": _count_endpoints(api_dir, language),
+        "qualification_status": qual_state,
+        "verification_timestamp": verification_timestamp,
+        "documentation_location": str(api_dir / "README.md"),
+        "openapi_metadata": str(api_dir / "openapi.metadata.json"),
+        "artifact_digest": _dir_digest(api_dir),
+        "attestation_reference": attestation_path,
+        "download_package": pkg_path or inv.get("entries", {}).get(slug, {}).get("download_package"),
+        "published": inv.get("entries", {}).get(slug, {}).get("published", False),
+        "published_at": inv.get("entries", {}).get(slug, {}).get("published_at"),
+        "updated_at": _utc(),
+        "copyright": COPYRIGHT,
+    }
+
+    inv["entries"][slug] = entry
+    _save_inventory(inv)
+    return entry
+
+
+def publish_artifact(slug: str) -> Dict[str, Any]:
+    """
+    Owner-controlled publication gate. Sets published=True ONLY if the
+    artifact is QUALIFIED. Returns the updated entry.
+    Raises ValueError if not qualified.
+    """
+    inv = _load_inventory()
+    entry = inv.get("entries", {}).get(slug)
+    if not entry:
+        raise ValueError(f"No inventory entry for {slug!r}")
+    if entry.get("qualification_status") != "QUALIFIED":
+        raise ValueError(
+            f"Cannot publish {slug!r}: qualification_status is "
+            f"{entry.get('qualification_status')!r}, must be QUALIFIED"
+        )
+    if entry.get("published"):
+        return entry  # idempotent
+
+    entry["published"] = True
+    entry["published_at"] = _utc()
+    inv["entries"][slug] = entry
+    _save_inventory(inv)
+    return entry
+
+
+def get_inventory_summary() -> Dict[str, Any]:
+    inv = _load_inventory()
+    entries = inv.get("entries", {})
+    from collections import Counter
+    status_counts = Counter(e.get("qualification_status", "UNKNOWN") for e in entries.values())
+    return {
+        "total": len(entries),
+        "by_status": dict(status_counts),
+        "published": sum(1 for e in entries.values() if e.get("published")),
+        "updated_at": inv.get("updated_at", inv.get("generated_at")),
+    }
+
+
+def get_full_inventory() -> Dict[str, Any]:
+    return _load_inventory()
+
+
+# =============================================================================
+# Copyright © Devin B. Royal. All Rights Reserved.
+# =============================================================================

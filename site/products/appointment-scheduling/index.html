@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Appointment Scheduling API — Qualified API · JAVA1KIND™ API-Mini</title>
+<meta name="description" content="Providers and appointments; an appointment must end after it starts. Qualified through the JAVA1KIND 12-step pipeline. $32 download, $19/mo hosted.">
+<link rel="canonical" href="https://api-mini.java1kind.xyz/products/appointment-scheduling/">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<style>
+  :root{--bg:#05070f;--surface:#0d1120;--border:rgba(99,120,255,.18);--border-bright:rgba(99,120,255,.45);--ink:#e8eaf6;--muted:#7b8abf;--accent:#6378ff;--accent2:#a259ff;--cyan:#00e5ff;--green:#00e096;--radius:14px}
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:-apple-system,"Segoe UI",system-ui,sans-serif;font-size:14.5px;line-height:1.65}
+  header,main,footer{max-width:960px;margin:0 auto;padding-left:24px;padding-right:24px}
+  header{padding-top:26px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  .brand{font-weight:900;font-size:17px}
+  nav a{color:var(--muted);text-decoration:none;margin-left:16px;font-weight:700;font-size:13px}
+  nav a:hover{color:var(--ink)}
+  main{padding-top:18px;padding-bottom:60px}
+  h1{font-size:27px;font-weight:900;margin:8px 0 6px}
+  h2{font-size:17px;font-weight:800;margin:26px 0 10px}
+  p{color:#c3cbe8;margin-bottom:10px}
+  .muted{color:var(--muted)} .small{font-size:12.5px}
+  .badge{display:inline-block;padding:2px 10px;border-radius:5px;font-size:11.5px;font-weight:700;background:rgba(0,224,150,.12);color:var(--green)}
+  .badge-blue{background:rgba(99,120,255,.15);color:#a5b4ff}
+  .box{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px 20px;margin:14px 0}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--border);vertical-align:top}
+  th{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.5px}
+  code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;word-break:break-all;color:var(--cyan)}
+  .btn{display:inline-block;padding:10px 18px;border-radius:9px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-weight:800;font-size:13.5px;text-decoration:none;margin-right:10px;margin-top:6px}
+  .btn-o{background:rgba(99,120,255,.1);border:1px solid var(--border-bright);color:var(--ink)}
+  ul{margin:6px 0 10px 20px;color:#c3cbe8}
+  footer{padding-bottom:36px;color:var(--muted);font-size:12px}
+  footer a{color:var(--muted)}
+  :focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+  @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">JAVA1KIND™ API-Mini</div>
+  <nav aria-label="Main">
+    <a href="/">Home</a><a href="/marketplace/">Marketplace</a><a href="/products/">Qualified APIs</a><a href="/lab/">Live Lab</a><a href="/trust/">Trust Center</a><a href="/app/">Dashboard</a>
+  </nav>
+</header>
+<main>
+  <p><span class="badge">QUALIFIED</span> <span class="badge badge-blue">healthcare</span>
+  <span class="badge badge-blue">v1.0.0</span></p>
+  <h1>Appointment Scheduling API</h1>
+  <p>Providers and appointments; an appointment must end after it starts.</p>
+  <p class="muted small">Slug: <code>appointment-scheduling</code> · Implementation: Python (FastAPI) ·
+  Protocol: REST / JSON over HTTPS · OpenAPI metadata included in the package.</p>
+
+  <h2>API surface</h2>
+  
+    <h3 style="font-size:15px;margin:16px 0 6px">Resource: <code>/api/v1/providers</code></h3>
+    <table><thead><tr><th>Field</th><th>Type</th><th>Presence</th><th>Allowed values</th></tr></thead>
+    <tbody><tr><td><code>name</code></td><td>string</td><td>required</td><td></td></tr><tr><td><code>specialty</code></td><td>string</td><td>required</td><td></td></tr></tbody></table>
+    <h3 style="font-size:15px;margin:16px 0 6px">Resource: <code>/api/v1/appointments</code></h3>
+    <table><thead><tr><th>Field</th><th>Type</th><th>Presence</th><th>Allowed values</th></tr></thead>
+    <tbody><tr><td><code>provider_id</code></td><td>integer</td><td>required</td><td></td></tr><tr><td><code>patient_email</code></td><td>string</td><td>required</td><td></td></tr><tr><td><code>starts_at</code></td><td>datetime</td><td>required</td><td></td></tr><tr><td><code>ends_at</code></td><td>datetime</td><td>required</td><td></td></tr><tr><td><code>status</code></td><td>string</td><td>optional</td><td>scheduled, completed, no_show, cancelled</td></tr></tbody></table><p class='small muted'>Status lifecycle:</p><ul><li><code>allowed</code> → cancelled, completed, no_show, scheduled</li><li><code>field</code> → s, t, a, t, u, s</li></ul>
+  <p class="small muted">Every route requires an <code>X-API-Key</code> header. Create, read,
+  update and delete operations are provided per resource, plus <code>/health</code>,
+  <code>/compliance</code> and <code>/metrics/usage</code>.</p>
+
+  <h2>Qualification evidence</h2>
+  <div class="box">
+    <table><tbody>
+      <tr><th>Pipeline</th><td>JAVA1KIND 12-step qualification — state: QUALIFIED</td></tr>
+      <tr><th>Attested</th><td>2026-11-24T03:12:30Z</td></tr>
+      <tr><th>Unit tests</th><td>13 passed, 0 failed, 0 errors (generated suite, qualification run)</td></tr>
+      <tr><th>HTTP verification</th><td>health 200; auth without key 401; auth with key 200; negative tests passed</td></tr>
+      <tr><th>Attestation</th><td>hmac-sha256 · status: signed · verify it yourself in the <a href="/lab/" style="color:var(--cyan)">Live Lab</a></td></tr>
+      <tr><th>Dependency digest</th><td><code>4f26ac23a0873a1c445be29dace2982b0367f6ef9f009557fa9e2ae40d4f5469</code></td></tr>
+    </tbody></table>
+    <p class="small muted" style="margin-top:10px">This attestation proves the origin and integrity of qualification evidence. It does not certify the absence of software vulnerabilities. Independent security review is recommended before production deployment.</p>
+  </div>
+
+  <h2>Delivery package</h2>
+  <div class="box">
+    <table><tbody>
+      <tr><th>File</th><td><code>appointment-scheduling.tar.gz</code> (9.8 KB)</td></tr>
+      <tr><th>SHA-256</th><td><code>bdbb1673e1ada6116e118430577d1327135b95bd913034c32399d5b06409fa18</code></td></tr>
+      <tr><th>Contents</th><td>Application source, generated test suite, OpenAPI metadata,
+      specification, SBOM/attestation material, README with installation steps,
+      Dockerfile + docker-compose (Docker optional — a plain Python run path is included).</td></tr>
+    </tbody></table>
+  </div>
+
+  <h2>Purchase &amp; licensing</h2>
+  <p><strong>$32 one-time</strong> for the download package · <strong>$19/mo</strong> for hosted
+  execution. Purchase happens in your dashboard (Stripe checkout); the entitlement is granted
+  automatically when payment completes, and downloads are delivered through a signed,
+  expiring link. Licensing terms are provided with the package and on the
+  <a href="/pricing/" style="color:var(--cyan)">pricing page</a>.</p>
+  <p>
+    <a class="btn" href="/app/">Buy in your dashboard</a>
+    <a class="btn btn-o" href="/lab/">Try it in the Live Lab</a>
+  </p>
+  <p class="small muted">This API is one of 25 individually qualified APIs. The wider
+  9,702-entry factory catalog consists of scaffold concepts and is <em>not</em> sold per API.</p>
+</main>
+<footer>
+  <p>Copyright © 2026 JAVA1KIND™. All Rights Reserved.
+  · Support: <a href="mailto:Java1kind@programmer.net">Java1kind@programmer.net</a></p>
+</footer>
+</body>
+</html>
+<!-- Copyright © 2026 JAVA1KIND™. All Rights Reserved. -->

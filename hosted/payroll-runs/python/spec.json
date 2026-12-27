@@ -1,0 +1,70 @@
+{
+  "description": "Employees and payslips with period ordering.",
+  "domain": "hr",
+  "name": "Payroll Runs API",
+  "resources": [
+    {
+      "fields": [
+        {
+          "name": "employee_code",
+          "required": true,
+          "type": "string",
+          "unique": true
+        },
+        {
+          "name": "full_name",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "min": 0,
+          "name": "salary_cents",
+          "required": true,
+          "type": "integer"
+        }
+      ],
+      "name": "employee",
+      "plural": "employees"
+    },
+    {
+      "fields": [
+        {
+          "name": "employee_id",
+          "references": {
+            "resource": "employees"
+          },
+          "required": true,
+          "type": "integer"
+        },
+        {
+          "name": "period_start",
+          "required": true,
+          "type": "date"
+        },
+        {
+          "name": "period_end",
+          "required": true,
+          "type": "date"
+        },
+        {
+          "min": 0,
+          "name": "gross_cents",
+          "required": true,
+          "type": "integer"
+        }
+      ],
+      "name": "payslip",
+      "plural": "payslips",
+      "rules": [
+        {
+          "field": "period_end",
+          "op": ">=",
+          "other": "period_start",
+          "type": "field_compare"
+        }
+      ]
+    }
+  ],
+  "slug": "payroll-runs",
+  "version": "1.0.0"
+}

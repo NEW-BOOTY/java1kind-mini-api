@@ -1,0 +1,15 @@
+{
+  "domain": "webhooks",
+  "generator": "api-factory-v2/0.1.0",
+  "name": "Webhook Subscriptions API",
+  "persistence": "sqlite",
+  "resources": [
+    "endpoints",
+    "deliveries"
+  ],
+  "rules": 0,
+  "slug": "webhook-subscriptions",
+  "spec_hash": "bc1badb1f39e40d58b93db74264ad13acb9c87c6a8ace1f4ca674b3fe16e103f",
+  "title": "Webhook Subscriptions API",
+  "version": "1.0.0"
+}

@@ -1,0 +1,36 @@
+{
+  "folder": "subscription-billing",
+  "source": "v2",
+  "language": "python",
+  "spec_hash": "dd00218014b56a6c448c9233ae59eb5203918a253eebef95cd1f8aaadfb59fe1",
+  "tests_passed": "17 passed, 1 warning in 0.48s",
+  "qualification_state": "QUALIFIED",
+  "files": [
+    "attestation/20261124T031233Z-qual-subscription-billing.json",
+    "python/Dockerfile",
+    "python/LICENSE",
+    "python/Makefile",
+    "python/Makefile.orig",
+    "python/README.md",
+    "python/app/__init__.py",
+    "python/app/db.py",
+    "python/app/main.py",
+    "python/app/security.py",
+    "python/attestation.json",
+    "python/docker-compose.yml",
+    "python/openapi.metadata.json",
+    "python/requirements.txt",
+    "python/royalty.yaml",
+    "python/spec.json",
+    "python/tests/test_main.py",
+    "qualification.json",
+    "spec.json",
+    "test-results.json"
+  ],
+  "attestation": {
+    "file": "attestation/20261124T031233Z-qual-subscription-billing.json",
+    "sha256": "9d161e3188e63e777950602635819f416e20e591a201654d43b489e8e35c2118",
+    "algorithm": "hmac-sha256",
+    "signature_status": "signed"
+  }
+}

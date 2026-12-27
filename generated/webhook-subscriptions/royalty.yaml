@@ -1,0 +1,6 @@
+# Copyright © 2026 Devin B. Royal. All Rights Reserved.
+api: webhook-subscriptions
+domain: webhooks
+spec_hash: bc1badb1f39e40d58b93db74264ad13acb9c87c6a8ace1f4ca674b3fe16e103f
+generator: api-factory-v2/0.1.0
+royalty_model: platform-standard

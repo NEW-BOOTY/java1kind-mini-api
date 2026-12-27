@@ -1,0 +1,108 @@
+{
+  "description": "Plans and customer subscriptions with lifecycle transitions and renewal-date ordering.",
+  "domain": "billing",
+  "name": "Subscription Billing API",
+  "resources": [
+    {
+      "fields": [
+        {
+          "name": "code",
+          "required": true,
+          "type": "string",
+          "unique": true
+        },
+        {
+          "name": "name",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "min": 0,
+          "name": "price_cents",
+          "required": true,
+          "type": "integer"
+        },
+        {
+          "enum": [
+            "monthly",
+            "yearly"
+          ],
+          "name": "interval",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "name": "plan",
+      "plural": "plans"
+    },
+    {
+      "fields": [
+        {
+          "name": "plan_id",
+          "references": {
+            "resource": "plans"
+          },
+          "required": true,
+          "type": "integer"
+        },
+        {
+          "format": "email",
+          "name": "customer_email",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "default": "trialing",
+          "enum": [
+            "trialing",
+            "active",
+            "past_due",
+            "cancelled"
+          ],
+          "name": "status",
+          "type": "string"
+        },
+        {
+          "name": "started_on",
+          "required": true,
+          "type": "date"
+        },
+        {
+          "name": "renews_on",
+          "required": true,
+          "type": "date"
+        }
+      ],
+      "name": "subscription",
+      "plural": "subscriptions",
+      "rules": [
+        {
+          "field": "renews_on",
+          "op": ">=",
+          "other": "started_on",
+          "type": "field_compare"
+        }
+      ],
+      "status_transitions": {
+        "allowed": {
+          "active": [
+            "past_due",
+            "cancelled"
+          ],
+          "cancelled": [],
+          "past_due": [
+            "active",
+            "cancelled"
+          ],
+          "trialing": [
+            "active",
+            "cancelled"
+          ]
+        },
+        "field": "status"
+      }
+    }
+  ],
+  "slug": "subscription-billing",
+  "version": "1.0.0"
+}

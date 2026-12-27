@@ -1,0 +1,15 @@
+{
+  "domain": "hr",
+  "generator": "api-factory-v2/0.1.0",
+  "name": "Payroll Runs API",
+  "persistence": "sqlite",
+  "resources": [
+    "employees",
+    "payslips"
+  ],
+  "rules": 1,
+  "slug": "payroll-runs",
+  "spec_hash": "8c6c1f49a011f37819f96a802fd25aa4a0819b35190920e38547c284bd4dfd95",
+  "title": "Payroll Runs API",
+  "version": "1.0.0"
+}

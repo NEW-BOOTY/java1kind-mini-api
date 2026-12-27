@@ -1,0 +1,79 @@
+{
+  "description": "Contracts with review/signing lifecycle and expiry ordering.",
+  "domain": "legal",
+  "name": "Contract Register API",
+  "resources": [
+    {
+      "fields": [
+        {
+          "name": "reference",
+          "required": true,
+          "type": "string",
+          "unique": true
+        },
+        {
+          "name": "counterparty",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "min": 0,
+          "name": "value_cents",
+          "required": true,
+          "type": "integer"
+        },
+        {
+          "default": "draft",
+          "enum": [
+            "draft",
+            "in_review",
+            "signed",
+            "terminated"
+          ],
+          "name": "status",
+          "type": "string"
+        },
+        {
+          "name": "effective_on",
+          "required": true,
+          "type": "date"
+        },
+        {
+          "name": "expires_on",
+          "required": true,
+          "type": "date"
+        }
+      ],
+      "name": "contract",
+      "plural": "contracts",
+      "rules": [
+        {
+          "field": "expires_on",
+          "op": ">=",
+          "other": "effective_on",
+          "type": "field_compare"
+        }
+      ],
+      "status_transitions": {
+        "allowed": {
+          "draft": [
+            "in_review",
+            "terminated"
+          ],
+          "in_review": [
+            "signed",
+            "draft",
+            "terminated"
+          ],
+          "signed": [
+            "terminated"
+          ],
+          "terminated": []
+        },
+        "field": "status"
+      }
+    }
+  ],
+  "slug": "contract-register",
+  "version": "1.0.0"
+}

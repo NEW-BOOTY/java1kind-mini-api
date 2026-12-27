@@ -1,0 +1,36 @@
+{
+  "folder": "patient-encounters",
+  "source": "v2",
+  "language": "python",
+  "spec_hash": "bd3541fe9481bba298c84717f204fe87988b84600f6deed1336c8dd7b5a37dc6",
+  "tests_passed": "13 passed, 1 warning in 0.46s",
+  "qualification_state": "QUALIFIED",
+  "files": [
+    "attestation/20261124T031233Z-qual-patient-encounters.json",
+    "python/Dockerfile",
+    "python/LICENSE",
+    "python/Makefile",
+    "python/Makefile.orig",
+    "python/README.md",
+    "python/app/__init__.py",
+    "python/app/db.py",
+    "python/app/main.py",
+    "python/app/security.py",
+    "python/attestation.json",
+    "python/docker-compose.yml",
+    "python/openapi.metadata.json",
+    "python/requirements.txt",
+    "python/royalty.yaml",
+    "python/spec.json",
+    "python/tests/test_main.py",
+    "qualification.json",
+    "spec.json",
+    "test-results.json"
+  ],
+  "attestation": {
+    "file": "attestation/20261124T031233Z-qual-patient-encounters.json",
+    "sha256": "cb92e644be5953d264278317dacdd548aa24c0693a866cf3783713d2c9e4cc13",
+    "algorithm": "hmac-sha256",
+    "signature_status": "signed"
+  }
+}

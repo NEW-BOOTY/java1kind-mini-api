@@ -1,0 +1,15 @@
+{
+  "domain": "travel",
+  "generator": "api-factory-v2/0.1.0",
+  "name": "Travel Reservations API",
+  "persistence": "sqlite",
+  "resources": [
+    "properties",
+    "reservations"
+  ],
+  "rules": 2,
+  "slug": "travel-reservations",
+  "spec_hash": "502481adca1db98f1589d4946ba6e9c73e496fbae3b7f105954721ce5d61c92a",
+  "title": "Travel Reservations API",
+  "version": "1.0.0"
+}

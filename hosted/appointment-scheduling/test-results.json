@@ -1,0 +1,18 @@
+{
+  "slug": "appointment-scheduling",
+  "domain": "healthcare",
+  "spec_hash": "41c6ae41401906e600e2d6768b76de2fa7fafee4723785556162a7474c33e655",
+  "gen_secs": 0.002,
+  "pytest_exit": 0,
+  "pytest_summary": "13 passed, 1 warning in 0.48s",
+  "test_secs": 0.91,
+  "smoke": {
+    "create": "PASS",
+    "read": "PASS",
+    "violation": "PASS (missing name -> 422); auth-401 PASS",
+    "persistence": "PASS"
+  },
+  "smoke_ok": true,
+  "smoke_secs": 1.49,
+  "counted": true
+}

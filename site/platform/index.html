@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Platform Architecture — JAVA1KIND™ API-mini</title>
+<meta name="description" content="The 13 layers of the JAVA1KIND API-mini platform, with per-layer status grounded in the project's own release evidence.">
+<link rel="canonical" href="https://api-mini.java1kind.xyz/platform/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JAVA1KIND™">
+<meta property="og:title" content="Platform Architecture — JAVA1KIND™ API-mini">
+<meta property="og:description" content="The 13 layers of the JAVA1KIND API-mini platform, with per-layer status grounded in the project's own release evidence.">
+<meta property="og:url" content="https://api-mini.java1kind.xyz/platform/">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<style>
+:root{--bg:#05070f;--surface:#0d1120;--surface2:#121828;--border:rgba(99,120,255,.18);--border-bright:rgba(99,120,255,.45);--ink:#e8eaf6;--muted:#7b8abf;--accent:#6378ff;--accent2:#a259ff;--cyan:#00e5ff;--green:#00e096;--warn:#ff9d00;--red:#ff4f7b;--radius:14px}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,"Segoe UI",system-ui,sans-serif;font-size:15px;line-height:1.65}
+a{color:var(--accent)}a:hover{color:var(--cyan)}
+nav{position:sticky;top:0;z-index:50;background:rgba(5,7,15,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);padding:14px 24px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+nav .brand{font-weight:800;color:var(--ink);text-decoration:none;font-size:16px;margin-right:8px}
+nav a.nl{color:var(--muted);text-decoration:none;font-size:13.5px;padding:6px 10px;border-radius:8px}
+nav a.nl:hover{color:var(--ink);background:rgba(99,120,255,.1)}
+main{max-width:1080px;margin:0 auto;padding:44px 24px 60px}
+h1{font-size:32px;line-height:1.25;margin-bottom:12px}
+h2{font-size:21px;margin:34px 0 12px;color:var(--ink)}
+h3{font-size:16px;margin:20px 0 8px}
+p.lede{color:var(--muted);font-size:16.5px;max-width:760px}
+p,li{color:#c6cdea} .muted{color:var(--muted)} .small{font-size:13px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px 22px;margin:14px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin:14px 0}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:11.5px;font-weight:700;letter-spacing:.3px}
+.pill.ok{background:rgba(0,224,150,.14);color:var(--green)} .pill.warn{background:rgba(255,157,0,.14);color:var(--warn)}
+.pill.bad{background:rgba(255,79,123,.14);color:var(--red)} .pill.info{background:rgba(0,229,255,.12);color:var(--cyan)}
+.pill.mut{background:rgba(123,138,191,.15);color:var(--muted)}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13.5px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--border);vertical-align:top}
+th{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.5px}
+pre{background:#070a16;border:1px solid var(--border);border-radius:10px;padding:14px;overflow-x:auto;font-size:12.5px;color:#a9f0d1;white-space:pre-wrap;word-break:break-word}
+code{font-family:ui-monospace,Menlo,Consolas,monospace}
+button{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border:0;border-radius:10px;padding:9px 16px;font-weight:700;cursor:pointer;font-size:13.5px}
+button.sec{background:var(--surface2);color:var(--ink);border:1px solid var(--border-bright)}
+textarea{width:100%;background:#070a16;color:var(--ink);border:1px solid var(--border);border-radius:10px;padding:12px;font-family:ui-monospace,Menlo,monospace;font-size:13px;min-height:84px}
+footer{border-top:1px solid var(--border);padding:22px 24px;text-align:center;color:var(--muted);font-size:13px}
+.kpi{display:flex;gap:14px;flex-wrap:wrap;margin:18px 0}
+.kpi .k{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px 18px;min-width:150px}
+.kpi .k .v{font-size:24px;font-weight:800}.kpi .k .l{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.5px}
+</style>
+</head>
+<body>
+<nav>
+  <a class="brand" href="/">JAVA1KIND™ API-mini</a>
+  <a class="nl" href="/auth/login">Sign in</a>
+  <a class="nl" href="/app/">Dashboard</a>
+  <a class="nl" href="/marketplace/">Marketplace</a>
+  <a class="nl" href="/platform/">Platform</a>
+  <a class="nl" href="/gateway/">Live Gateway</a>
+  <a class="nl" href="/evidence/">Evidence</a>
+  
+  <a class="nl" href="/pricing/">Pricing</a>
+  <a class="nl" href="/customer/">Customer</a>
+</nav>
+<main>
+<h1>Platform architecture — 13 layers</h1>
+<p class="lede">JAVA1KIND™ API-mini is a sovereign, autonomous API production and security platform: a factory that generates and qualifies APIs, an SDK that secures existing APIs, and a gateway + ThreatShield stack that monitors and defends them. Every status below is grounded in the project's own release evidence (see <a href="/evidence/">Evidence</a>) — where the evidence is silent, the layer says so.</p>
+<table><thead><tr><th>#</th><th>Layer</th><th>What it does</th><th>Status (evidence-based)</th></tr></thead><tbody><tr><td><b>0</b></td><td><b>Λ-RPM Mathematics</b></td><td>Prime-resonance mathematics; foundation for cryptographic constants.</td><td><span class='pill info'>In audit scope (2026-10-28)</span></td></tr><tr><td><b>1</b></td><td><b>Aura-7 Cipher</b></td><td>Custom stream cipher, 8×64-bit state, rotate-left-17 XOR-add construction.</td><td><span class='pill bad'>CRYPTO-010 OPEN (HIGH) — period-8 keystream cycling + uninitialised state words per the 2026-10-28 audit; not for sensitive data until external cryptanalysis</span></td></tr><tr><td><b>2</b></td><td><b>RoyalOS</b></td><td>Custom Linux-based OS: UEFI Secure Boot, TPM attestation, LUKS encryption.</td><td><span class='pill mut'>Described in the project brief; not covered by the release-evidence reports read for this page</span></td></tr><tr><td><b>3</b></td><td><b>SPOS / API Factory</b></td><td>Autonomous API generation, build, qualification and publishing pipeline.</td><td><span class='pill ok'>Operating — this site's marketplace catalog lists 9,702 factory APIs from the live drive inventory</span></td></tr><tr><td><b>4</b></td><td><b>API Gateway</b></td><td>Zero-trust ingress (gateway.py): auth, WAF patterns, rate limiting, hash-chained audit, ThreatShield scoring hook.</td><td><span class='pill ok'>LIVE on this site — the real gateway.py runs behind /api/ (see Live Gateway page). Its upstream factory service is not hosted here, so /health honestly reports degraded</span></td></tr><tr><td><b>5</b></td><td><b>Governance API</b></td><td>Control plane: tenants, billing, metering, qualification dashboard.</td><td><span class='pill mut'>Qualified in evidence (BUG-016/019 fixes); not hosted on this website</span></td></tr><tr><td><b>6</b></td><td><b>ThreatShield AI</b></td><td>FastAPI detection service: NLP (7 attack categories), user-behaviour analytics, provenance attestation verification.</td><td><span class='pill ok'>33/33 tests (2026-10-28). Not hosted here — the demo gateway runs with ThreatShield scoring disabled and degrades gracefully, as designed</span></td></tr><tr><td><b>7</b></td><td><b>Royalty SDK</b></td><td>Node.js + Python SDK wrapping any API with zero-trust auth, field encryption, proof tokens, Merkle-DAG audit, trust scoring, policy governance.</td><td><span class='pill warn'>Python: 73 tests in the test report (20 unit + 53 integration). Node.js: written; the 2026-10-28 qualification amendment lists its test run as pending — see Evidence</span></td></tr><tr><td><b>8</b></td><td><b>Qualification Engine</b></td><td>12-step automated pipeline verifying every API before publication.</td><td><span class='pill ok'>82/82 tests (2026-10-16)</span></td></tr><tr><td><b>9</b></td><td><b>Reliability Layer</b></td><td>Config validation, crash tracking, graceful shutdown, DB backup, health monitoring.</td><td><span class='pill ok'>66/66 verification checks (2026-10-16)</span></td></tr><tr><td><b>10</b></td><td><b>Self-Healer</b></td><td>Autonomous restart with bounded exponential backoff and quarantine.</td><td><span class='pill ok'>35 tests per qualification doc (18 unit tests in the test-report subtotal)</span></td></tr><tr><td><b>11</b></td><td><b>UPRS</b></td><td>Unified Policy &amp; Risk Scoring with Ed25519 attestation.</td><td><span class='pill warn'>48 compliance-stack tests (2026-10-16). Currently on SQLite — PostgreSQL migration is a known outstanding item</span></td></tr><tr><td><b>12</b></td><td><b>RoyalUnifiedPlatform</b></td><td>Full SaaS platform: JWT auth, Stripe billing, multi-tenant isolation.</td><td><span class='pill warn'>111 tests (2026-10-02 release manifest). Stripe keys in the current deployment config are placeholders — billing infrastructure complete, live collection not activated</span></td></tr></tbody></table>
+<div class="card"><h3>Qualification status — stated exactly as the evidence states it</h3>
+<p>The Final Production Qualification document (v1.1.0, 2026-10-16, amended 2026-10-28 for v1.5.0) records the platform as <b>QUALIFIED_FOR_COMMERCIAL_DELIVERY</b> with 622 tests: 619 passed, 3 conditional skips, 0 failures. The independent cryptographic audit (2026-10-28) is more restrictive: it concludes the platform was <b>not recommended for handling sensitive data</b> until its HIGH findings are resolved. Code-level remediation of CRYPTO-001/003/007/008 was verified in the current source on 2026-11-23; CRYPTO-010 (Aura-7) remains open and no post-remediation re-audit is on file. This site does not use the phrase "production-ready" for the platform. Full reconciliation: <a href="/evidence/">Evidence</a>.</p></div>
+</main>
+<footer>Copyright © 2026 JAVA1KIND™. All Rights Reserved.<br><span class="small"></span></footer>
+</body>
+</html>

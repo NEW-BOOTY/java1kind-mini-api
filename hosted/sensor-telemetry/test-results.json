@@ -1,0 +1,18 @@
+{
+  "slug": "sensor-telemetry",
+  "domain": "iot",
+  "spec_hash": "657f07a206efec3d7c1ef8f165bac525262a8a1213f60d39e4ea980897a3c40e",
+  "gen_secs": 0.004,
+  "pytest_exit": 0,
+  "pytest_summary": "13 passed, 1 warning in 0.45s",
+  "test_secs": 0.9,
+  "smoke": {
+    "create": "PASS",
+    "read": "PASS",
+    "violation": "PASS (missing serial -> 422); auth-401 PASS",
+    "persistence": "PASS"
+  },
+  "smoke_ok": true,
+  "smoke_secs": 1.5,
+  "counted": true
+}

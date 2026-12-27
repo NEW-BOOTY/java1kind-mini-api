@@ -1,0 +1,36 @@
+{
+  "folder": "accounts-reconciliation",
+  "source": "v2",
+  "language": "python",
+  "spec_hash": "44e552edf2adb66c1d904e4e4306ce89cfca9efa096e0265f1eb8033ab222d84",
+  "tests_passed": "14 passed, 1 warning in 0.47s",
+  "qualification_state": "QUALIFIED",
+  "files": [
+    "attestation/20261124T031230Z-qual-accounts-reconciliation.json",
+    "python/Dockerfile",
+    "python/LICENSE",
+    "python/Makefile",
+    "python/Makefile.orig",
+    "python/README.md",
+    "python/app/__init__.py",
+    "python/app/db.py",
+    "python/app/main.py",
+    "python/app/security.py",
+    "python/attestation.json",
+    "python/docker-compose.yml",
+    "python/openapi.metadata.json",
+    "python/requirements.txt",
+    "python/royalty.yaml",
+    "python/spec.json",
+    "python/tests/test_main.py",
+    "qualification.json",
+    "spec.json",
+    "test-results.json"
+  ],
+  "attestation": {
+    "file": "attestation/20261124T031230Z-qual-accounts-reconciliation.json",
+    "sha256": "4828afa045cff944c19eb1577732c731c08c42d5c4e810554e1bf232a5486e84",
+    "algorithm": "hmac-sha256",
+    "signature_status": "signed"
+  }
+}

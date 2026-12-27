@@ -1,0 +1,18 @@
+{
+  "slug": "accounts-reconciliation",
+  "domain": "accounts",
+  "spec_hash": "44e552edf2adb66c1d904e4e4306ce89cfca9efa096e0265f1eb8033ab222d84",
+  "gen_secs": 0.003,
+  "pytest_exit": 0,
+  "pytest_summary": "14 passed, 1 warning in 0.47s",
+  "test_secs": 0.92,
+  "smoke": {
+    "create": "PASS",
+    "read": "PASS",
+    "violation": "PASS (missing account_number -> 422); auth-401 PASS",
+    "persistence": "PASS"
+  },
+  "smoke_ok": true,
+  "smoke_secs": 1.5,
+  "counted": true
+}

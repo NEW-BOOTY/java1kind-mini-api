@@ -1,0 +1,36 @@
+{
+  "folder": "cipher-key-registry",
+  "source": "v2",
+  "language": "python",
+  "spec_hash": "df05b975547272af45cf866b121c72df4251f3d14786c3ad8a45ce1a9d6e2953",
+  "tests_passed": "14 passed, 1 warning in 0.44s",
+  "qualification_state": "QUALIFIED",
+  "files": [
+    "attestation/20261124T031231Z-qual-cipher-key-registry.json",
+    "python/Dockerfile",
+    "python/LICENSE",
+    "python/Makefile",
+    "python/Makefile.orig",
+    "python/README.md",
+    "python/app/__init__.py",
+    "python/app/db.py",
+    "python/app/main.py",
+    "python/app/security.py",
+    "python/attestation.json",
+    "python/docker-compose.yml",
+    "python/openapi.metadata.json",
+    "python/requirements.txt",
+    "python/royalty.yaml",
+    "python/spec.json",
+    "python/tests/test_main.py",
+    "qualification.json",
+    "spec.json",
+    "test-results.json"
+  ],
+  "attestation": {
+    "file": "attestation/20261124T031231Z-qual-cipher-key-registry.json",
+    "sha256": "448f33c9f28a03d864fa65c9b2883043d91c46bea439d7b5af70993c8fb1f754",
+    "algorithm": "hmac-sha256",
+    "signature_status": "signed"
+  }
+}

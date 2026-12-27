@@ -1,0 +1,73 @@
+{
+  "description": "Books and loans; a loan's due date must not precede its loan date.",
+  "domain": "education",
+  "name": "Library Catalog API",
+  "resources": [
+    {
+      "fields": [
+        {
+          "name": "isbn",
+          "required": true,
+          "type": "string",
+          "unique": true
+        },
+        {
+          "name": "title",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "author",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "name": "book",
+      "plural": "books"
+    },
+    {
+      "fields": [
+        {
+          "name": "book_id",
+          "references": {
+            "resource": "books"
+          },
+          "required": true,
+          "type": "integer"
+        },
+        {
+          "format": "email",
+          "name": "borrower_email",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "loaned_on",
+          "required": true,
+          "type": "date"
+        },
+        {
+          "name": "due_on",
+          "required": true,
+          "type": "date"
+        },
+        {
+          "name": "returned_on",
+          "type": "date"
+        }
+      ],
+      "name": "loan",
+      "plural": "loans",
+      "rules": [
+        {
+          "field": "due_on",
+          "op": ">=",
+          "other": "loaned_on",
+          "type": "field_compare"
+        }
+      ]
+    }
+  ],
+  "slug": "library-catalog",
+  "version": "1.0.0"
+}

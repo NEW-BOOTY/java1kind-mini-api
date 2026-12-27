@@ -1,0 +1,15 @@
+[Unit]
+Description=Cloudflare Tunnel for API-mini Customers Service (api-mini-customers)
+After=network.target api-mini-customers.service
+Wants=api-mini-customers.service
+# Copyright © 2026 Devin B. Royal. All Rights Reserved.
+
+[Service]
+Type=simple
+ExecStartPre=/home/hatch/workspace/api-mini-platform/deploy/ensure-helpers.sh
+ExecStart=/home/hatch/workspace/api-mini-platform/deploy/run-tunnel-customers.sh
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

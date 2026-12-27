@@ -1,0 +1,7 @@
+# Copyright © Devin B. Royal. All Rights Reserved.
+# Copyright © 2026 Devin B. Royal. All Rights Reserved.
+api: credential-verification
+domain: credentials
+spec_hash: d35fe2229613ded7f92d825a3d0f7af41c455e1bfa175270ece0df26f8e4c76d
+generator: api-factory-v2/0.1.0
+royalty_model: platform-standard

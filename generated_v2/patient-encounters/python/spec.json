@@ -1,0 +1,65 @@
+{
+  "description": "Patients and their clinical encounters.",
+  "domain": "healthcare",
+  "name": "Patient Encounters API",
+  "resources": [
+    {
+      "fields": [
+        {
+          "name": "mrn",
+          "required": true,
+          "type": "string",
+          "unique": true
+        },
+        {
+          "name": "full_name",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "dob",
+          "required": true,
+          "type": "date"
+        }
+      ],
+      "name": "patient",
+      "plural": "patients"
+    },
+    {
+      "fields": [
+        {
+          "name": "patient_id",
+          "references": {
+            "resource": "patients"
+          },
+          "required": true,
+          "type": "integer"
+        },
+        {
+          "enum": [
+            "visit",
+            "lab",
+            "imaging",
+            "telehealth"
+          ],
+          "name": "kind",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "occurred_on",
+          "required": true,
+          "type": "date"
+        },
+        {
+          "name": "notes",
+          "type": "string"
+        }
+      ],
+      "name": "encounter",
+      "plural": "encounters"
+    }
+  ],
+  "slug": "patient-encounters",
+  "version": "1.0.0"
+}

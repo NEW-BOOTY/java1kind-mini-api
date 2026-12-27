@@ -1,0 +1,14 @@
+{
+  "domain": "legal",
+  "generator": "api-factory-v2/0.1.0",
+  "name": "Contract Register API",
+  "persistence": "sqlite",
+  "resources": [
+    "contracts"
+  ],
+  "rules": 2,
+  "slug": "contract-register",
+  "spec_hash": "d4da34c7251f2908e1e719b601a875b7ab9c7e4309d1c5696b8b9c59c8169f58",
+  "title": "Contract Register API",
+  "version": "1.0.0"
+}

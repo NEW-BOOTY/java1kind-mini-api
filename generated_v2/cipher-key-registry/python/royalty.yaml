@@ -1,0 +1,7 @@
+# Copyright © Devin B. Royal. All Rights Reserved.
+# Copyright © 2026 Devin B. Royal. All Rights Reserved.
+api: cipher-key-registry
+domain: credentials
+spec_hash: df05b975547272af45cf866b121c72df4251f3d14786c3ad8a45ce1a9d6e2953
+generator: api-factory-v2/0.1.0
+royalty_model: platform-standard

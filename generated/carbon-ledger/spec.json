@@ -1,0 +1,57 @@
+{
+  "description": "Emission sources and recorded CO2 output.",
+  "domain": "sustainability",
+  "name": "Carbon Ledger API",
+  "resources": [
+    {
+      "fields": [
+        {
+          "name": "name",
+          "required": true,
+          "type": "string",
+          "unique": true
+        },
+        {
+          "enum": [
+            "energy",
+            "travel",
+            "waste",
+            "supply_chain"
+          ],
+          "name": "category",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "name": "emission_source",
+      "plural": "emission_sources"
+    },
+    {
+      "fields": [
+        {
+          "name": "source_id",
+          "references": {
+            "resource": "emission_sources"
+          },
+          "required": true,
+          "type": "integer"
+        },
+        {
+          "min": 0,
+          "name": "co2_kg",
+          "required": true,
+          "type": "number"
+        },
+        {
+          "name": "recorded_on",
+          "required": true,
+          "type": "date"
+        }
+      ],
+      "name": "emission_record",
+      "plural": "emission_records"
+    }
+  ],
+  "slug": "carbon-ledger",
+  "version": "1.0.0"
+}

@@ -1,0 +1,17 @@
+{
+  "generated": "2026-11-23",
+  "source": "Bridge live listing of /Volumes/INTELLECTUAL-PROPERTY/API-mini/archived_apis and generated_apis, 2026-11-23 ~18:00 UTC",
+  "counts": {
+    "total": 9702,
+    "archived": 9702,
+    "generated": 0
+  },
+  "format": "entries are [slug, source] where source is 'archived' or 'generated'. Title, domain and capability are derived from the folder slug only; no description, price, language or test status is claimed per API.",
+  "description_template": "Sampled factory READMEs (3 folders read 2026-11-23) use the wording 'Generated from API Factory for the <Domain> domain.' \u2014 the catalog UI uses that template with the domain derived from each slug. Individual READMEs were not read for all 9,702 APIs.",
+  "language_note": "Implementation language varies per API and was NOT determined for every entry. A 40-folder random sample (30 archived, 10 generated) on 2026-11-23 found 23 python/ and 17 java/ top-level folders. Do not assume a language for any single API from this catalog.",
+  "status_note": "QUALIFIED_FOR_PILOT, NOT production-ready (Commercial Readiness Report 2026-10-01: 30 open failures, 4 critical). Per-API test/attestation status is not verified on this site; the sampled attestation.json used schema 'generated-api-attestation-placeholder'.",
+  "excluded": "None of the listed folders were excluded. The only non-folder entry in each listing (.DS_Store) is not an API and is not listed. 53 archived slugs have a short form (prefix-domain-timestamp-suffix, no capability words); their titles use the words present.",
+  "domains_sorted": [],
+  "copyright": "Copyright \u00a9 2026 JAVA1KIND™. All Rights Reserved.",
+  "relabel_note": "2026-11-23: the 40 entries first listed as generated were absorbed into archived_apis after the ~18:00 UTC listing and are relabeled archived here. generated_apis now holds a newer batch of 40 APIs (verified 2026-11-23: 40 folders, 0 slug overlap with this catalog, later timestamps) that is not in this catalog yet; adding them is a next-round update."
+}

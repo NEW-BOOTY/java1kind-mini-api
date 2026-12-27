@@ -1,0 +1,36 @@
+{
+  "folder": "fleet-vehicles",
+  "source": "v2",
+  "language": "python",
+  "spec_hash": "e251ad0089703b4a097abecc8449b17f4def31b0b48cd769c0d764c74051ed5e",
+  "tests_passed": "15 passed, 1 warning in 0.44s",
+  "qualification_state": "QUALIFIED",
+  "files": [
+    "attestation/20261124T031232Z-qual-fleet-vehicles.json",
+    "python/Dockerfile",
+    "python/LICENSE",
+    "python/Makefile",
+    "python/Makefile.orig",
+    "python/README.md",
+    "python/app/__init__.py",
+    "python/app/db.py",
+    "python/app/main.py",
+    "python/app/security.py",
+    "python/attestation.json",
+    "python/docker-compose.yml",
+    "python/openapi.metadata.json",
+    "python/requirements.txt",
+    "python/royalty.yaml",
+    "python/spec.json",
+    "python/tests/test_main.py",
+    "qualification.json",
+    "spec.json",
+    "test-results.json"
+  ],
+  "attestation": {
+    "file": "attestation/20261124T031232Z-qual-fleet-vehicles.json",
+    "sha256": "14278f865dd3ba29661d586ef0dc9052d53adc0025a7bc21512ba4d84301bde9",
+    "algorithm": "hmac-sha256",
+    "signature_status": "signed"
+  }
+}

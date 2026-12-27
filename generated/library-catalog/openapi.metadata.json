@@ -1,0 +1,15 @@
+{
+  "domain": "education",
+  "generator": "api-factory-v2/0.1.0",
+  "name": "Library Catalog API",
+  "persistence": "sqlite",
+  "resources": [
+    "books",
+    "loans"
+  ],
+  "rules": 1,
+  "slug": "library-catalog",
+  "spec_hash": "a1d30e5c0e6716a314069619525a06e02d616516a82db7b085a8d39aaa0939da",
+  "title": "Library Catalog API",
+  "version": "1.0.0"
+}

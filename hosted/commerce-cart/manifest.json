@@ -1,0 +1,36 @@
+{
+  "folder": "commerce-cart",
+  "source": "v2",
+  "language": "python",
+  "spec_hash": "62735333baee75017f4c72ff85e43090c868bde5c5e24cf64ebacb8fac62fd45",
+  "tests_passed": "16 passed, 1 warning in 0.49s",
+  "qualification_state": "QUALIFIED",
+  "files": [
+    "attestation/20261124T031231Z-qual-commerce-cart.json",
+    "python/Dockerfile",
+    "python/LICENSE",
+    "python/Makefile",
+    "python/Makefile.orig",
+    "python/README.md",
+    "python/app/__init__.py",
+    "python/app/db.py",
+    "python/app/main.py",
+    "python/app/security.py",
+    "python/attestation.json",
+    "python/docker-compose.yml",
+    "python/openapi.metadata.json",
+    "python/requirements.txt",
+    "python/royalty.yaml",
+    "python/spec.json",
+    "python/tests/test_main.py",
+    "qualification.json",
+    "spec.json",
+    "test-results.json"
+  ],
+  "attestation": {
+    "file": "attestation/20261124T031231Z-qual-commerce-cart.json",
+    "sha256": "2bda727fe4d141e7304f375378d8da27831ec3153666aa1dedd17e2058e690ee",
+    "algorithm": "hmac-sha256",
+    "signature_status": "signed"
+  }
+}

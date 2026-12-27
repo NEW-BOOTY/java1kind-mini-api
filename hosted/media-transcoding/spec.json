@@ -1,0 +1,83 @@
+{
+  "description": "Media assets and transcoding jobs with a processing status flow.",
+  "domain": "media",
+  "name": "Media Transcoding API",
+  "resources": [
+    {
+      "fields": [
+        {
+          "name": "title",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "source_uri",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "min": 1,
+          "name": "duration_seconds",
+          "required": true,
+          "type": "integer"
+        }
+      ],
+      "name": "media_asset",
+      "plural": "media_assets"
+    },
+    {
+      "fields": [
+        {
+          "name": "asset_id",
+          "references": {
+            "resource": "media_assets"
+          },
+          "required": true,
+          "type": "integer"
+        },
+        {
+          "enum": [
+            "mp4",
+            "webm",
+            "hls"
+          ],
+          "name": "target_format",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "default": "queued",
+          "enum": [
+            "queued",
+            "running",
+            "completed",
+            "failed"
+          ],
+          "name": "status",
+          "type": "string"
+        }
+      ],
+      "name": "transcode_job",
+      "plural": "transcode_jobs",
+      "status_transitions": {
+        "allowed": {
+          "completed": [],
+          "failed": [
+            "queued"
+          ],
+          "queued": [
+            "running",
+            "failed"
+          ],
+          "running": [
+            "completed",
+            "failed"
+          ]
+        },
+        "field": "status"
+      }
+    }
+  ],
+  "slug": "media-transcoding",
+  "version": "1.0.0"
+}

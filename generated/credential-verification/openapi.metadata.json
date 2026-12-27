@@ -1,0 +1,15 @@
+{
+  "domain": "credentials",
+  "generator": "api-factory-v2/0.1.0",
+  "name": "Credential Verification API",
+  "persistence": "sqlite",
+  "resources": [
+    "credentials",
+    "verifications"
+  ],
+  "rules": 1,
+  "slug": "credential-verification",
+  "spec_hash": "d35fe2229613ded7f92d825a3d0f7af41c455e1bfa175270ece0df26f8e4c76d",
+  "title": "Credential Verification API",
+  "version": "1.0.0"
+}

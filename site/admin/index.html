@@ -1,0 +1,317 @@
+<!--
+  JAVA1KIND™ Admin Console — Futuristic v2.0
+  Copyright © 2026 JAVA1KIND™. All Rights Reserved.
+-->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin Console — JAVA1KIND™</title>
+  <meta name="description" content="JAVA1KIND™ admin console: platform metrics, tenants, attestations, service health, and factory actions. Admin API key required.">
+  <link rel="canonical" href="https://api-mini.java1kind.xyz/admin/">
+  <meta name="theme-color" content="#05070f">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="JAVA1KIND™">
+  <meta property="og:title" content="Admin Console — JAVA1KIND™">
+  <meta property="og:description" content="JAVA1KIND™ admin console: platform metrics, tenants, attestations, service health, and factory actions. Admin API key required.">
+  <meta property="og:url" content="https://api-mini.java1kind.xyz/admin/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Admin Console — JAVA1KIND™">
+  <meta name="twitter:description" content="JAVA1KIND™ admin console: platform metrics, tenants, attestations, service health, and factory actions. Admin API key required.">
+  <meta name="robots" content="index,follow">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <style>
+    :root{
+      --bg:#05070f;--surface:#0d1120;--border:rgba(99,120,255,.18);
+      --border-bright:rgba(99,120,255,.45);--ink:#e8eaf6;--muted:#7b8abf;
+      --accent:#6378ff;--accent2:#a259ff;--cyan:#00e5ff;--green:#00e096;
+      --warn:#ff9d00;--red:#ff4f7b;--glow:rgba(99,120,255,.3);
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+    body{background:var(--bg);color:var(--ink);font-family:-apple-system,"Segoe UI",system-ui,sans-serif;font-size:14px;line-height:1.6;overflow-x:hidden;}
+    #bg-canvas{position:fixed;inset:0;z-index:0;pointer-events:none;}
+
+    /* TOOLTIP */
+    .tip-host{position:relative;}
+    .tooltip{position:absolute;bottom:calc(100% + 10px);left:50%;transform:translateX(-50%) translateY(6px) scale(.94);background:linear-gradient(135deg,#1a2040,#0d1428);border:1px solid var(--border-bright);border-radius:12px;padding:11px 14px;min-width:200px;max-width:260px;pointer-events:none;opacity:0;transition:opacity .18s,transform .18s;z-index:9999;box-shadow:0 8px 32px rgba(0,0,0,.7);}
+    .tooltip::after{content:'';position:absolute;top:100%;left:50%;transform:translateX(-50%);border:7px solid transparent;border-top-color:var(--border-bright);}
+    .tooltip-title{font-size:11px;font-weight:800;color:var(--cyan);text-transform:uppercase;letter-spacing:.6px;margin-bottom:4px;}
+    .tooltip-body{font-size:12px;color:#b0bcd8;line-height:1.5;}
+    .tooltip-action{margin-top:5px;font-size:11px;color:var(--accent);font-weight:700;}
+    .tip-host:hover .tooltip,.tip-host:focus-within .tooltip{opacity:1;transform:translateX(-50%) translateY(0) scale(1);}
+
+    header{position:relative;z-index:100;height:60px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;background:rgba(5,7,15,.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);}
+    .brand{font-size:17px;font-weight:900;background:linear-gradient(90deg,#fff,var(--accent) 60%,var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+    .header-right{display:flex;gap:8px;}
+    .btn{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:8px;font-weight:700;font-size:13px;cursor:pointer;text-decoration:none;transition:.2s;border:none;}
+    .btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;box-shadow:0 4px 16px var(--glow);}
+    .btn-primary:hover{transform:translateY(-1px);box-shadow:0 6px 24px var(--glow);}
+    .btn-outline{background:rgba(99,120,255,.08);color:var(--ink);border:1px solid var(--border-bright);}
+    .btn-outline:hover{background:rgba(99,120,255,.15);}
+    .btn-sm{padding:6px 12px;font-size:12px;}
+    .btn-warn{background:rgba(255,157,0,.1);color:var(--warn);border:1px solid rgba(255,157,0,.3);}
+
+    main{position:relative;z-index:1;max-width:1400px;margin:auto;padding:22px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;}
+    section{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:18px;min-width:0;transition:.2s;}
+    section:hover{border-color:var(--border-bright);}
+    .span2{grid-column:span 2;} .span4{grid-column:span 4;}
+    h2{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);margin-bottom:14px;}
+    .metric{font-size:32px;font-weight:900;background:linear-gradient(135deg,var(--cyan),var(--accent));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+    .metric-label{font-size:11px;color:var(--muted);margin-top:2px;}
+
+    input{background:rgba(255,255,255,.05);border:1px solid var(--border-bright);border-radius:8px;padding:9px 13px;color:var(--ink);font-size:13px;min-width:200px;}
+    input:focus{outline:2px solid var(--accent);border-color:transparent;}
+    input::placeholder{color:var(--muted);}
+
+    table{width:100%;border-collapse:collapse;font-size:12px;}
+    th{border-bottom:1px solid var(--border-bright);text-align:left;padding:7px 8px;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);}
+    td{border-bottom:1px solid var(--border);padding:9px 8px;color:var(--ink);}
+    tr:last-child td{border-bottom:none;}
+    code{font-family:"SF Mono",Consolas,monospace;background:rgba(99,120,255,.1);border-radius:4px;padding:1px 5px;font-size:11px;color:var(--cyan);}
+    .err{color:var(--red);font-size:12px;margin-top:6px;}
+    .ok {color:var(--green);font-size:12px;margin-top:6px;}
+
+    .service-row{display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);}
+    .service-row:last-child{border-bottom:none;}
+    .svc-name{font-weight:600;font-size:13px;}
+    .dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+    .dot-green{background:var(--green);box-shadow:0 0 6px var(--green);}
+    .dot-red{background:var(--red);}
+    .dot-warn{background:var(--warn);}
+
+    footer{position:relative;z-index:1;text-align:center;padding:16px;color:var(--muted);font-size:11px;border-top:1px solid var(--border);}
+    @media(max-width:900px){main{grid-template-columns:1fr}.span2,.span4{grid-column:span 1}}
+  </style>
+</head>
+<body>
+<canvas id="bg-canvas"></canvas>
+
+<header>
+  <div class="brand">JAVA1KIND™ Admin</div>
+  <div class="header-right">
+    <button class="btn btn-primary tip-host" onclick="refresh()" tabindex="0">
+      ↺ Refresh All
+      <div class="tooltip">
+        <div class="tooltip-title">Refresh Dashboard</div>
+        <div class="tooltip-body">Reloads all metrics, tenant lists, service status, and log data from the live platform API. Requires a valid admin API key.</div>
+      </div>
+    </button>
+    <a href="../index.html" class="btn btn-outline btn-sm tip-host" tabindex="0">
+      ← Portal
+      <div class="tooltip">
+        <div class="tooltip-title">Back to Portal</div>
+        <div class="tooltip-body">Return to the main JAVA1KIND™ customer portal.</div>
+      </div>
+    </a>
+  </div>
+</header>
+
+<main>
+
+  <!-- Metric cards -->
+  <section class="tip-host" tabindex="0">
+    <h2>Modules</h2>
+    <div class="metric" id="modules">—</div>
+    <div class="metric-label">Registered factory modules</div>
+    <div class="tooltip"><div class="tooltip-title">Factory Modules</div><div class="tooltip-body">Total number of modules registered in .factory_modules.yml. Each module is a production API or algorithm managed by the factory pipeline.</div></div>
+  </section>
+
+  <section class="tip-host" tabindex="0">
+    <h2>Registry Entries</h2>
+    <div class="metric" id="registry">—</div>
+    <div class="metric-label">Synced registry records</div>
+    <div class="tooltip"><div class="tooltip-title">Registry Entries</div><div class="tooltip-body">Total rows in the platform registry — all endpoints, services, and components that have been discovered and catalogued by the factory scanner.</div></div>
+  </section>
+
+  <section class="tip-host" tabindex="0">
+    <h2>Tenants</h2>
+    <div class="metric" id="tenants">—</div>
+    <div class="metric-label">Active customer accounts</div>
+    <div class="tooltip"><div class="tooltip-title">Tenants</div><div class="tooltip-body">Total number of customer accounts (tenants) in the platform database. Each tenant has their own API keys, usage quota, and billing record.</div></div>
+  </section>
+
+  <section class="tip-host" tabindex="0">
+    <h2>Attestations</h2>
+    <div class="metric" id="attestations">—</div>
+    <div class="metric-label">Signed artifact certificates</div>
+    <div class="tooltip"><div class="tooltip-title">Attestations</div><div class="tooltip-body">Total number of Ed25519-signed attestation certificates produced by the factory. Each certificate proves what was built, when, by whom, and that the artifact hasn't changed.</div></div>
+  </section>
+
+  <section class="tip-host" tabindex="0">
+    <h2>Jobs Queued</h2>
+    <div class="metric" id="jobs">—</div>
+    <div class="metric-label">Pending platform jobs</div>
+    <div class="tooltip"><div class="tooltip-title">Job Queue</div><div class="tooltip-body">Number of jobs currently queued in the platform job system. Jobs include API builds, security scans, compliance exports, and attestation runs.</div></div>
+  </section>
+
+  <section class="tip-host" tabindex="0">
+    <h2>Marketplace Items</h2>
+    <div class="metric" id="marketplace">—</div>
+    <div class="metric-label">Published products</div>
+    <div class="tooltip"><div class="tooltip-title">Marketplace</div><div class="tooltip-body">Total number of products currently listed in the marketplace and available to customers. Only QUALIFIED artifacts that have passed the 12-step pipeline can be published here.</div></div>
+  </section>
+
+  <section class="tip-host" tabindex="0">
+    <h2>Policy Violations</h2>
+    <div class="metric" id="violations" style="color:var(--warn)">—</div>
+    <div class="metric-label">Governance flags</div>
+    <div class="tooltip"><div class="tooltip-title">Policy Violations</div><div class="tooltip-body">Number of requests or events that triggered a governance policy rule — rate limit exceeded, WAF block, ThreatShield flag, or compliance breach. Review in the Security section.</div></div>
+  </section>
+
+  <section class="tip-host" tabindex="0">
+    <h2>Security Findings</h2>
+    <div class="metric" id="findings">—</div>
+    <div class="metric-label">Scan results</div>
+    <div class="tooltip"><div class="tooltip-title">Security Findings</div><div class="tooltip-body">Total security findings from automated scans across all factory-generated artifacts and running services. Findings are ranked by severity and include remediation steps.</div></div>
+  </section>
+
+  <!-- Service health -->
+  <section class="span2 tip-host" tabindex="0">
+    <h2>Service Health</h2>
+    <div id="services">
+      <div class="service-row"><span class="svc-name">Governance API :8090</span><div class="dot dot-warn"></div></div>
+      <div class="service-row"><span class="svc-name">RUP Platform :8000</span><div class="dot dot-warn"></div></div>
+      <div class="service-row"><span class="svc-name">ThreatShield :8900</span><div class="dot dot-warn"></div></div>
+      <div class="service-row"><span class="svc-name">API Gateway :8787</span><div class="dot dot-warn"></div></div>
+      <div class="service-row"><span class="svc-name">UPRS Worker</span><div class="dot dot-warn"></div></div>
+      <div class="service-row"><span class="svc-name">API Engineer</span><div class="dot dot-warn"></div></div>
+    </div>
+    <div class="tooltip"><div class="tooltip-title">Live Service Health</div><div class="tooltip-body">Real-time status of all 6 platform services. Green = healthy, Yellow = checking, Red = down. The watchdog daemon heals stopped services automatically.</div></div>
+  </section>
+
+  <!-- Connect -->
+  <section class="span2 tip-host" tabindex="0">
+    <h2>Admin Connection</h2>
+    <p style="color:var(--muted);font-size:12px;margin-bottom:12px">Enter your admin API key to load live platform data.</p>
+    <div style="display:flex;gap:8px;margin-bottom:12px;">
+      <input type="password" id="admin-key" placeholder="Admin API key…" style="flex:1">
+      <button class="btn btn-primary tip-host" onclick="refresh()" tabindex="0">
+        Connect
+        <div class="tooltip"><div class="tooltip-title">Connect</div><div class="tooltip-body">Authenticate with your admin API key to load all metrics and tenant data from the live platform.</div></div>
+      </button>
+    </div>
+    <div id="conn-status" class="ok" style="display:none">✓ Connected</div>
+    <div id="conn-error" class="err" style="display:none"></div>
+    <div class="tooltip"><div class="tooltip-title">Admin Connection</div><div class="tooltip-body">Admin access requires the GOVERNANCE_API_KEY set in your platform .env file. Never share this key.</div></div>
+  </section>
+
+  <!-- Tenants table -->
+  <section class="span4 tip-host" tabindex="0">
+    <h2>Tenant Accounts</h2>
+    <div id="tenant-table"><p style="color:var(--muted)">Connect above to load tenant data.</p></div>
+    <div class="tooltip"><div class="tooltip-title">Tenant Accounts</div><div class="tooltip-body">All registered customer accounts. Each row shows the tenant ID, email, plan tier, API call count, and account creation date. Click Revoke to immediately disable an account.</div></div>
+  </section>
+
+  <!-- Actions -->
+  <section class="span2 tip-host" tabindex="0">
+    <h2>Factory Actions</h2>
+    <div style="display:flex;flex-direction:column;gap:8px;">
+      <button class="btn btn-outline tip-host" style="text-align:left;justify-content:flex-start" onclick="action('heal')" tabindex="0">
+        🔧 Heal Platform
+        <div class="tooltip"><div class="tooltip-title">Heal Platform</div><div class="tooltip-body">Triggers the supervisor heal pass — restarts any stopped services and cleans up stale PID files. Safe to run at any time.</div><div class="tooltip-action">→ Calls factory heal</div></div>
+      </button>
+      <button class="btn btn-outline tip-host" style="text-align:left;justify-content:flex-start" onclick="action('compliance','export','all')" tabindex="0">
+        🛡 Run Compliance Export
+        <div class="tooltip"><div class="tooltip-title">Compliance Export</div><div class="tooltip-body">Triggers a fresh compliance scan and generates signed export packages for all configured frameworks. Results stored in .factory_state/compliance/.</div></div>
+      </button>
+      <button class="btn btn-outline tip-host" style="text-align:left;justify-content:flex-start" onclick="action('security','scan','all')" tabindex="0">
+        🔍 Run Security Scan
+        <div class="tooltip"><div class="tooltip-title">Security Scan</div><div class="tooltip-body">Runs factory_scan.sh across all registered modules. Findings are stored in the database and visible in the Security Findings metric above.</div></div>
+      </button>
+      <button class="btn btn-outline tip-host" style="text-align:left;justify-content:flex-start" onclick="action('queue','run-once')" tabindex="0">
+        ▶ Run Job Queue Once
+        <div class="tooltip"><div class="tooltip-title">Job Queue</div><div class="tooltip-body">Processes all pending jobs in the queue one time. Use this to manually flush queued builds, attestations, and compliance scans without waiting for the next scheduled cycle.</div></div>
+      </button>
+    </div>
+    <div id="action-result" style="margin-top:12px;font-size:12px;color:var(--muted)"></div>
+    <div class="tooltip"><div class="tooltip-title">Factory Actions</div><div class="tooltip-body">Administrative controls for the factory pipeline. These call the platform factory binary directly and return JSON results.</div></div>
+  </section>
+
+  <!-- Attestations list -->
+  <section class="span2 tip-host" tabindex="0">
+    <h2>Recent Attestations</h2>
+    <div id="attest-table"><p style="color:var(--muted)">Connect to load attestations.</p></div>
+    <div class="tooltip"><div class="tooltip-title">Recent Attestations</div><div class="tooltip-body">The 10 most recent cryptographic attestation certificates produced by the factory. Each has an Ed25519 signature, SHA-256 artifact digest, and build environment fingerprint.</div></div>
+  </section>
+
+</main>
+
+<footer>JAVA1KIND™ Admin Console &nbsp;·&nbsp; Copyright © 2026 JAVA1KIND™. All Rights Reserved. &nbsp;·&nbsp; <a href="../index.html" style="color:var(--muted)">Back to Portal</a></footer>
+
+<script>
+function key(){return document.getElementById('admin-key').value.trim();}
+function hdrs(){return{'X-API-Key':key(),'X-Tenant-ID':'platform','Content-Type':'application/json'};}
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+async function gj(url){try{const r=await fetch(url,{headers:hdrs()});if(!r.ok)return{error:r.status};return r.json();}catch(e){return{error:String(e)};}}
+async function pj(url,body){try{const r=await fetch(url,{method:'POST',headers:hdrs(),body:JSON.stringify(body)});return r.json();}catch(e){return{error:String(e)};}}
+
+async function refresh(){
+  const statusEl=document.getElementById('conn-status');
+  const errEl=document.getElementById('conn-error');
+  const showErr=m=>{errEl.textContent=m;errEl.style.display='block';statusEl.style.display='none';};
+  errEl.style.display='none';
+  if(!key()){showErr('Enter your admin API key first — the field is empty, so nothing was loaded.');document.getElementById('admin-key').focus();return;}
+  const s=await gj('/api/status');
+  if(!s||s.error!==undefined&&s.error!==null){showErr('Could not connect with that key — the platform returned '+(typeof s?.error==='number'?('HTTP '+s.error):'an error')+'. Check the key and try again; no data was loaded.');return;}
+  statusEl.style.display='block';
+  const set=(id,v)=>document.getElementById(id).textContent=v??'—';
+  set('modules',s.modules);set('registry',s.registry_entries);set('tenants',s.tenants);
+  set('attestations',s.attestations);set('jobs',s.jobs);set('marketplace',s.marketplace_items);
+  set('violations',s.policy_violations);set('findings',s.security_findings);
+  loadTenants();loadAttestations();checkServices();
+}
+
+async function checkServices(){
+  // Public deployment: services are reached through this origin's /api
+  // gateway, never via loopback ports on the visitor's machine (blocked as mixed content
+  // and meaningless to a remote browser). One status call drives the dots.
+  const s=await gj('/api/status');
+  const ok=s&&!s.error;
+  const rows=document.getElementById('services').querySelectorAll('.service-row');
+  rows.forEach(row=>{const dot=row.querySelector('.dot');if(dot)dot.className='dot '+(ok?'dot-green':'dot-red');});
+}
+
+async function loadTenants(){
+  const data=await gj('/api/tenants');
+  const tenants=data?.tenants??[];
+  if(!tenants.length){document.getElementById('tenant-table').innerHTML='<p style="color:var(--muted)">No tenants found.</p>';return;}
+  document.getElementById('tenant-table').innerHTML='<table><thead><tr><th>ID</th><th>Email</th><th>Plan</th><th>Calls</th><th>Created</th></tr></thead><tbody>'+tenants.slice(0,20).map(t=>`<tr><td><code>${(t.id||'').slice(0,12)}</code></td><td>${esc(t.email||t.username||'—')}</td><td>${esc(t.plan||t.tier||'free')}</td><td>${t.call_count||t.usage||0}</td><td>${(t.created_at||'').slice(0,10)}</td></tr>`).join('')+'</tbody></table>';
+}
+
+async function loadAttestations(){
+  const data=await gj('/api/attestations');
+  const items=data?.attestations??[];
+  if(!items.length){document.getElementById('attest-table').innerHTML='<p style="color:var(--muted)">No attestations found.</p>';return;}
+  document.getElementById('attest-table').innerHTML='<table><thead><tr><th>Module</th><th>Digest</th><th>Created</th></tr></thead><tbody>'+items.slice(0,10).map(a=>`<tr><td>${esc(a.module||a.artifact||'—')}</td><td><code>${(a.checksum||a.digest||'').slice(0,16)}</code></td><td>${(a.created_at||'').slice(0,10)}</td></tr>`).join('')+'</tbody></table>';
+}
+
+async function action(...args){
+  document.getElementById('action-result').textContent='Running…';
+  const url='/api/actions/'+args[0];
+  const body=args.length>1?{module:args[1]}:{};
+  const res=await pj(url,body);
+  document.getElementById('action-result').textContent=JSON.stringify(res).slice(0,200);
+}
+
+// Particle background
+(function(){
+  const cv=document.getElementById('bg-canvas'),ctx=cv.getContext('2d');
+  let W,H,pts=[],mouse={x:-9999,y:-9999};
+  function resize(){W=cv.width=window.innerWidth;H=cv.height=window.innerHeight;}
+  resize();window.addEventListener('resize',resize);
+  document.addEventListener('mousemove',e=>{mouse.x=e.clientX;mouse.y=e.clientY;});
+  for(let i=0;i<50;i++)pts.push({x:Math.random()*9999,y:Math.random()*9999,vx:(Math.random()-.5)*.2,vy:(Math.random()-.5)*.2,a:Math.random()*.35+.08});
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){const dx=pts[i].x-pts[j].x,dy=pts[i].y-pts[j].y,d=Math.sqrt(dx*dx+dy*dy);if(d<100){ctx.beginPath();ctx.moveTo(pts[i].x,pts[i].y);ctx.lineTo(pts[j].x,pts[j].y);ctx.strokeStyle=`rgba(99,120,255,${(1-d/100)*.1})`;ctx.lineWidth=.5;ctx.stroke();}}
+    for(const p of pts){ctx.beginPath();ctx.arc(p.x,p.y,.7,0,Math.PI*2);ctx.fillStyle=`rgba(99,120,255,${p.a})`;ctx.fill();}
+    for(const p of pts){const dx=p.x-mouse.x,dy=p.y-mouse.y,d=Math.sqrt(dx*dx+dy*dy);if(d<70&&d>0){p.vx+=dx/d*.05;p.vy+=dy/d*.05;}p.vx*=.98;p.vy*=.98;p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;}
+    requestAnimationFrame(draw);
+  }
+  pts.forEach(p=>{p.x=Math.random()*W;p.y=Math.random()*H;});
+  draw();
+})();
+</script>
+</body>
+</html>

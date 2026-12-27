@@ -1,0 +1,217 @@
+{
+  "schema": "qualification-record-v1",
+  "copyright": "Copyright \u00a9 Devin B. Royal. All Rights Reserved.",
+  "slug": "realestate-listings",
+  "api_dir": "/home/hatch/workspace/api-mini-platform/api-mini/generated_v2/realestate-listings/python",
+  "language": "python",
+  "state": "QUALIFIED",
+  "retry_count": 0,
+  "failure_class": null,
+  "created_at": "2026-11-24T02:46:31Z",
+  "updated_at": "2026-11-24T03:12:33Z",
+  "transitions": [
+    {
+      "from": "GENERATED",
+      "to": "BUILDING",
+      "at": "2026-11-24T02:46:32Z",
+      "note": "qualification started"
+    },
+    {
+      "from": "BUILDING",
+      "to": "TESTING",
+      "at": "2026-11-24T02:46:33Z",
+      "note": "unit tests"
+    },
+    {
+      "from": "TESTING",
+      "to": "RUNNING",
+      "at": "2026-11-24T02:46:34Z",
+      "note": "starting application"
+    },
+    {
+      "from": "RUNNING",
+      "to": "VERIFYING",
+      "at": "2026-11-24T02:46:35Z",
+      "note": "HTTP verification"
+    },
+    {
+      "from": "VERIFYING",
+      "to": "QUARANTINED",
+      "at": "2026-11-24T02:46:35Z",
+      "note": "hard failure: authentication enforcement failed"
+    },
+    {
+      "from": "BUILDING",
+      "to": "BUILDING",
+      "at": "2026-11-24T03:00:19Z",
+      "note": "owner-requested requalification via CLI"
+    },
+    {
+      "from": "BUILDING",
+      "to": "TESTING",
+      "at": "2026-11-24T03:00:21Z",
+      "note": "unit tests"
+    },
+    {
+      "from": "TESTING",
+      "to": "RUNNING",
+      "at": "2026-11-24T03:00:22Z",
+      "note": "starting application"
+    },
+    {
+      "from": "RUNNING",
+      "to": "VERIFYING",
+      "at": "2026-11-24T03:00:23Z",
+      "note": "HTTP verification"
+    },
+    {
+      "from": "VERIFYING",
+      "to": "QUALIFIED",
+      "at": "2026-11-24T03:00:24Z",
+      "note": "all 12 steps passed"
+    }
+  ],
+  "diagnostics": [
+    {
+      "level": "ERROR",
+      "message": "authentication enforcement failed",
+      "at": "2026-11-24T02:46:35Z"
+    }
+  ],
+  "evidence": {
+    "step_01_03": "passed",
+    "step_04": "passed",
+    "step_06": "ready",
+    "qualification_started_at": "2026-11-24T03:00:20Z",
+    "policy_version": "1.0.0",
+    "step_01_artifact_validation": {
+      "step": "artifact_validation",
+      "missing_files": [],
+      "metadata_valid": true,
+      "metadata_error": "",
+      "source_digest": "bb64f0681672f7d46f5ac657292ef45410cf3828b63445568e331595ee9d2ab2",
+      "passed": true
+    },
+    "step_02_dependency_resolution": {
+      "step": "dependency_resolution",
+      "passed": true,
+      "mode": "system-packages-in-process",
+      "versions": {
+        "fastapi": "0.115.12",
+        "uvicorn": "0.54.0",
+        "pytest": "9.2.0",
+        "pydantic": "2.14.4",
+        "httpx": "0.28.1"
+      }
+    },
+    "step_03_source_compilation": {
+      "step": "source_compilation",
+      "passed": true,
+      "returncode": 0,
+      "stdout": "tests/test_main.py::test_health_public\ntests/test_main.py::test_auth_required\ntests/test_main.py::test_listings_create_get_list\ntests/test_main.py::test_listings_persistence_across_clients\ntests/test_main.py::test_listings_missing_required_mls_number\ntests/test_main.py::test_listings_unique_mls_number\ntests/test_main.py::test_listings_min_price_cents\ntests/test_main.py::test_listings_enum_status\ntests/test_main.py::test_listings_status_transitions\ntests/test_main.py::test_listings_delete_restricted\ntests/test_main.py::test_showings_create_get_list\ntests/test_main.py::test_showings_persistence_across_clients\ntests/test_main.py::test_showings_missing_required_listing_id\ntests/test_main.py::test_showings_fk_listing_id\ntests/test_main.py::test_showings_delete_flow\n\n=============================== warnings summary ===============================\n../../../../runner-venv/lib/python3.12/site-packages/starlette/testclient.py:37\n  /home/hatch/workspace/api-mini-platform/runner-venv/lib/python3.12/site-packages/starlette/testclient.py:37: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.\n    _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n15 tests collected in 0.35s\n",
+      "stderr": ""
+    },
+    "step_04_unit_tests": {
+      "step": "unit_tests",
+      "passed": true,
+      "returncode": 0,
+      "test_summary": {
+        "passed": 15,
+        "failed": 0,
+        "errors": 0
+      },
+      "stdout": "============================= test session starts ==============================\ncollecting ... collected 15 items\n\ntests/test_main.py::test_health_public PASSED                            [  6%]\ntests/test_main.py::test_auth_required PASSED                            [ 13%]\ntests/test_main.py::test_listings_create_get_list PASSED                 [ 20%]\ntests/test_main.py::test_listings_persistence_across_clients PASSED      [ 26%]\ntests/test_main.py::test_listings_missing_required_mls_number PASSED     [ 33%]\ntests/test_main.py::test_listings_unique_mls_number PASSED               [ 40%]\ntests/test_main.py::test_listings_min_price_cents PASSED                 [ 46%]\ntests/test_main.py::test_listings_enum_status PASSED                     [ 53%]\ntests/test_main.py::test_listings_status_transitions PASSED              [ 60%]\ntests/test_main.py::test_listings_delete_restricted PASSED               [ 66%]\ntests/test_main.py::test_showings_create_get_list PASSED                 [ 73%]\ntests/test_main.py::test_showings_persistence_across_clients PASSED      [ 80%]\ntests/test_main.py::test_showings_missing_required_listing_id PASSED     [ 86%]\ntests/test_main.py::test_showings_fk_listing_id PASSED                   [ 93%]\ntests/test_main.py::test_showings_delete_flow PASSED                     [100%]\n\n=============================== warnings summary ===============================\n../../../../runner-venv/lib/python3.12/site-packages/starlette/testclient.py:37\n  /home/hatch/workspace/api-mini-platform/runner-venv/lib/python3.12/site-packages/starlette/testclient.py:37: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.\n    _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n======================== 15 passed, 1 warning in 0.46s =========================\n",
+      "stderr": ""
+    },
+    "step_05_startup": {
+      "passed": true
+    },
+    "step_06_readiness": {
+      "step": "readiness",
+      "passed": true,
+      "url": "http://127.0.0.1:35291/health",
+      "timeout": 60
+    },
+    "step_07_http_health": {
+      "step": "http_health",
+      "status_code": 200,
+      "body": {
+        "status": "ok",
+        "service": "Real Estate Listings API",
+        "spec_hash": "5065a440966770fe6e75d69a082b98e09380533724993c6be321591c7940e144"
+      },
+      "passed": true,
+      "expected_status": 200
+    },
+    "step_08_compliance_validation": {
+      "step": "openapi_validation",
+      "status_code": 200,
+      "body": {
+        "service": "Real Estate Listings API",
+        "spec_hash": "5065a440966770fe6e75d69a082b98e09380533724993c6be321591c7940e144",
+        "domain": "realestate",
+        "resources": [
+          "listings",
+          "showings"
+        ],
+        "persistence": "sqlite",
+        "generator": "api-factory-v2/0.1.0",
+        "tenant_aware": false,
+        "metering_enabled": true,
+        "attestation": "attestation.json (unsigned - attestation signing inactive)"
+      },
+      "required_fields": [
+        "service",
+        "tenant_aware",
+        "metering_enabled",
+        "attestation"
+      ],
+      "missing_fields": [],
+      "passed": true
+    },
+    "step_09_auth": {
+      "step": "auth_verification",
+      "probe_route_source": "spec",
+      "items_url": "http://127.0.0.1:35291/api/v1/listings",
+      "no_key_status": 401,
+      "wrong_key_status": 401,
+      "valid_key_status": 200,
+      "no_key_rejected": true,
+      "wrong_key_rejected": true,
+      "valid_key_accepted": true,
+      "passed": true
+    },
+    "step_10_negative_security": {
+      "step": "negative_security_tests",
+      "probe_route_source": "spec",
+      "oversized_input_status": 422,
+      "invalid_enum_status": 422,
+      "empty_name_status": 422,
+      "bad_tenant_status": 200,
+      "oversized_rejected": true,
+      "invalid_enum_rejected": true,
+      "empty_name_rejected": true,
+      "bad_tenant_rejected": false,
+      "passed": true
+    },
+    "step_11_resources": {
+      "step": "resource_verification",
+      "pid": 25784,
+      "memory_mb": 48.2,
+      "cpu_pct": 0.0,
+      "within_bounds": true,
+      "passed": true
+    },
+    "step_12_shutdown": {
+      "step": "graceful_shutdown",
+      "exit_code": -15,
+      "port_free": true,
+      "process_output_tail": "",
+      "passed": true
+    },
+    "qualification_completed_at": "2026-11-24T03:00:24Z"
+  },
+  "attestation_path": "/home/hatch/workspace/api-mini-platform/api-mini/.factory_state/attestations/20261124T031233Z-qual-realestate-listings.json",
+  "inventory_path": null,
+  "published": false
+}

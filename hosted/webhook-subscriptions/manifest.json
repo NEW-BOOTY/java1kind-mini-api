@@ -1,0 +1,36 @@
+{
+  "folder": "webhook-subscriptions",
+  "source": "v2",
+  "language": "python",
+  "spec_hash": "bc1badb1f39e40d58b93db74264ad13acb9c87c6a8ace1f4ca674b3fe16e103f",
+  "tests_passed": "12 passed, 1 warning in 0.42s",
+  "qualification_state": "QUALIFIED",
+  "files": [
+    "attestation/20261124T031233Z-qual-webhook-subscriptions.json",
+    "python/Dockerfile",
+    "python/LICENSE",
+    "python/Makefile",
+    "python/Makefile.orig",
+    "python/README.md",
+    "python/app/__init__.py",
+    "python/app/db.py",
+    "python/app/main.py",
+    "python/app/security.py",
+    "python/attestation.json",
+    "python/docker-compose.yml",
+    "python/openapi.metadata.json",
+    "python/requirements.txt",
+    "python/royalty.yaml",
+    "python/spec.json",
+    "python/tests/test_main.py",
+    "qualification.json",
+    "spec.json",
+    "test-results.json"
+  ],
+  "attestation": {
+    "file": "attestation/20261124T031233Z-qual-webhook-subscriptions.json",
+    "sha256": "bb0bae4d8cd7dd3c0433966feedba50a955d6a56c0a79be7bba3935b0501a1a3",
+    "algorithm": "hmac-sha256",
+    "signature_status": "signed"
+  }
+}

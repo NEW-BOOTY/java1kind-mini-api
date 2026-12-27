@@ -1,0 +1,18 @@
+{
+  "slug": "licensing-permits",
+  "domain": "licensing",
+  "spec_hash": "66c78b4d2a4e61b53b93cb7bdba6b6ab8b231387b6e9e203a16db0899ec839ec",
+  "gen_secs": 0.003,
+  "pytest_exit": 0,
+  "pytest_summary": "15 passed, 1 warning in 0.45s",
+  "test_secs": 0.93,
+  "smoke": {
+    "create": "PASS",
+    "read": "PASS",
+    "violation": "PASS (missing permit_number -> 422); auth-401 PASS",
+    "persistence": "PASS"
+  },
+  "smoke_ok": true,
+  "smoke_secs": 1.34,
+  "counted": true
+}

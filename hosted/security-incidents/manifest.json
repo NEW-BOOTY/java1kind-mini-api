@@ -1,0 +1,36 @@
+{
+  "folder": "security-incidents",
+  "source": "v2",
+  "language": "python",
+  "spec_hash": "e9d281ec1d9e8af55ce0ea260a389dbe71cb055ce32c1f240ac6c97f641f18d4",
+  "tests_passed": "15 passed, 1 warning in 0.43s",
+  "qualification_state": "QUALIFIED",
+  "files": [
+    "attestation/20261124T031233Z-qual-security-incidents.json",
+    "python/Dockerfile",
+    "python/LICENSE",
+    "python/Makefile",
+    "python/Makefile.orig",
+    "python/README.md",
+    "python/app/__init__.py",
+    "python/app/db.py",
+    "python/app/main.py",
+    "python/app/security.py",
+    "python/attestation.json",
+    "python/docker-compose.yml",
+    "python/openapi.metadata.json",
+    "python/requirements.txt",
+    "python/royalty.yaml",
+    "python/spec.json",
+    "python/tests/test_main.py",
+    "qualification.json",
+    "spec.json",
+    "test-results.json"
+  ],
+  "attestation": {
+    "file": "attestation/20261124T031233Z-qual-security-incidents.json",
+    "sha256": "7eb9033f77787117ad0d3be47575a5a03349767e85ef923edfa5eaeaadc9d7c9",
+    "algorithm": "hmac-sha256",
+    "signature_status": "signed"
+  }
+}

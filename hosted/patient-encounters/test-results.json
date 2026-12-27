@@ -1,0 +1,18 @@
+{
+  "slug": "patient-encounters",
+  "domain": "healthcare",
+  "spec_hash": "bd3541fe9481bba298c84717f204fe87988b84600f6deed1336c8dd7b5a37dc6",
+  "gen_secs": 0.003,
+  "pytest_exit": 0,
+  "pytest_summary": "13 passed, 1 warning in 0.46s",
+  "test_secs": 0.98,
+  "smoke": {
+    "create": "PASS",
+    "read": "PASS",
+    "violation": "PASS (missing mrn -> 422); auth-401 PASS",
+    "persistence": "PASS"
+  },
+  "smoke_ok": true,
+  "smoke_secs": 1.5,
+  "counted": true
+}

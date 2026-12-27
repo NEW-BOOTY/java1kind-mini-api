@@ -1,0 +1,7 @@
+# Copyright © Devin B. Royal. All Rights Reserved.
+# Copyright © 2026 Devin B. Royal. All Rights Reserved.
+api: licensing-permits
+domain: licensing
+spec_hash: 66c78b4d2a4e61b53b93cb7bdba6b6ab8b231387b6e9e203a16db0899ec839ec
+generator: api-factory-v2/0.1.0
+royalty_model: platform-standard

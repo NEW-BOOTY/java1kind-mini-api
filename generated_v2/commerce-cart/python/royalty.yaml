@@ -1,0 +1,7 @@
+# Copyright © Devin B. Royal. All Rights Reserved.
+# Copyright © 2026 Devin B. Royal. All Rights Reserved.
+api: commerce-cart
+domain: commerce
+spec_hash: 62735333baee75017f4c72ff85e43090c868bde5c5e24cf64ebacb8fac62fd45
+generator: api-factory-v2/0.1.0
+royalty_model: platform-standard

@@ -1,0 +1,18 @@
+{
+  "slug": "loyalty-points-ledger",
+  "domain": "loyalty",
+  "spec_hash": "34b3b804e13730a9e4ae6646fb93d6ae33826061e2123fd64aadd121221790ac",
+  "gen_secs": 0.002,
+  "pytest_exit": 0,
+  "pytest_summary": "17 passed, 1 warning in 0.48s",
+  "test_secs": 1.44,
+  "smoke": {
+    "create": "PASS",
+    "read": "PASS",
+    "violation": "PASS (missing email -> 422); auth-401 PASS",
+    "persistence": "PASS"
+  },
+  "smoke_ok": true,
+  "smoke_secs": 1.45,
+  "counted": true
+}

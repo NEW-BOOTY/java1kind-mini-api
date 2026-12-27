@@ -1,0 +1,34 @@
+/* Copyright © 2026 Devin B. Royal. All Rights Reserved. */
+:root{--bg:#0b0e14;--surface:#121722;--surface2:#171e2c;--text:#e6eaf2;--muted:#9aa7bb;--border:#263146;--accent:#2dd4a7;--accent2:#3b82f6;--on-accent:#04120d}
+*{box-sizing:border-box}html{color-scheme:dark}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif}
+a{color:var(--accent)}code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--surface2);padding:.1em .35em;border-radius:4px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.site-header{position:sticky;top:0;background:rgba(11,14,20,.92);border-bottom:1px solid var(--border);backdrop-filter:blur(8px);z-index:10}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:14px;padding-bottom:14px;flex-wrap:wrap}
+.brand{color:var(--text);text-decoration:none;font-weight:800;letter-spacing:.02em}.brand span{color:var(--accent)}
+nav{display:flex;gap:18px;align-items:center;flex-wrap:wrap}nav a{color:var(--muted);text-decoration:none}nav a:hover{color:var(--text)}
+.btn{display:inline-block;background:var(--accent);color:var(--on-accent);font-weight:700;text-decoration:none;padding:11px 18px;border-radius:8px;border:1px solid var(--accent);cursor:pointer;font-size:1rem}
+.btn.ghost{background:transparent;color:var(--text);border-color:var(--border)}.btn.small{padding:7px 12px}
+.hero{padding:64px 0 40px;border-bottom:1px solid var(--border);background:linear-gradient(180deg,#0e1420,#0b0e14)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center}
+h1{font-size:2rem;line-height:1.25;margin:.2em 0 .5em}h2{margin-top:1.6em}h3{margin:.4em 0}
+.eyebrow{color:var(--accent);font-family:ui-monospace,Menlo,monospace;font-size:.82rem;letter-spacing:.12em;text-transform:uppercase;margin:0}
+.lead{color:var(--muted);font-size:1.12rem}.proof{color:var(--accent);font-weight:700}.muted{color:var(--muted)}.small{font-size:.9rem}
+.shot{margin:0}.shot img{width:100%;height:auto;border:1px solid var(--border);border-radius:10px;display:block}.shot figcaption{color:var(--muted);font-size:.85rem;margin-top:8px}.shot.wide{margin:24px 0}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:24px 0 48px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:20px 0 40px}
+.card,.step{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:6px}
+.card p{color:var(--muted);margin:.2em 0}.card .aud{font-size:.92rem}.card .btn{margin-top:auto;align-self:flex-start}
+.card-top{display:flex;justify-content:space-between;align-items:center}.badge{background:#123528;color:var(--accent);border:1px solid #1f5c46;padding:2px 9px;border-radius:999px;font-size:.8rem;font-weight:700}.price{color:var(--muted);font-family:ui-monospace,Menlo,monospace}
+.step span{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-weight:800}
+.section-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
+.honest{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:8px 24px 20px;margin-bottom:48px}
+.page{padding:44px 0 56px}.page.narrow{max-width:760px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 4px}.chip{background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:999px;padding:7px 14px;cursor:pointer}.chip.active{background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:700}
+.table-wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;margin:16px 0;background:var(--surface)}th,td{border:1px solid var(--border);padding:11px 14px;text-align:left}thead th{background:var(--surface2)}
+.receive li{margin:.35em 0}.note{border-left:3px solid var(--accent);padding:6px 14px;color:var(--muted)}
+form{display:grid;gap:16px;margin-top:24px}label{display:grid;gap:6px;font-weight:600}input,select,textarea{background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:11px 12px;font:inherit}form .btn{justify-self:start}
+footer{border-top:1px solid var(--border);padding:28px 0;margin-top:12px}.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+@media(max-width:900px){.grid,.grid3,.hero-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.grid,.grid3,.hero-grid{grid-template-columns:1fr}h1{font-size:1.55rem}.hero{padding:40px 0 28px}}
+/* Copyright © 2026 Devin B. Royal. All Rights Reserved. */

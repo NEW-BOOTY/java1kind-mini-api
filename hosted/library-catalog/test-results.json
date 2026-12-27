@@ -1,0 +1,18 @@
+{
+  "slug": "library-catalog",
+  "domain": "education",
+  "spec_hash": "a1d30e5c0e6716a314069619525a06e02d616516a82db7b085a8d39aaa0939da",
+  "gen_secs": 0.003,
+  "pytest_exit": 0,
+  "pytest_summary": "13 passed, 1 warning in 0.41s",
+  "test_secs": 0.85,
+  "smoke": {
+    "create": "PASS",
+    "read": "PASS",
+    "violation": "PASS (missing isbn -> 422); auth-401 PASS",
+    "persistence": "PASS"
+  },
+  "smoke_ok": true,
+  "smoke_secs": 1.44,
+  "counted": true
+}

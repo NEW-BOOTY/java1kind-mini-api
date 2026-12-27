@@ -1,0 +1,7 @@
+# Copyright © Devin B. Royal. All Rights Reserved.
+# Copyright © 2026 Devin B. Royal. All Rights Reserved.
+api: subscription-billing
+domain: billing
+spec_hash: dd00218014b56a6c448c9233ae59eb5203918a253eebef95cd1f8aaadfb59fe1
+generator: api-factory-v2/0.1.0
+royalty_model: platform-standard

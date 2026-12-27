@@ -1,0 +1,68 @@
+{
+  "description": "Vehicles and their maintenance history.",
+  "domain": "logistics",
+  "name": "Fleet Vehicles API",
+  "resources": [
+    {
+      "fields": [
+        {
+          "name": "vin",
+          "required": true,
+          "type": "string",
+          "unique": true
+        },
+        {
+          "name": "make",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "default": 0,
+          "min": 0,
+          "name": "odometer_km",
+          "type": "integer"
+        }
+      ],
+      "name": "vehicle",
+      "plural": "vehicles"
+    },
+    {
+      "fields": [
+        {
+          "name": "vehicle_id",
+          "references": {
+            "resource": "vehicles"
+          },
+          "required": true,
+          "type": "integer"
+        },
+        {
+          "enum": [
+            "oil",
+            "tires",
+            "brakes",
+            "inspection"
+          ],
+          "name": "service_kind",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "min": 0,
+          "name": "odometer_km",
+          "required": true,
+          "type": "integer"
+        },
+        {
+          "name": "serviced_on",
+          "required": true,
+          "type": "date"
+        }
+      ],
+      "name": "maintenance_record",
+      "plural": "maintenance_records"
+    }
+  ],
+  "slug": "fleet-vehicles",
+  "version": "1.0.0"
+}

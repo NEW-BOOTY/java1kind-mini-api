@@ -1,0 +1,36 @@
+{
+  "folder": "licensing-permits",
+  "source": "v2",
+  "language": "python",
+  "spec_hash": "66c78b4d2a4e61b53b93cb7bdba6b6ab8b231387b6e9e203a16db0899ec839ec",
+  "tests_passed": "15 passed, 1 warning in 0.45s",
+  "qualification_state": "QUALIFIED",
+  "files": [
+    "attestation/20261124T031233Z-qual-licensing-permits.json",
+    "python/Dockerfile",
+    "python/LICENSE",
+    "python/Makefile",
+    "python/Makefile.orig",
+    "python/README.md",
+    "python/app/__init__.py",
+    "python/app/db.py",
+    "python/app/main.py",
+    "python/app/security.py",
+    "python/attestation.json",
+    "python/docker-compose.yml",
+    "python/openapi.metadata.json",
+    "python/requirements.txt",
+    "python/royalty.yaml",
+    "python/spec.json",
+    "python/tests/test_main.py",
+    "qualification.json",
+    "spec.json",
+    "test-results.json"
+  ],
+  "attestation": {
+    "file": "attestation/20261124T031233Z-qual-licensing-permits.json",
+    "sha256": "555370af024959ac32ce20f7bf8e8d6d61a05e990e06ba03dde3b0d1b90eb71f",
+    "algorithm": "hmac-sha256",
+    "signature_status": "signed"
+  }
+}

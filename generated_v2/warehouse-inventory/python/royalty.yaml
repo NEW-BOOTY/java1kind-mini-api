@@ -1,0 +1,7 @@
+# Copyright © Devin B. Royal. All Rights Reserved.
+# Copyright © 2026 Devin B. Royal. All Rights Reserved.
+api: warehouse-inventory
+domain: inventory
+spec_hash: 8d2cd1bea937a1ce40eef4bd2826fae808da16250c04e5acaab897152d6527a0
+generator: api-factory-v2/0.1.0
+royalty_model: platform-standard

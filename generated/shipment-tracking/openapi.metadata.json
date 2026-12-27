@@ -1,0 +1,14 @@
+{
+  "domain": "logistics",
+  "generator": "api-factory-v2/0.1.0",
+  "name": "Shipment Tracking API",
+  "persistence": "sqlite",
+  "resources": [
+    "shipments"
+  ],
+  "rules": 1,
+  "slug": "shipment-tracking",
+  "spec_hash": "ea54b2433f311b5ed54cfe39d46cfb1b74269b912bc8554f876887a5b94bc782",
+  "title": "Shipment Tracking API",
+  "version": "1.0.0"
+}

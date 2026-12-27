@@ -1,0 +1,72 @@
+{
+  "description": "Ledger accounts whose balance is the computed sum of journal entries.",
+  "domain": "accounts",
+  "name": "Accounts Reconciliation API",
+  "resources": [
+    {
+      "fields": [
+        {
+          "name": "account_number",
+          "required": true,
+          "type": "string",
+          "unique": true
+        },
+        {
+          "name": "name",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "currency",
+          "pattern": "^[A-Z]{3}$",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "computed": {
+            "aggregate": "sum",
+            "field": "amount_cents",
+            "fk": "account_id",
+            "resource": "journal_entries"
+          },
+          "name": "balance_cents",
+          "type": "integer"
+        }
+      ],
+      "name": "account",
+      "plural": "accounts"
+    },
+    {
+      "fields": [
+        {
+          "name": "account_id",
+          "references": {
+            "resource": "accounts"
+          },
+          "required": true,
+          "type": "integer"
+        },
+        {
+          "max": 100000000,
+          "min": -100000000,
+          "name": "amount_cents",
+          "required": true,
+          "type": "integer"
+        },
+        {
+          "name": "memo",
+          "type": "string"
+        },
+        {
+          "name": "posted_on",
+          "required": true,
+          "type": "date"
+        }
+      ],
+      "name": "journal_entry",
+      "plural": "journal_entries"
+    }
+  ],
+  "slug": "accounts-reconciliation",
+  "version": "1.0.0"
+}

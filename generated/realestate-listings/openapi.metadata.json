@@ -1,0 +1,15 @@
+{
+  "domain": "realestate",
+  "generator": "api-factory-v2/0.1.0",
+  "name": "Real Estate Listings API",
+  "persistence": "sqlite",
+  "resources": [
+    "listings",
+    "showings"
+  ],
+  "rules": 1,
+  "slug": "realestate-listings",
+  "spec_hash": "5065a440966770fe6e75d69a082b98e09380533724993c6be321591c7940e144",
+  "title": "Real Estate Listings API",
+  "version": "1.0.0"
+}

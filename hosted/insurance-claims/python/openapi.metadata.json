@@ -1,0 +1,15 @@
+{
+  "domain": "insurance",
+  "generator": "api-factory-v2/0.1.0",
+  "name": "Insurance Claims API",
+  "persistence": "sqlite",
+  "resources": [
+    "policies",
+    "claims"
+  ],
+  "rules": 1,
+  "slug": "insurance-claims",
+  "spec_hash": "386f232c5e050fe00bfe546b97dc81272219f0fc80bcc807a828e7b53c44dc11",
+  "title": "Insurance Claims API",
+  "version": "1.0.0"
+}

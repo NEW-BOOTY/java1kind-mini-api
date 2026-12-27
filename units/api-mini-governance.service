@@ -1,0 +1,15 @@
+[Unit]
+Description=JAVA1KIND API-mini Governance API (services/governance_api) — gateway upstream :8765
+After=network.target
+# Copyright © 2026 Devin B. Royal. All Rights Reserved.
+
+[Service]
+Type=simple
+WorkingDirectory=/home/hatch/workspace/api-mini-platform/api-mini
+EnvironmentFile=/home/hatch/workspace/api-mini-platform/governance.env
+ExecStart=/usr/bin/python3 /home/hatch/workspace/api-mini-platform/api-mini/services/governance_api/app/server.py
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

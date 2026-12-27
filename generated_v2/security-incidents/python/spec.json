@@ -1,0 +1,90 @@
+{
+  "description": "Security incidents with a response lifecycle and analyst notes.",
+  "domain": "cybersecurity",
+  "name": "Security Incidents API",
+  "resources": [
+    {
+      "fields": [
+        {
+          "name": "reference",
+          "required": true,
+          "type": "string",
+          "unique": true
+        },
+        {
+          "enum": [
+            "low",
+            "medium",
+            "high",
+            "critical"
+          ],
+          "name": "severity",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "default": "open",
+          "enum": [
+            "open",
+            "investigating",
+            "contained",
+            "resolved"
+          ],
+          "name": "status",
+          "type": "string"
+        },
+        {
+          "name": "detected_at",
+          "required": true,
+          "type": "datetime"
+        }
+      ],
+      "name": "incident",
+      "plural": "incidents",
+      "status_transitions": {
+        "allowed": {
+          "contained": [
+            "resolved"
+          ],
+          "investigating": [
+            "contained",
+            "resolved"
+          ],
+          "open": [
+            "investigating",
+            "resolved"
+          ],
+          "resolved": []
+        },
+        "field": "status"
+      }
+    },
+    {
+      "fields": [
+        {
+          "name": "incident_id",
+          "references": {
+            "resource": "incidents"
+          },
+          "required": true,
+          "type": "integer"
+        },
+        {
+          "name": "author",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "min_length": 3,
+          "name": "body",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "name": "incident_note",
+      "plural": "incident_notes"
+    }
+  ],
+  "slug": "security-incidents",
+  "version": "1.0.0"
+}

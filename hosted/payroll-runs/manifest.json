@@ -1,0 +1,36 @@
+{
+  "folder": "payroll-runs",
+  "source": "v2",
+  "language": "python",
+  "spec_hash": "8c6c1f49a011f37819f96a802fd25aa4a0819b35190920e38547c284bd4dfd95",
+  "tests_passed": "15 passed, 1 warning in 0.43s",
+  "qualification_state": "QUALIFIED",
+  "files": [
+    "attestation/20261124T031233Z-qual-payroll-runs.json",
+    "python/Dockerfile",
+    "python/LICENSE",
+    "python/Makefile",
+    "python/Makefile.orig",
+    "python/README.md",
+    "python/app/__init__.py",
+    "python/app/db.py",
+    "python/app/main.py",
+    "python/app/security.py",
+    "python/attestation.json",
+    "python/docker-compose.yml",
+    "python/openapi.metadata.json",
+    "python/requirements.txt",
+    "python/royalty.yaml",
+    "python/spec.json",
+    "python/tests/test_main.py",
+    "qualification.json",
+    "spec.json",
+    "test-results.json"
+  ],
+  "attestation": {
+    "file": "attestation/20261124T031233Z-qual-payroll-runs.json",
+    "sha256": "aef528b6c0f183cb3b87e98b95347c14e6b7f3f804d41f8f8df55c423650f656",
+    "algorithm": "hmac-sha256",
+    "signature_status": "signed"
+  }
+}

@@ -1,0 +1,7 @@
+# Copyright © Devin B. Royal. All Rights Reserved.
+# Copyright © 2026 Devin B. Royal. All Rights Reserved.
+api: invoice-issuing
+domain: invoicing
+spec_hash: e1f3fd6accb4ecf6762466e636fd57df3557e494e64a3b57d799109d43a937e5
+generator: api-factory-v2/0.1.0
+royalty_model: platform-standard

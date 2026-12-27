@@ -1,0 +1,6 @@
+# Copyright © Devin B. Royal. All Rights Reserved.
+fastapi==0.115.12
+uvicorn>=0.30
+pydantic>=2.7
+pytest>=8
+httpx>=0.27

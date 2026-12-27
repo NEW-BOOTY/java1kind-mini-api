@@ -1,0 +1,36 @@
+{
+  "folder": "carbon-ledger",
+  "source": "v2",
+  "language": "python",
+  "spec_hash": "34dfce2c5af4ad0c8a6f3e7d1971d449a1c497e46aed2a72b48f2a7e7aaed8a9",
+  "tests_passed": "14 passed, 1 warning in 0.50s",
+  "qualification_state": "QUALIFIED",
+  "files": [
+    "attestation/20261124T031231Z-qual-carbon-ledger.json",
+    "python/Dockerfile",
+    "python/LICENSE",
+    "python/Makefile",
+    "python/Makefile.orig",
+    "python/README.md",
+    "python/app/__init__.py",
+    "python/app/db.py",
+    "python/app/main.py",
+    "python/app/security.py",
+    "python/attestation.json",
+    "python/docker-compose.yml",
+    "python/openapi.metadata.json",
+    "python/requirements.txt",
+    "python/royalty.yaml",
+    "python/spec.json",
+    "python/tests/test_main.py",
+    "qualification.json",
+    "spec.json",
+    "test-results.json"
+  ],
+  "attestation": {
+    "file": "attestation/20261124T031231Z-qual-carbon-ledger.json",
+    "sha256": "3a79b9df3d783fcc97e8aa0ca3dd266ceaef1c22ee1c92999e3c7f048dd86257",
+    "algorithm": "hmac-sha256",
+    "signature_status": "signed"
+  }
+}

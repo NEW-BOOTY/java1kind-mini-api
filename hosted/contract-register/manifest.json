@@ -1,0 +1,36 @@
+{
+  "folder": "contract-register",
+  "source": "v2",
+  "language": "python",
+  "spec_hash": "d4da34c7251f2908e1e719b601a875b7ab9c7e4309d1c5696b8b9c59c8169f58",
+  "tests_passed": "11 passed, 1 warning in 0.42s",
+  "qualification_state": "QUALIFIED",
+  "files": [
+    "attestation/20261124T031231Z-qual-contract-register.json",
+    "python/Dockerfile",
+    "python/LICENSE",
+    "python/Makefile",
+    "python/Makefile.orig",
+    "python/README.md",
+    "python/app/__init__.py",
+    "python/app/db.py",
+    "python/app/main.py",
+    "python/app/security.py",
+    "python/attestation.json",
+    "python/docker-compose.yml",
+    "python/openapi.metadata.json",
+    "python/requirements.txt",
+    "python/royalty.yaml",
+    "python/spec.json",
+    "python/tests/test_main.py",
+    "qualification.json",
+    "spec.json",
+    "test-results.json"
+  ],
+  "attestation": {
+    "file": "attestation/20261124T031231Z-qual-contract-register.json",
+    "sha256": "9772406108de07006dafe941db34153a8761febae41e6a6d55b96e50d6e121d6",
+    "algorithm": "hmac-sha256",
+    "signature_status": "signed"
+  }
+}

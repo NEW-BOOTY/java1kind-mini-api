@@ -1,0 +1,87 @@
+{
+  "description": "Providers and appointments; an appointment must end after it starts.",
+  "domain": "healthcare",
+  "name": "Appointment Scheduling API",
+  "resources": [
+    {
+      "fields": [
+        {
+          "name": "name",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "specialty",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "name": "provider",
+      "plural": "providers"
+    },
+    {
+      "fields": [
+        {
+          "name": "provider_id",
+          "references": {
+            "resource": "providers"
+          },
+          "required": true,
+          "type": "integer"
+        },
+        {
+          "format": "email",
+          "name": "patient_email",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "starts_at",
+          "required": true,
+          "type": "datetime"
+        },
+        {
+          "name": "ends_at",
+          "required": true,
+          "type": "datetime"
+        },
+        {
+          "default": "scheduled",
+          "enum": [
+            "scheduled",
+            "completed",
+            "no_show",
+            "cancelled"
+          ],
+          "name": "status",
+          "type": "string"
+        }
+      ],
+      "name": "appointment",
+      "plural": "appointments",
+      "rules": [
+        {
+          "field": "ends_at",
+          "op": ">",
+          "other": "starts_at",
+          "type": "field_compare"
+        }
+      ],
+      "status_transitions": {
+        "allowed": {
+          "cancelled": [],
+          "completed": [],
+          "no_show": [],
+          "scheduled": [
+            "completed",
+            "no_show",
+            "cancelled"
+          ]
+        },
+        "field": "status"
+      }
+    }
+  ],
+  "slug": "appointment-scheduling",
+  "version": "1.0.0"
+}

@@ -1,0 +1,7 @@
+# Copyright © 2026 JAVA1KIND™. All Rights Reserved.
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /customer/
+
+Sitemap: https://api-mini.java1kind.xyz/sitemap.xml

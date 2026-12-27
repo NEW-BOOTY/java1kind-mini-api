@@ -1,0 +1,36 @@
+{
+  "folder": "warehouse-inventory",
+  "source": "v2",
+  "language": "python",
+  "spec_hash": "8d2cd1bea937a1ce40eef4bd2826fae808da16250c04e5acaab897152d6527a0",
+  "tests_passed": "16 passed, 1 warning in 0.45s",
+  "qualification_state": "QUALIFIED",
+  "files": [
+    "attestation/20261124T031233Z-qual-warehouse-inventory.json",
+    "python/Dockerfile",
+    "python/LICENSE",
+    "python/Makefile",
+    "python/Makefile.orig",
+    "python/README.md",
+    "python/app/__init__.py",
+    "python/app/db.py",
+    "python/app/main.py",
+    "python/app/security.py",
+    "python/attestation.json",
+    "python/docker-compose.yml",
+    "python/openapi.metadata.json",
+    "python/requirements.txt",
+    "python/royalty.yaml",
+    "python/spec.json",
+    "python/tests/test_main.py",
+    "qualification.json",
+    "spec.json",
+    "test-results.json"
+  ],
+  "attestation": {
+    "file": "attestation/20261124T031233Z-qual-warehouse-inventory.json",
+    "sha256": "4ea8bfb8b65805500fbef0e85820e01b021dd004c00c4264909252ceb0d312a0",
+    "algorithm": "hmac-sha256",
+    "signature_status": "signed"
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "description": "Courses and student enrollments.",
+  "domain": "education",
+  "name": "Course Catalog API",
+  "resources": [
+    {
+      "fields": [
+        {
+          "name": "code",
+          "required": true,
+          "type": "string",
+          "unique": true
+        },
+        {
+          "name": "title",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "max": 12,
+          "min": 1,
+          "name": "credits",
+          "required": true,
+          "type": "integer"
+        }
+      ],
+      "name": "course",
+      "plural": "courses"
+    },
+    {
+      "fields": [
+        {
+          "name": "course_id",
+          "references": {
+            "resource": "courses"
+          },
+          "required": true,
+          "type": "integer"
+        },
+        {
+          "format": "email",
+          "name": "student_email",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "enum": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "F"
+          ],
+          "name": "grade",
+          "type": "string"
+        },
+        {
+          "name": "enrolled_on",
+          "required": true,
+          "type": "date"
+        }
+      ],
+      "name": "enrollment",
+      "plural": "enrollments"
+    }
+  ],
+  "slug": "course-catalog",
+  "version": "1.0.0"
+}

@@ -1,0 +1,15 @@
+{
+  "domain": "commerce",
+  "generator": "api-factory-v2/0.1.0",
+  "name": "Commerce Cart API",
+  "persistence": "sqlite",
+  "resources": [
+    "carts",
+    "cart_items"
+  ],
+  "rules": 1,
+  "slug": "commerce-cart",
+  "spec_hash": "62735333baee75017f4c72ff85e43090c868bde5c5e24cf64ebacb8fac62fd45",
+  "title": "Commerce Cart API",
+  "version": "1.0.0"
+}

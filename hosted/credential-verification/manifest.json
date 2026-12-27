@@ -1,0 +1,36 @@
+{
+  "folder": "credential-verification",
+  "source": "v2",
+  "language": "python",
+  "spec_hash": "d35fe2229613ded7f92d825a3d0f7af41c455e1bfa175270ece0df26f8e4c76d",
+  "tests_passed": "15 passed, 1 warning in 0.42s",
+  "qualification_state": "QUALIFIED",
+  "files": [
+    "attestation/20261124T031232Z-qual-credential-verification.json",
+    "python/Dockerfile",
+    "python/LICENSE",
+    "python/Makefile",
+    "python/Makefile.orig",
+    "python/README.md",
+    "python/app/__init__.py",
+    "python/app/db.py",
+    "python/app/main.py",
+    "python/app/security.py",
+    "python/attestation.json",
+    "python/docker-compose.yml",
+    "python/openapi.metadata.json",
+    "python/requirements.txt",
+    "python/royalty.yaml",
+    "python/spec.json",
+    "python/tests/test_main.py",
+    "qualification.json",
+    "spec.json",
+    "test-results.json"
+  ],
+  "attestation": {
+    "file": "attestation/20261124T031232Z-qual-credential-verification.json",
+    "sha256": "52b9ad63c0d6f0fa990ccf9f3c85313ce1091c6e71ea9c687e0758b6d737722f",
+    "algorithm": "hmac-sha256",
+    "signature_status": "signed"
+  }
+}

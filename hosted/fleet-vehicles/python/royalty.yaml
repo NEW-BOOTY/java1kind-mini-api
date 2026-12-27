@@ -1,0 +1,7 @@
+# Copyright © Devin B. Royal. All Rights Reserved.
+# Copyright © 2026 Devin B. Royal. All Rights Reserved.
+api: fleet-vehicles
+domain: logistics
+spec_hash: e251ad0089703b4a097abecc8449b17f4def31b0b48cd769c0d764c74051ed5e
+generator: api-factory-v2/0.1.0
+royalty_model: platform-standard

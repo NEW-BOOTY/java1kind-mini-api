@@ -1,0 +1,15 @@
+{
+  "domain": "iot",
+  "generator": "api-factory-v2/0.1.0",
+  "name": "Sensor Telemetry API",
+  "persistence": "sqlite",
+  "resources": [
+    "devices",
+    "readings"
+  ],
+  "rules": 0,
+  "slug": "sensor-telemetry",
+  "spec_hash": "657f07a206efec3d7c1ef8f165bac525262a8a1213f60d39e4ea980897a3c40e",
+  "title": "Sensor Telemetry API",
+  "version": "1.0.0"
+}

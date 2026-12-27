@@ -1,0 +1,71 @@
+{
+  "description": "Shipments with a delivery status flow.",
+  "domain": "logistics",
+  "name": "Shipment Tracking API",
+  "resources": [
+    {
+      "fields": [
+        {
+          "name": "tracking_code",
+          "required": true,
+          "type": "string",
+          "unique": true
+        },
+        {
+          "name": "origin",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "destination",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "default": "label_created",
+          "enum": [
+            "label_created",
+            "in_transit",
+            "out_for_delivery",
+            "delivered",
+            "returned"
+          ],
+          "name": "status",
+          "type": "string"
+        },
+        {
+          "name": "shipped_on",
+          "required": true,
+          "type": "date"
+        },
+        {
+          "name": "delivered_on",
+          "type": "date"
+        }
+      ],
+      "name": "shipment",
+      "plural": "shipments",
+      "status_transitions": {
+        "allowed": {
+          "delivered": [],
+          "in_transit": [
+            "out_for_delivery",
+            "returned"
+          ],
+          "label_created": [
+            "in_transit",
+            "returned"
+          ],
+          "out_for_delivery": [
+            "delivered",
+            "returned"
+          ],
+          "returned": []
+        },
+        "field": "status"
+      }
+    }
+  ],
+  "slug": "shipment-tracking",
+  "version": "1.0.0"
+}

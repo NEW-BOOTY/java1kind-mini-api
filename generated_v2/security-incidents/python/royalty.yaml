@@ -1,0 +1,7 @@
+# Copyright © Devin B. Royal. All Rights Reserved.
+# Copyright © 2026 Devin B. Royal. All Rights Reserved.
+api: security-incidents
+domain: cybersecurity
+spec_hash: e9d281ec1d9e8af55ce0ea260a389dbe71cb055ce32c1f240ac6c97f641f18d4
+generator: api-factory-v2/0.1.0
+royalty_model: platform-standard

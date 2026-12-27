@@ -1,0 +1,61 @@
+{
+  "description": "Webhook endpoints and their delivery attempts.",
+  "domain": "webhooks",
+  "name": "Webhook Subscriptions API",
+  "resources": [
+    {
+      "fields": [
+        {
+          "name": "url",
+          "pattern": "^https://",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "secret_hint",
+          "type": "string"
+        },
+        {
+          "default": true,
+          "name": "active",
+          "type": "boolean"
+        }
+      ],
+      "name": "endpoint",
+      "plural": "endpoints"
+    },
+    {
+      "fields": [
+        {
+          "name": "endpoint_id",
+          "references": {
+            "resource": "endpoints"
+          },
+          "required": true,
+          "type": "integer"
+        },
+        {
+          "name": "event_type",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "max": 599,
+          "min": 100,
+          "name": "status_code",
+          "required": true,
+          "type": "integer"
+        },
+        {
+          "name": "delivered_at",
+          "required": true,
+          "type": "datetime"
+        }
+      ],
+      "name": "delivery",
+      "plural": "deliveries"
+    }
+  ],
+  "slug": "webhook-subscriptions",
+  "version": "1.0.0"
+}

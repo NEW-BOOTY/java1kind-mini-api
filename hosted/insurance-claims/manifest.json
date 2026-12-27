@@ -1,0 +1,36 @@
+{
+  "folder": "insurance-claims",
+  "source": "v2",
+  "language": "python",
+  "spec_hash": "386f232c5e050fe00bfe546b97dc81272219f0fc80bcc807a828e7b53c44dc11",
+  "tests_passed": "16 passed, 1 warning in 0.48s",
+  "qualification_state": "QUALIFIED",
+  "files": [
+    "attestation/20261124T031232Z-qual-insurance-claims.json",
+    "python/Dockerfile",
+    "python/LICENSE",
+    "python/Makefile",
+    "python/Makefile.orig",
+    "python/README.md",
+    "python/app/__init__.py",
+    "python/app/db.py",
+    "python/app/main.py",
+    "python/app/security.py",
+    "python/attestation.json",
+    "python/docker-compose.yml",
+    "python/openapi.metadata.json",
+    "python/requirements.txt",
+    "python/royalty.yaml",
+    "python/spec.json",
+    "python/tests/test_main.py",
+    "qualification.json",
+    "spec.json",
+    "test-results.json"
+  ],
+  "attestation": {
+    "file": "attestation/20261124T031232Z-qual-insurance-claims.json",
+    "sha256": "236f2c2bb92454d290e7ce1a570336d611973049def6c34300f078b826928d06",
+    "algorithm": "hmac-sha256",
+    "signature_status": "signed"
+  }
+}

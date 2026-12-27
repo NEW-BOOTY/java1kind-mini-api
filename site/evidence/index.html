@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evidence — JAVA1KIND™ API-mini</title>
+<meta name="description" content="Test execution, production qualification and cryptographic audit data from API-mini's own release_evidence, with dates and provenance.">
+<link rel="canonical" href="https://api-mini.java1kind.xyz/evidence/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JAVA1KIND™">
+<meta property="og:title" content="Evidence — JAVA1KIND™ API-mini">
+<meta property="og:description" content="Test execution, production qualification and cryptographic audit data from API-mini's own release_evidence, with dates and provenance.">
+<meta property="og:url" content="https://api-mini.java1kind.xyz/evidence/">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<style>
+:root{--bg:#05070f;--surface:#0d1120;--surface2:#121828;--border:rgba(99,120,255,.18);--border-bright:rgba(99,120,255,.45);--ink:#e8eaf6;--muted:#7b8abf;--accent:#6378ff;--accent2:#a259ff;--cyan:#00e5ff;--green:#00e096;--warn:#ff9d00;--red:#ff4f7b;--radius:14px}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,"Segoe UI",system-ui,sans-serif;font-size:15px;line-height:1.65}
+a{color:var(--accent)}a:hover{color:var(--cyan)}
+nav{position:sticky;top:0;z-index:50;background:rgba(5,7,15,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);padding:14px 24px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+nav .brand{font-weight:800;color:var(--ink);text-decoration:none;font-size:16px;margin-right:8px}
+nav a.nl{color:var(--muted);text-decoration:none;font-size:13.5px;padding:6px 10px;border-radius:8px}
+nav a.nl:hover{color:var(--ink);background:rgba(99,120,255,.1)}
+main{max-width:1080px;margin:0 auto;padding:44px 24px 60px}
+h1{font-size:32px;line-height:1.25;margin-bottom:12px}
+h2{font-size:21px;margin:34px 0 12px;color:var(--ink)}
+h3{font-size:16px;margin:20px 0 8px}
+p.lede{color:var(--muted);font-size:16.5px;max-width:760px}
+p,li{color:#c6cdea} .muted{color:var(--muted)} .small{font-size:13px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px 22px;margin:14px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin:14px 0}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:11.5px;font-weight:700;letter-spacing:.3px}
+.pill.ok{background:rgba(0,224,150,.14);color:var(--green)} .pill.warn{background:rgba(255,157,0,.14);color:var(--warn)}
+.pill.bad{background:rgba(255,79,123,.14);color:var(--red)} .pill.info{background:rgba(0,229,255,.12);color:var(--cyan)}
+.pill.mut{background:rgba(123,138,191,.15);color:var(--muted)}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13.5px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--border);vertical-align:top}
+th{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.5px}
+pre{background:#070a16;border:1px solid var(--border);border-radius:10px;padding:14px;overflow-x:auto;font-size:12.5px;color:#a9f0d1;white-space:pre-wrap;word-break:break-word}
+code{font-family:ui-monospace,Menlo,Consolas,monospace}
+button{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border:0;border-radius:10px;padding:9px 16px;font-weight:700;cursor:pointer;font-size:13.5px}
+button.sec{background:var(--surface2);color:var(--ink);border:1px solid var(--border-bright)}
+textarea{width:100%;background:#070a16;color:var(--ink);border:1px solid var(--border);border-radius:10px;padding:12px;font-family:ui-monospace,Menlo,monospace;font-size:13px;min-height:84px}
+footer{border-top:1px solid var(--border);padding:22px 24px;text-align:center;color:var(--muted);font-size:13px}
+.kpi{display:flex;gap:14px;flex-wrap:wrap;margin:18px 0}
+.kpi .k{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px 18px;min-width:150px}
+.kpi .k .v{font-size:24px;font-weight:800}.kpi .k .l{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.5px}
+</style>
+</head>
+<body>
+<nav>
+  <a class="brand" href="/">JAVA1KIND™ API-mini</a>
+  <a class="nl" href="/auth/login">Sign in</a>
+  <a class="nl" href="/app/">Dashboard</a>
+  <a class="nl" href="/marketplace/">Marketplace</a>
+  <a class="nl" href="/platform/">Platform</a>
+  <a class="nl" href="/gateway/">Live Gateway</a>
+  <a class="nl" href="/evidence/">Evidence</a>
+  
+  <a class="nl" href="/pricing/">Pricing</a>
+  <a class="nl" href="/customer/">Customer</a>
+</nav>
+<main>
+<h1>Evidence — what the project's own reports support</h1>
+<p class="lede">All numbers below come from <code>API-mini/release_evidence/</code>, read from the owner's drive on 2026-11-23. Each figure carries its report date. Where the owner's handoff brief and the evidence disagree, this page follows the evidence and flags it. Machine-readable copy: <a href="/data/evidence.json">/data/evidence.json</a>.</p>
+<div class="kpi">
+<div class="k"><div class="v">622</div><div class="l">Tests (2026-10-28)</div></div>
+<div class="k"><div class="v">619</div><div class="l">Passed</div></div>
+<div class="k"><div class="v">3</div><div class="l">Conditional skips</div></div>
+<div class="k"><div class="v">0</div><div class="l">Failures</div></div>
+</div>
+<div class="card"><h3>Qualification timeline — how the status actually evolved</h3>
+<table><thead><tr><th>Date</th><th>Document</th><th>Status / result</th></tr></thead><tbody>
+<tr><td>2026-10-01</td><td>Commercial Readiness Report + qualification amendment</td><td><span class="pill warn">QUALIFIED_FOR_PILOT</span> 30 new test failures documented; 4 critical security findings open</td></tr>
+<tr><td>2026-10-02</td><td>Production Release Manifest (v1.0.0-rc.3)</td><td>111/111 RoyalUnifiedPlatform tests passing; TF-001/002/003 failures resolved</td></tr>
+<tr><td>2026-10-16</td><td>Final Production Qualification v1.1.0 + Test Execution Report v1.1.0</td><td><span class="pill ok">QUALIFIED_FOR_COMMERCIAL_DELIVERY</span> 474 tests at qualification time; the test report's full summary table totals 576, all passing</td></tr>
+<tr><td>2026-10-28</td><td>Qualification amendment (v1.5.0) + Cryptographic Audit CRYPTO-AUDIT-2026-001</td><td>622 tests: 619 passed, 3 skipped — qualification maintained. Crypto audit separately: <b>not recommended for handling sensitive data</b> until HIGH findings resolve</td></tr>
+<tr><td>2026-11-23</td><td>Source re-inspection for this site (via owner Bridge)</td><td>CRYPTO-001/003/007/008 remediation verified present in current code; CRYPTO-010 still open; no post-remediation re-audit on file</td></tr>
+</tbody></table></div>
+<h2>Component test evidence</h2>
+<table><thead><tr><th>Component</th><th>Tests</th><th>Source (date)</th></tr></thead><tbody>
+<tr><td>ThreatShield AI (NLP, UBA, Provenance)</td><td>33 passed</td><td>Test Execution Report v1.5.0 section (2026-10-28)</td></tr>
+<tr><td>Royalty SDK — Python</td><td>73 (20 unit + 53 integration)</td><td>Test Execution Report (2026-10-28). The qualification amendment's summary table says 74 — a one-test discrepancy between the two documents; this page uses the test report's own arithmetic</td></tr>
+<tr><td>Royalty SDK — Node.js</td><td>Written; test run pending</td><td>Qualification amendment (2026-10-28): "WRITTEN — pending vitest install". The brief's "25 tests, all pass" is <b>not supported</b> by these reports and is not claimed here</td></tr>
+<tr><td>Gateway + ThreatShield integration</td><td>16 passed, 3 skipped</td><td>Test Execution Report (2026-10-28)</td></tr>
+<tr><td>Qualification Engine</td><td>82 passed</td><td>Test Execution Report (2026-10-16)</td></tr>
+<tr><td>Reliability Layer</td><td>66 passed</td><td>Test Execution Report (2026-10-16)</td></tr>
+<tr><td>Self-Healer</td><td>35 (qualification doc); 18 unit in test-report subtotal</td><td>Both documents (2026-10-16)</td></tr>
+<tr><td>RoyalUnifiedPlatform suites</td><td>111 passed</td><td>Production Release Manifest (2026-10-02)</td></tr>
+<tr><td>UPRS compliance stack</td><td>48 passed</td><td>Test Execution Report (2026-10-16)</td></tr>
+<tr><td>Multi-language artifacts (11 languages)</td><td>142 passed</td><td>Test Execution Report (2026-10-16)</td></tr>
+<tr><td>Control Panel</td><td>16 tests in project suite</td><td>services/control_panel/tests (re-run on a sandbox copy 2026-11-23: 10 passed, 1 skipped, 5 fail only where they read live project data absent from the sandbox)</td></tr>
+</tbody></table>
+<h2>Cryptographic audit — CRYPTO-AUDIT-2026-001 (2026-10-28, platform v1.5.0)</h2>
+<div class="card">
+<p>10 findings: <b>0 critical · 3 HIGH · 2 medium · 4 low · 1 info</b>. Claim register verdicts worth knowing: "post-quantum (Kyber-1024)" is a simulated interface with no real lattice math; "zero-knowledge proofs" are HMAC challenge-response, not a ZK circuit; the Merkle-DAG audit trail and constant-time key comparison are verified as correctly implemented.</p>
+<table><thead><tr><th>Finding</th><th>Severity</th><th>Subject</th><th>Status on 2026-11-23 source inspection</th></tr></thead><tbody>
+<tr><td>CRYPTO-007</td><td><span class="pill bad">HIGH</span></td><td>"AES-256-GCM" was SHA-256-CTR+HMAC, not AES</td><td>Remediated in code: real AES-256-GCM via pycryptodome when available; fallback honestly labelled "sha256-ctr-hmac"</td></tr>
+<tr><td>CRYPTO-008</td><td><span class="pill bad">HIGH</span></td><td>KEM encapsulate/decapsulate derived different secrets</td><td>Remediated in code: both sides now derive the same shared secret</td></tr>
+<tr><td>CRYPTO-010</td><td><span class="pill bad">HIGH</span></td><td>Aura-7 custom cipher: period-8 keystream cycling, uninitialised state words</td><td><b>OPEN</b> — do not use Aura-7 for sensitive data until external cryptanalysis is complete</td></tr>
+<tr><td>CRYPTO-001</td><td><span class="pill warn">MEDIUM</span></td><td>Gateway key comparison used != instead of hmac.compare_digest</td><td>Remediated in code: current gateway.py uses hmac.compare_digest</td></tr>
+<tr><td>CRYPTO-003</td><td><span class="pill warn">MEDIUM</span></td><td>Proof-token nonce not deduplicated — 300 s replay window</td><td>Remediated in code: AuthLayer now keeps a nonce cache and rejects replays</td></tr>
+<tr><td>CRYPTO-002 / 005 / 006 / 009</td><td><span class="pill mut">LOW</span></td><td>Unauthenticated internal ThreatShield RPC; attestation signing optional; JWT secret entropy; no key rotation</td><td>No remediation evidence on file; attestation signing remains inactive in the current config (1,909 attestations unsigned — operator-reported)</td></tr>
+<tr><td>CRYPTO-004</td><td><span class="pill info">INFO</span></td><td>"ZK-proof" label is a misnomer</td><td>Terminology — this site says "proof tokens (HMAC challenge-response)"</td></tr>
+</tbody></table>
+<p class="small muted">The audit's conclusion stands until a re-audit supersedes it: with 007/008 remediated the platform reaches the auditor's "qualified for non-sensitive production" state; full clearance requires CRYPTO-010 resolution and a re-review. No re-audit is in the evidence folder as of 2026-11-23.</p></div>
+<h2>Known outstanding items (stated, not hidden)</h2>
+<div class="card"><ul>
+<li>Attestation signing inactive — FACTORY_ATTESTATION_KEY is not set, so qualification attestations are unsigned (the panel shows this honestly).</li>
+<li>RoyalUnifiedPlatform Stripe keys are placeholders — billing infrastructure is complete; live revenue collection is not activated.</li>
+<li>UPRS runs on SQLite — PostgreSQL migration (Terraform module + SQL migration set exist) is outstanding.</li>
+<li>Node.js Royalty SDK CLI has TypeScript strict-mode errors in the CLI file specifically; the main SDK builds and its test run is pending per the qualification amendment.</li>
+<li>The autonomous launcher's Cloudflare tunnel can stop when its terminal closes; a mount-check/retry hardening of java1kind_autonomous.sh is a known follow-up.</li>
+</ul></div>
+</main>
+<footer>Copyright © 2026 JAVA1KIND™. All Rights Reserved.<br><span class="small"></span></footer>
+</body>
+</html>

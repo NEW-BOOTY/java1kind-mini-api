@@ -1,0 +1,87 @@
+{
+  "description": "Policies and claims with a strict adjudication status flow.",
+  "domain": "insurance",
+  "name": "Insurance Claims API",
+  "resources": [
+    {
+      "fields": [
+        {
+          "name": "policy_number",
+          "required": true,
+          "type": "string",
+          "unique": true
+        },
+        {
+          "name": "holder",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "min": 0,
+          "name": "coverage_cents",
+          "required": true,
+          "type": "integer"
+        }
+      ],
+      "name": "policy",
+      "plural": "policies"
+    },
+    {
+      "fields": [
+        {
+          "name": "policy_id",
+          "references": {
+            "resource": "policies"
+          },
+          "required": true,
+          "type": "integer"
+        },
+        {
+          "min": 1,
+          "name": "amount_cents",
+          "required": true,
+          "type": "integer"
+        },
+        {
+          "default": "filed",
+          "enum": [
+            "filed",
+            "under_review",
+            "approved",
+            "denied",
+            "paid"
+          ],
+          "name": "status",
+          "type": "string"
+        },
+        {
+          "name": "filed_on",
+          "required": true,
+          "type": "date"
+        }
+      ],
+      "name": "claim",
+      "plural": "claims",
+      "status_transitions": {
+        "allowed": {
+          "approved": [
+            "paid"
+          ],
+          "denied": [],
+          "filed": [
+            "under_review",
+            "denied"
+          ],
+          "paid": [],
+          "under_review": [
+            "approved",
+            "denied"
+          ]
+        },
+        "field": "status"
+      }
+    }
+  ],
+  "slug": "insurance-claims",
+  "version": "1.0.0"
+}

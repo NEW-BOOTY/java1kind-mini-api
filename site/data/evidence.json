@@ -1,0 +1,145 @@
+{
+  "generated": "2026-11-23",
+  "provenance": "Read via JAVA1KIND Bridge from /Volumes/INTELLECTUAL-PROPERTY/API-mini/release_evidence/ on 2026-11-23. Figures follow the evidence where the owner brief and reports disagree.",
+  "qualification": {
+    "current_status_per_documents": "QUALIFIED_FOR_COMMERCIAL_DELIVERY",
+    "status_document": "FINAL_PRODUCTION_QUALIFICATION.md v1.1.0 (2026-10-16) with v1.5.0 amendment (2026-10-28)",
+    "tests": {
+      "total": 622,
+      "passed": 619,
+      "skipped": 3,
+      "failed": 0,
+      "as_of": "2026-10-28"
+    },
+    "history": [
+      {
+        "date": "2026-10-01",
+        "status": "QUALIFIED_FOR_PILOT",
+        "note": "Commercial Readiness Report: 30 open test failures, 4 critical findings"
+      },
+      {
+        "date": "2026-10-16",
+        "status": "QUALIFIED_FOR_COMMERCIAL_DELIVERY",
+        "note": "474 tests at qualification; test report summary table totals 576 all passing"
+      },
+      {
+        "date": "2026-10-28",
+        "status": "QUALIFIED_FOR_COMMERCIAL_DELIVERY (maintained)",
+        "note": "622 tests: 619 passed, 3 skipped"
+      }
+    ],
+    "production_ready_claim": "NOT USED. The qualification documents do not use the term production-ready for the platform, and the 2026-10-28 cryptographic audit concludes NOT RECOMMENDED FOR HANDLING SENSITIVE DATA until HIGH findings resolve."
+  },
+  "test_execution_report": {
+    "version": "1.1.0",
+    "date": "2026-10-16",
+    "summary_table_total": 576,
+    "summary_table_result": "576 passed, 0 failed",
+    "v1.5.0_section_date": "2026-10-28"
+  },
+  "components": [
+    {
+      "name": "ThreatShield AI",
+      "tests": 33,
+      "result": "33 passed",
+      "source": "TEST_EXECUTION_REPORT v1.5.0 section (2026-10-28)"
+    },
+    {
+      "name": "Royalty SDK Python",
+      "tests": 73,
+      "result": "20 unit + 53 integration passed",
+      "source": "TEST_EXECUTION_REPORT (2026-10-28)",
+      "note": "Qualification amendment summary table says 74; test report arithmetic is 73"
+    },
+    {
+      "name": "Royalty SDK Node.js",
+      "tests": null,
+      "result": "written; test run pending vitest install",
+      "source": "FINAL_PRODUCTION_QUALIFICATION amendment (2026-10-28)",
+      "note": "Brief claim of 25 passing is not supported by these reports"
+    },
+    {
+      "name": "Gateway + ThreatShield integration",
+      "tests": 16,
+      "result": "16 passed, 3 skipped",
+      "source": "TEST_EXECUTION_REPORT (2026-10-28)"
+    },
+    {
+      "name": "Qualification Engine",
+      "tests": 82,
+      "result": "82 passed",
+      "source": "TEST_EXECUTION_REPORT (2026-10-16)"
+    },
+    {
+      "name": "Reliability Layer",
+      "tests": 66,
+      "result": "66 passed",
+      "source": "TEST_EXECUTION_REPORT (2026-10-16)"
+    },
+    {
+      "name": "Self-Healer",
+      "tests": 35,
+      "result": "per qualification doc; 18 unit tests in test-report subtotal",
+      "source": "FINAL_PRODUCTION_QUALIFICATION + TEST_EXECUTION_REPORT (2026-10-16)"
+    },
+    {
+      "name": "RoyalUnifiedPlatform",
+      "tests": 111,
+      "result": "111 passed",
+      "source": "PRODUCTION_RELEASE_MANIFEST (2026-10-02)"
+    },
+    {
+      "name": "UPRS compliance stack",
+      "tests": 48,
+      "result": "48 passed",
+      "source": "TEST_EXECUTION_REPORT (2026-10-16)"
+    },
+    {
+      "name": "Multi-language artifacts",
+      "tests": 142,
+      "result": "142 passed",
+      "source": "TEST_EXECUTION_REPORT (2026-10-16)"
+    }
+  ],
+  "crypto_audit": {
+    "report": "CRYPTOGRAPHIC_AUDIT_REPORT.md / CRYPTO-AUDIT-2026-001",
+    "date": "2026-10-28",
+    "platform_version": "v1.5.0",
+    "findings": {
+      "total": 10,
+      "critical": 0,
+      "high": 3,
+      "medium": 2,
+      "low": 4,
+      "info": 1
+    },
+    "high": [
+      "CRYPTO-007",
+      "CRYPTO-008",
+      "CRYPTO-010"
+    ],
+    "auditor_conclusion": "NOT RECOMMENDED FOR HANDLING SENSITIVE DATA in audited state; QUALIFIED_FOR_NON-SENSITIVE PRODUCTION with CRYPTO-007+008 remediated; full clearance requires CRYPTO-010 resolution + CRYPTO-003 remediation",
+    "remediation_verified_in_current_source_2026-11-23": [
+      "CRYPTO-001 (gateway uses hmac.compare_digest)",
+      "CRYPTO-003 (AuthLayer nonce cache rejects replays)",
+      "CRYPTO-007 (real AES-256-GCM via pycryptodome; fallback honestly labelled sha256-ctr-hmac)",
+      "CRYPTO-008 (KEM both sides derive same shared secret)"
+    ],
+    "still_open": [
+      "CRYPTO-010 (Aura-7 period-8 cycling, uninitialised state) \u2014 external cryptanalysis required"
+    ],
+    "re_audit_on_file": false
+  },
+  "known_issues": [
+    "Attestation signing inactive: FACTORY_ATTESTATION_KEY unset; 1,909 attestations unsigned (operator-reported count)",
+    "RoyalUnifiedPlatform Stripe keys are placeholders; live billing not activated",
+    "UPRS on SQLite; PostgreSQL migration outstanding",
+    "Node.js Royalty SDK CLI TypeScript strict-mode errors (CLI file only)",
+    "Control panel login bug: inline client script blocked by the panel's own CSP; fix prepared 2026-11-23, write-back pending owner approval"
+  ],
+  "live_on_this_site": {
+    "gateway": "services/api_gateway/gateway.py running on JAVA1KIND VM behind same-origin /api/ proxy. Gateway live, health ok. ThreatShield scoring enabled at the gateway (fail-open if the scoring service is unavailable). Live status: GET /api/platform-status.",
+    "catalog": "9,702 factory APIs browsable in /marketplace/ (catalog.json sha256 553c3915...)"
+  },
+  "copyright": "Copyright \u00a9 2026 JAVA1KIND™. All Rights Reserved."
+}

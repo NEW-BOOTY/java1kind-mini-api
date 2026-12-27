@@ -1,0 +1,15 @@
+{
+  "domain": "invoicing",
+  "generator": "api-factory-v2/0.1.0",
+  "name": "Invoice Issuing API",
+  "persistence": "sqlite",
+  "resources": [
+    "invoices",
+    "invoice_lines"
+  ],
+  "rules": 1,
+  "slug": "invoice-issuing",
+  "spec_hash": "e1f3fd6accb4ecf6762466e636fd57df3557e494e64a3b57d799109d43a937e5",
+  "title": "Invoice Issuing API",
+  "version": "1.0.0"
+}

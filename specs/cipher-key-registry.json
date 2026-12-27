@@ -1,0 +1,83 @@
+{
+  "description": "Registry of cryptographic keys with lifecycle status transitions and rotation events.",
+  "domain": "credentials",
+  "name": "Cipher Key Registry API",
+  "resources": [
+    {
+      "fields": [
+        {
+          "name": "name",
+          "required": true,
+          "type": "string",
+          "unique": true
+        },
+        {
+          "enum": [
+            "ed25519",
+            "rsa-4096",
+            "aes-256"
+          ],
+          "name": "algorithm",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "default": "active",
+          "enum": [
+            "active",
+            "suspended",
+            "revoked"
+          ],
+          "name": "status",
+          "type": "string"
+        },
+        {
+          "name": "expires_on",
+          "type": "date"
+        }
+      ],
+      "name": "key_record",
+      "plural": "key_records",
+      "status_transitions": {
+        "allowed": {
+          "active": [
+            "suspended",
+            "revoked"
+          ],
+          "revoked": [],
+          "suspended": [
+            "active",
+            "revoked"
+          ]
+        },
+        "field": "status"
+      }
+    },
+    {
+      "fields": [
+        {
+          "name": "key_id",
+          "references": {
+            "resource": "key_records"
+          },
+          "required": true,
+          "type": "integer"
+        },
+        {
+          "name": "rotated_on",
+          "required": true,
+          "type": "date"
+        },
+        {
+          "name": "reason",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "name": "rotation_event",
+      "plural": "rotation_events"
+    }
+  ],
+  "slug": "cipher-key-registry",
+  "version": "1.0.0"
+}

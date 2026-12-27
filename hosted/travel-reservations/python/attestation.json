@@ -1,0 +1,10 @@
+{
+  "builder": "api-factory-v2/0.1.0",
+  "copyright": "Copyright \u00a9 2026 Devin B. Royal. All Rights Reserved.",
+  "module": "travel-reservations",
+  "note": "Unsigned: the factory attestation signing key is not configured. Qualification evidence is recorded separately by qualify_worker.",
+  "schema": "generated-api-attestation-v2",
+  "signature": null,
+  "signing": "inactive",
+  "spec_hash": "502481adca1db98f1589d4946ba6e9c73e496fbae3b7f105954721ce5d61c92a"
+}

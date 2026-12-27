@@ -1,0 +1,18 @@
+{
+  "slug": "media-transcoding",
+  "domain": "media",
+  "spec_hash": "ef55f892721e368302971604738a0e2a07b539979250dba8b49bf83e7c19202a",
+  "gen_secs": 0.002,
+  "pytest_exit": 0,
+  "pytest_summary": "15 passed, 1 warning in 0.44s",
+  "test_secs": 0.92,
+  "smoke": {
+    "create": "PASS",
+    "read": "PASS",
+    "violation": "PASS (missing title -> 422); auth-401 PASS",
+    "persistence": "PASS"
+  },
+  "smoke_ok": true,
+  "smoke_secs": 1.46,
+  "counted": true
+}

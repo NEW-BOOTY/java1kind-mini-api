@@ -1,0 +1,18 @@
+{
+  "slug": "realestate-listings",
+  "domain": "realestate",
+  "spec_hash": "5065a440966770fe6e75d69a082b98e09380533724993c6be321591c7940e144",
+  "gen_secs": 0.002,
+  "pytest_exit": 0,
+  "pytest_summary": "15 passed, 1 warning in 0.45s",
+  "test_secs": 0.87,
+  "smoke": {
+    "create": "PASS",
+    "read": "PASS",
+    "violation": "PASS (missing mls_number -> 422); auth-401 PASS",
+    "persistence": "PASS"
+  },
+  "smoke_ok": true,
+  "smoke_secs": 1.49,
+  "counted": true
+}

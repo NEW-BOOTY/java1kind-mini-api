@@ -1,0 +1,217 @@
+{
+  "schema": "qualification-record-v1",
+  "copyright": "Copyright \u00a9 Devin B. Royal. All Rights Reserved.",
+  "slug": "patient-encounters",
+  "api_dir": "/home/hatch/workspace/api-mini-platform/api-mini/generated_v2/patient-encounters/python",
+  "language": "python",
+  "state": "QUALIFIED",
+  "retry_count": 0,
+  "failure_class": null,
+  "created_at": "2026-11-24T02:46:24Z",
+  "updated_at": "2026-11-24T03:12:33Z",
+  "transitions": [
+    {
+      "from": "GENERATED",
+      "to": "BUILDING",
+      "at": "2026-11-24T02:46:24Z",
+      "note": "qualification started"
+    },
+    {
+      "from": "BUILDING",
+      "to": "TESTING",
+      "at": "2026-11-24T02:46:25Z",
+      "note": "unit tests"
+    },
+    {
+      "from": "TESTING",
+      "to": "RUNNING",
+      "at": "2026-11-24T02:46:26Z",
+      "note": "starting application"
+    },
+    {
+      "from": "RUNNING",
+      "to": "VERIFYING",
+      "at": "2026-11-24T02:46:27Z",
+      "note": "HTTP verification"
+    },
+    {
+      "from": "VERIFYING",
+      "to": "QUARANTINED",
+      "at": "2026-11-24T02:46:27Z",
+      "note": "hard failure: authentication enforcement failed"
+    },
+    {
+      "from": "BUILDING",
+      "to": "BUILDING",
+      "at": "2026-11-24T03:00:10Z",
+      "note": "owner-requested requalification via CLI"
+    },
+    {
+      "from": "BUILDING",
+      "to": "TESTING",
+      "at": "2026-11-24T03:00:12Z",
+      "note": "unit tests"
+    },
+    {
+      "from": "TESTING",
+      "to": "RUNNING",
+      "at": "2026-11-24T03:00:13Z",
+      "note": "starting application"
+    },
+    {
+      "from": "RUNNING",
+      "to": "VERIFYING",
+      "at": "2026-11-24T03:00:13Z",
+      "note": "HTTP verification"
+    },
+    {
+      "from": "VERIFYING",
+      "to": "QUALIFIED",
+      "at": "2026-11-24T03:00:14Z",
+      "note": "all 12 steps passed"
+    }
+  ],
+  "diagnostics": [
+    {
+      "level": "ERROR",
+      "message": "authentication enforcement failed",
+      "at": "2026-11-24T02:46:27Z"
+    }
+  ],
+  "evidence": {
+    "step_01_03": "passed",
+    "step_04": "passed",
+    "step_06": "ready",
+    "qualification_started_at": "2026-11-24T03:00:11Z",
+    "policy_version": "1.0.0",
+    "step_01_artifact_validation": {
+      "step": "artifact_validation",
+      "missing_files": [],
+      "metadata_valid": true,
+      "metadata_error": "",
+      "source_digest": "ee523c851462abc874b6590d4c65a92dd7a2dce3536247b4023aef9242ddee82",
+      "passed": true
+    },
+    "step_02_dependency_resolution": {
+      "step": "dependency_resolution",
+      "passed": true,
+      "mode": "system-packages-in-process",
+      "versions": {
+        "fastapi": "0.115.12",
+        "uvicorn": "0.54.0",
+        "pytest": "9.2.0",
+        "pydantic": "2.14.4",
+        "httpx": "0.28.1"
+      }
+    },
+    "step_03_source_compilation": {
+      "step": "source_compilation",
+      "passed": true,
+      "returncode": 0,
+      "stdout": "tests/test_main.py::test_health_public\ntests/test_main.py::test_auth_required\ntests/test_main.py::test_patients_create_get_list\ntests/test_main.py::test_patients_persistence_across_clients\ntests/test_main.py::test_patients_missing_required_mrn\ntests/test_main.py::test_patients_unique_mrn\ntests/test_main.py::test_patients_delete_restricted\ntests/test_main.py::test_encounters_create_get_list\ntests/test_main.py::test_encounters_persistence_across_clients\ntests/test_main.py::test_encounters_missing_required_patient_id\ntests/test_main.py::test_encounters_fk_patient_id\ntests/test_main.py::test_encounters_enum_kind\ntests/test_main.py::test_encounters_delete_flow\n\n=============================== warnings summary ===============================\n../../../../runner-venv/lib/python3.12/site-packages/starlette/testclient.py:37\n  /home/hatch/workspace/api-mini-platform/runner-venv/lib/python3.12/site-packages/starlette/testclient.py:37: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.\n    _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n13 tests collected in 0.35s\n",
+      "stderr": ""
+    },
+    "step_04_unit_tests": {
+      "step": "unit_tests",
+      "passed": true,
+      "returncode": 0,
+      "test_summary": {
+        "passed": 13,
+        "failed": 0,
+        "errors": 0
+      },
+      "stdout": "============================= test session starts ==============================\ncollecting ... collected 13 items\n\ntests/test_main.py::test_health_public PASSED                            [  7%]\ntests/test_main.py::test_auth_required PASSED                            [ 15%]\ntests/test_main.py::test_patients_create_get_list PASSED                 [ 23%]\ntests/test_main.py::test_patients_persistence_across_clients PASSED      [ 30%]\ntests/test_main.py::test_patients_missing_required_mrn PASSED            [ 38%]\ntests/test_main.py::test_patients_unique_mrn PASSED                      [ 46%]\ntests/test_main.py::test_patients_delete_restricted PASSED               [ 53%]\ntests/test_main.py::test_encounters_create_get_list PASSED               [ 61%]\ntests/test_main.py::test_encounters_persistence_across_clients PASSED    [ 69%]\ntests/test_main.py::test_encounters_missing_required_patient_id PASSED   [ 76%]\ntests/test_main.py::test_encounters_fk_patient_id PASSED                 [ 84%]\ntests/test_main.py::test_encounters_enum_kind PASSED                     [ 92%]\ntests/test_main.py::test_encounters_delete_flow PASSED                   [100%]\n\n=============================== warnings summary ===============================\n../../../../runner-venv/lib/python3.12/site-packages/starlette/testclient.py:37\n  /home/hatch/workspace/api-mini-platform/runner-venv/lib/python3.12/site-packages/starlette/testclient.py:37: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.\n    _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n======================== 13 passed, 1 warning in 0.47s =========================\n",
+      "stderr": ""
+    },
+    "step_05_startup": {
+      "passed": true
+    },
+    "step_06_readiness": {
+      "step": "readiness",
+      "passed": true,
+      "url": "http://127.0.0.1:60717/health",
+      "timeout": 60
+    },
+    "step_07_http_health": {
+      "step": "http_health",
+      "status_code": 200,
+      "body": {
+        "status": "ok",
+        "service": "Patient Encounters API",
+        "spec_hash": "bd3541fe9481bba298c84717f204fe87988b84600f6deed1336c8dd7b5a37dc6"
+      },
+      "passed": true,
+      "expected_status": 200
+    },
+    "step_08_compliance_validation": {
+      "step": "openapi_validation",
+      "status_code": 200,
+      "body": {
+        "service": "Patient Encounters API",
+        "spec_hash": "bd3541fe9481bba298c84717f204fe87988b84600f6deed1336c8dd7b5a37dc6",
+        "domain": "healthcare",
+        "resources": [
+          "patients",
+          "encounters"
+        ],
+        "persistence": "sqlite",
+        "generator": "api-factory-v2/0.1.0",
+        "tenant_aware": false,
+        "metering_enabled": true,
+        "attestation": "attestation.json (unsigned - attestation signing inactive)"
+      },
+      "required_fields": [
+        "service",
+        "tenant_aware",
+        "metering_enabled",
+        "attestation"
+      ],
+      "missing_fields": [],
+      "passed": true
+    },
+    "step_09_auth": {
+      "step": "auth_verification",
+      "probe_route_source": "spec",
+      "items_url": "http://127.0.0.1:60717/api/v1/patients",
+      "no_key_status": 401,
+      "wrong_key_status": 401,
+      "valid_key_status": 200,
+      "no_key_rejected": true,
+      "wrong_key_rejected": true,
+      "valid_key_accepted": true,
+      "passed": true
+    },
+    "step_10_negative_security": {
+      "step": "negative_security_tests",
+      "probe_route_source": "spec",
+      "oversized_input_status": 422,
+      "invalid_enum_status": 422,
+      "empty_name_status": 422,
+      "bad_tenant_status": 200,
+      "oversized_rejected": true,
+      "invalid_enum_rejected": true,
+      "empty_name_rejected": true,
+      "bad_tenant_rejected": false,
+      "passed": true
+    },
+    "step_11_resources": {
+      "step": "resource_verification",
+      "pid": 25643,
+      "memory_mb": 47.9,
+      "cpu_pct": 0.0,
+      "within_bounds": true,
+      "passed": true
+    },
+    "step_12_shutdown": {
+      "step": "graceful_shutdown",
+      "exit_code": -15,
+      "port_free": true,
+      "process_output_tail": "",
+      "passed": true
+    },
+    "qualification_completed_at": "2026-11-24T03:00:14Z"
+  },
+  "attestation_path": "/home/hatch/workspace/api-mini-platform/api-mini/.factory_state/attestations/20261124T031233Z-qual-patient-encounters.json",
+  "inventory_path": null,
+  "published": false
+}

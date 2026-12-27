@@ -1,0 +1,10 @@
+{
+  "builder": "api-factory-v2/0.1.0",
+  "copyright": "Copyright \u00a9 2026 Devin B. Royal. All Rights Reserved.",
+  "module": "patient-encounters",
+  "note": "Unsigned: the factory attestation signing key is not configured. Qualification evidence is recorded separately by qualify_worker.",
+  "schema": "generated-api-attestation-v2",
+  "signature": null,
+  "signing": "inactive",
+  "spec_hash": "bd3541fe9481bba298c84717f204fe87988b84600f6deed1336c8dd7b5a37dc6"
+}

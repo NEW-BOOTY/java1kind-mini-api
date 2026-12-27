@@ -1,0 +1,94 @@
+{
+  "description": "Properties and guest reservations; check-out must follow check-in.",
+  "domain": "travel",
+  "name": "Travel Reservations API",
+  "resources": [
+    {
+      "fields": [
+        {
+          "name": "name",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "city",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "min": 1,
+          "name": "rooms",
+          "required": true,
+          "type": "integer"
+        }
+      ],
+      "name": "property",
+      "plural": "properties"
+    },
+    {
+      "fields": [
+        {
+          "name": "property_id",
+          "references": {
+            "resource": "properties"
+          },
+          "required": true,
+          "type": "integer"
+        },
+        {
+          "format": "email",
+          "name": "guest_email",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "check_in",
+          "required": true,
+          "type": "date"
+        },
+        {
+          "name": "check_out",
+          "required": true,
+          "type": "date"
+        },
+        {
+          "default": "booked",
+          "enum": [
+            "booked",
+            "checked_in",
+            "completed",
+            "cancelled"
+          ],
+          "name": "status",
+          "type": "string"
+        }
+      ],
+      "name": "reservation",
+      "plural": "reservations",
+      "rules": [
+        {
+          "field": "check_out",
+          "op": ">",
+          "other": "check_in",
+          "type": "field_compare"
+        }
+      ],
+      "status_transitions": {
+        "allowed": {
+          "booked": [
+            "checked_in",
+            "cancelled"
+          ],
+          "cancelled": [],
+          "checked_in": [
+            "completed"
+          ],
+          "completed": []
+        },
+        "field": "status"
+      }
+    }
+  ],
+  "slug": "travel-reservations",
+  "version": "1.0.0"
+}

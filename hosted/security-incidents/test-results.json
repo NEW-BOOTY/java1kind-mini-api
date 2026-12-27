@@ -1,0 +1,18 @@
+{
+  "slug": "security-incidents",
+  "domain": "cybersecurity",
+  "spec_hash": "e9d281ec1d9e8af55ce0ea260a389dbe71cb055ce32c1f240ac6c97f641f18d4",
+  "gen_secs": 0.003,
+  "pytest_exit": 0,
+  "pytest_summary": "15 passed, 1 warning in 0.43s",
+  "test_secs": 0.85,
+  "smoke": {
+    "create": "PASS",
+    "read": "PASS",
+    "violation": "PASS (missing reference -> 422); auth-401 PASS",
+    "persistence": "PASS"
+  },
+  "smoke_ok": true,
+  "smoke_secs": 1.49,
+  "counted": true
+}

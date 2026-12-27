@@ -1,0 +1,15 @@
+{
+  "domain": "billing",
+  "generator": "api-factory-v2/0.1.0",
+  "name": "Subscription Billing API",
+  "persistence": "sqlite",
+  "resources": [
+    "plans",
+    "subscriptions"
+  ],
+  "rules": 2,
+  "slug": "subscription-billing",
+  "spec_hash": "dd00218014b56a6c448c9233ae59eb5203918a253eebef95cd1f8aaadfb59fe1",
+  "title": "Subscription Billing API",
+  "version": "1.0.0"
+}

@@ -1,0 +1,36 @@
+{
+  "folder": "course-catalog",
+  "source": "v2",
+  "language": "python",
+  "spec_hash": "dbfcf3c24d6ea7b3b6ff2be072b21a1182f7873293611821100f6b275f6e223c",
+  "tests_passed": "14 passed, 1 warning in 0.46s",
+  "qualification_state": "QUALIFIED",
+  "files": [
+    "attestation/20261124T031232Z-qual-course-catalog.json",
+    "python/Dockerfile",
+    "python/LICENSE",
+    "python/Makefile",
+    "python/Makefile.orig",
+    "python/README.md",
+    "python/app/__init__.py",
+    "python/app/db.py",
+    "python/app/main.py",
+    "python/app/security.py",
+    "python/attestation.json",
+    "python/docker-compose.yml",
+    "python/openapi.metadata.json",
+    "python/requirements.txt",
+    "python/royalty.yaml",
+    "python/spec.json",
+    "python/tests/test_main.py",
+    "qualification.json",
+    "spec.json",
+    "test-results.json"
+  ],
+  "attestation": {
+    "file": "attestation/20261124T031232Z-qual-course-catalog.json",
+    "sha256": "faa585b216a813ff103ac4ffc2bd21e896d5944dfa80d586e867ab78ccb20814",
+    "algorithm": "hmac-sha256",
+    "signature_status": "signed"
+  }
+}

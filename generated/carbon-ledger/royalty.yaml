@@ -1,0 +1,6 @@
+# Copyright © 2026 Devin B. Royal. All Rights Reserved.
+api: carbon-ledger
+domain: sustainability
+spec_hash: 34dfce2c5af4ad0c8a6f3e7d1971d449a1c497e46aed2a72b48f2a7e7aaed8a9
+generator: api-factory-v2/0.1.0
+royalty_model: platform-standard

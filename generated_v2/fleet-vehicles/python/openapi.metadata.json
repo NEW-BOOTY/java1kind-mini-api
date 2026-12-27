@@ -1,0 +1,15 @@
+{
+  "domain": "logistics",
+  "generator": "api-factory-v2/0.1.0",
+  "name": "Fleet Vehicles API",
+  "persistence": "sqlite",
+  "resources": [
+    "vehicles",
+    "maintenance_records"
+  ],
+  "rules": 0,
+  "slug": "fleet-vehicles",
+  "spec_hash": "e251ad0089703b4a097abecc8449b17f4def31b0b48cd769c0d764c74051ed5e",
+  "title": "Fleet Vehicles API",
+  "version": "1.0.0"
+}

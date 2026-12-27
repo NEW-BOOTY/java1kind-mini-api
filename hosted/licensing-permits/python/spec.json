@@ -1,0 +1,96 @@
+{
+  "description": "Permits with a review lifecycle and inspection records.",
+  "domain": "licensing",
+  "name": "Licensing Permits API",
+  "resources": [
+    {
+      "fields": [
+        {
+          "name": "permit_number",
+          "required": true,
+          "type": "string",
+          "unique": true
+        },
+        {
+          "name": "applicant",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "enum": [
+            "building",
+            "food",
+            "signage",
+            "event"
+          ],
+          "name": "kind",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "default": "applied",
+          "enum": [
+            "applied",
+            "under_review",
+            "approved",
+            "denied",
+            "expired"
+          ],
+          "name": "status",
+          "type": "string"
+        }
+      ],
+      "name": "permit",
+      "plural": "permits",
+      "status_transitions": {
+        "allowed": {
+          "applied": [
+            "under_review",
+            "denied"
+          ],
+          "approved": [
+            "expired"
+          ],
+          "denied": [],
+          "expired": [],
+          "under_review": [
+            "approved",
+            "denied"
+          ]
+        },
+        "field": "status"
+      }
+    },
+    {
+      "fields": [
+        {
+          "name": "permit_id",
+          "references": {
+            "resource": "permits"
+          },
+          "required": true,
+          "type": "integer"
+        },
+        {
+          "name": "inspector",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "passed",
+          "required": true,
+          "type": "boolean"
+        },
+        {
+          "name": "inspected_on",
+          "required": true,
+          "type": "date"
+        }
+      ],
+      "name": "inspection",
+      "plural": "inspections"
+    }
+  ],
+  "slug": "licensing-permits",
+  "version": "1.0.0"
+}

@@ -1,0 +1,36 @@
+{
+  "folder": "travel-reservations",
+  "source": "v2",
+  "language": "python",
+  "spec_hash": "502481adca1db98f1589d4946ba6e9c73e496fbae3b7f105954721ce5d61c92a",
+  "tests_passed": "15 passed, 1 warning in 0.42s",
+  "qualification_state": "QUALIFIED",
+  "files": [
+    "attestation/20261124T031233Z-qual-travel-reservations.json",
+    "python/Dockerfile",
+    "python/LICENSE",
+    "python/Makefile",
+    "python/Makefile.orig",
+    "python/README.md",
+    "python/app/__init__.py",
+    "python/app/db.py",
+    "python/app/main.py",
+    "python/app/security.py",
+    "python/attestation.json",
+    "python/docker-compose.yml",
+    "python/openapi.metadata.json",
+    "python/requirements.txt",
+    "python/royalty.yaml",
+    "python/spec.json",
+    "python/tests/test_main.py",
+    "qualification.json",
+    "spec.json",
+    "test-results.json"
+  ],
+  "attestation": {
+    "file": "attestation/20261124T031233Z-qual-travel-reservations.json",
+    "sha256": "fc552eae5c144de4f37bc3c100a1809effcb3bb79d856c3857eb9efe12dd63b4",
+    "algorithm": "hmac-sha256",
+    "signature_status": "signed"
+  }
+}

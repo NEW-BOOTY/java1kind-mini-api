@@ -1,0 +1,17 @@
+[Unit]
+Description=JAVA1KIND API-mini Hosted-Execution Runner (SaaS Phase 2) — :8091
+After=network.target
+# Copyright © 2026 Devin B. Royal. All Rights Reserved.
+
+[Service]
+Type=simple
+WorkingDirectory=/home/hatch/workspace/api-mini-platform/saas
+Environment=RUNNER_HOST=127.0.0.1
+Environment=RUNNER_PORT=8091
+Environment=RUNNER_IDLE_SECONDS=90
+ExecStart=/usr/bin/python3 /home/hatch/workspace/api-mini-platform/saas/runner.py
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

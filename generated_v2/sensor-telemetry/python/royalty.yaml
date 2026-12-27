@@ -1,0 +1,7 @@
+# Copyright © Devin B. Royal. All Rights Reserved.
+# Copyright © 2026 Devin B. Royal. All Rights Reserved.
+api: sensor-telemetry
+domain: iot
+spec_hash: 657f07a206efec3d7c1ef8f165bac525262a8a1213f60d39e4ea980897a3c40e
+generator: api-factory-v2/0.1.0
+royalty_model: platform-standard

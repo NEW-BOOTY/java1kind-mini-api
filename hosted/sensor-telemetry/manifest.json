@@ -1,0 +1,36 @@
+{
+  "folder": "sensor-telemetry",
+  "source": "v2",
+  "language": "python",
+  "spec_hash": "657f07a206efec3d7c1ef8f165bac525262a8a1213f60d39e4ea980897a3c40e",
+  "tests_passed": "13 passed, 1 warning in 0.45s",
+  "qualification_state": "QUALIFIED",
+  "files": [
+    "attestation/20261124T031233Z-qual-sensor-telemetry.json",
+    "python/Dockerfile",
+    "python/LICENSE",
+    "python/Makefile",
+    "python/Makefile.orig",
+    "python/README.md",
+    "python/app/__init__.py",
+    "python/app/db.py",
+    "python/app/main.py",
+    "python/app/security.py",
+    "python/attestation.json",
+    "python/docker-compose.yml",
+    "python/openapi.metadata.json",
+    "python/requirements.txt",
+    "python/royalty.yaml",
+    "python/spec.json",
+    "python/tests/test_main.py",
+    "qualification.json",
+    "spec.json",
+    "test-results.json"
+  ],
+  "attestation": {
+    "file": "attestation/20261124T031233Z-qual-sensor-telemetry.json",
+    "sha256": "19ec48cfbc3b58533b2bc657dc76cc101d98f80c4691e90146563237b8ac8daa",
+    "algorithm": "hmac-sha256",
+    "signature_status": "signed"
+  }
+}

@@ -1,0 +1,6 @@
+# Copyright © 2026 Devin B. Royal. All Rights Reserved.
+api: media-transcoding
+domain: media
+spec_hash: ef55f892721e368302971604738a0e2a07b539979250dba8b49bf83e7c19202a
+generator: api-factory-v2/0.1.0
+royalty_model: platform-standard

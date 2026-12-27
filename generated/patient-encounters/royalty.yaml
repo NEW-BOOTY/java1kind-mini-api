@@ -1,0 +1,6 @@
+# Copyright © 2026 Devin B. Royal. All Rights Reserved.
+api: patient-encounters
+domain: healthcare
+spec_hash: bd3541fe9481bba298c84717f204fe87988b84600f6deed1336c8dd7b5a37dc6
+generator: api-factory-v2/0.1.0
+royalty_model: platform-standard

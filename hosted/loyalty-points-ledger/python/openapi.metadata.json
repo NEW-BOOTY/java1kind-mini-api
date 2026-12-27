@@ -1,0 +1,15 @@
+{
+  "domain": "loyalty",
+  "generator": "api-factory-v2/0.1.0",
+  "name": "Loyalty Points Ledger API",
+  "persistence": "sqlite",
+  "resources": [
+    "members",
+    "points_transactions"
+  ],
+  "rules": 1,
+  "slug": "loyalty-points-ledger",
+  "spec_hash": "34b3b804e13730a9e4ae6646fb93d6ae33826061e2123fd64aadd121221790ac",
+  "title": "Loyalty Points Ledger API",
+  "version": "1.0.0"
+}

@@ -1,0 +1,15 @@
+{
+  "domain": "credentials",
+  "generator": "api-factory-v2/0.1.0",
+  "name": "Cipher Key Registry API",
+  "persistence": "sqlite",
+  "resources": [
+    "key_records",
+    "rotation_events"
+  ],
+  "rules": 1,
+  "slug": "cipher-key-registry",
+  "spec_hash": "df05b975547272af45cf866b121c72df4251f3d14786c3ad8a45ce1a9d6e2953",
+  "title": "Cipher Key Registry API",
+  "version": "1.0.0"
+}

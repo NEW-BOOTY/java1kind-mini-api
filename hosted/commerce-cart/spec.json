@@ -1,0 +1,83 @@
+{
+  "description": "Shopping carts whose total is the computed sum of their items.",
+  "domain": "commerce",
+  "name": "Commerce Cart API",
+  "resources": [
+    {
+      "fields": [
+        {
+          "name": "session_code",
+          "required": true,
+          "type": "string",
+          "unique": true
+        },
+        {
+          "default": "open",
+          "enum": [
+            "open",
+            "checked_out",
+            "abandoned"
+          ],
+          "name": "status",
+          "type": "string"
+        },
+        {
+          "computed": {
+            "aggregate": "sum",
+            "field": "line_total_cents",
+            "fk": "cart_id",
+            "resource": "cart_items"
+          },
+          "name": "total_cents",
+          "type": "integer"
+        }
+      ],
+      "name": "cart",
+      "plural": "carts",
+      "status_transitions": {
+        "allowed": {
+          "abandoned": [],
+          "checked_out": [],
+          "open": [
+            "checked_out",
+            "abandoned"
+          ]
+        },
+        "field": "status"
+      }
+    },
+    {
+      "fields": [
+        {
+          "name": "cart_id",
+          "references": {
+            "resource": "carts"
+          },
+          "required": true,
+          "type": "integer"
+        },
+        {
+          "name": "sku",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "min": 1,
+          "name": "quantity",
+          "required": true,
+          "type": "integer"
+        },
+        {
+          "min": 0,
+          "name": "line_total_cents",
+          "required": true,
+          "type": "integer"
+        }
+      ],
+      "name": "cart_item",
+      "plural": "cart_items"
+    }
+  ],
+  "slug": "commerce-cart",
+  "version": "1.0.0"
+}

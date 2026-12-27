@@ -1,0 +1,18 @@
+{
+  "slug": "carbon-ledger",
+  "domain": "sustainability",
+  "spec_hash": "34dfce2c5af4ad0c8a6f3e7d1971d449a1c497e46aed2a72b48f2a7e7aaed8a9",
+  "gen_secs": 0.003,
+  "pytest_exit": 0,
+  "pytest_summary": "14 passed, 1 warning in 0.50s",
+  "test_secs": 0.97,
+  "smoke": {
+    "create": "PASS",
+    "read": "PASS",
+    "violation": "PASS (missing name -> 422); auth-401 PASS",
+    "persistence": "PASS"
+  },
+  "smoke_ok": true,
+  "smoke_secs": 1.4,
+  "counted": true
+}

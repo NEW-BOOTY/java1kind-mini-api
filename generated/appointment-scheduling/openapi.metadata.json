@@ -1,0 +1,15 @@
+{
+  "domain": "healthcare",
+  "generator": "api-factory-v2/0.1.0",
+  "name": "Appointment Scheduling API",
+  "persistence": "sqlite",
+  "resources": [
+    "providers",
+    "appointments"
+  ],
+  "rules": 2,
+  "slug": "appointment-scheduling",
+  "spec_hash": "41c6ae41401906e600e2d6768b76de2fa7fafee4723785556162a7474c33e655",
+  "title": "Appointment Scheduling API",
+  "version": "1.0.0"
+}

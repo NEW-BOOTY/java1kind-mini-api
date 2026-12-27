@@ -1,0 +1,10 @@
+{
+  "builder": "api-factory-v2/0.1.0",
+  "copyright": "Copyright \u00a9 2026 Devin B. Royal. All Rights Reserved.",
+  "module": "fleet-vehicles",
+  "note": "Unsigned: the factory attestation signing key is not configured. Qualification evidence is recorded separately by qualify_worker.",
+  "schema": "generated-api-attestation-v2",
+  "signature": null,
+  "signing": "inactive",
+  "spec_hash": "e251ad0089703b4a097abecc8449b17f4def31b0b48cd769c0d764c74051ed5e"
+}

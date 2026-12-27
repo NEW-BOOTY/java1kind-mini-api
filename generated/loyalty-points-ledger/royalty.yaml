@@ -1,0 +1,6 @@
+# Copyright © 2026 Devin B. Royal. All Rights Reserved.
+api: loyalty-points-ledger
+domain: loyalty
+spec_hash: 34b3b804e13730a9e4ae6646fb93d6ae33826061e2123fd64aadd121221790ac
+generator: api-factory-v2/0.1.0
+royalty_model: platform-standard

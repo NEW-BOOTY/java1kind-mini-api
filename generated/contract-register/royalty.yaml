@@ -1,0 +1,6 @@
+# Copyright © 2026 Devin B. Royal. All Rights Reserved.
+api: contract-register
+domain: legal
+spec_hash: d4da34c7251f2908e1e719b601a875b7ab9c7e4309d1c5696b8b9c59c8169f58
+generator: api-factory-v2/0.1.0
+royalty_model: platform-standard

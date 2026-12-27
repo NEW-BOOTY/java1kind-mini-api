@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live Gateway Demo — JAVA1KIND™ API-mini</title>
+<meta name="description" content="Try the real API-mini zero-trust gateway running behind this site: health, auth enforcement and WAF blocking, served live.">
+<link rel="canonical" href="https://api-mini.java1kind.xyz/gateway/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JAVA1KIND™">
+<meta property="og:title" content="Live Gateway Demo — JAVA1KIND™ API-mini">
+<meta property="og:description" content="Try the real API-mini zero-trust gateway running behind this site: health, auth enforcement and WAF blocking, served live.">
+<meta property="og:url" content="https://api-mini.java1kind.xyz/gateway/">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<style>
+:root{--bg:#05070f;--surface:#0d1120;--surface2:#121828;--border:rgba(99,120,255,.18);--border-bright:rgba(99,120,255,.45);--ink:#e8eaf6;--muted:#7b8abf;--accent:#6378ff;--accent2:#a259ff;--cyan:#00e5ff;--green:#00e096;--warn:#ff9d00;--red:#ff4f7b;--radius:14px}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,"Segoe UI",system-ui,sans-serif;font-size:15px;line-height:1.65}
+a{color:var(--accent)}a:hover{color:var(--cyan)}
+nav{position:sticky;top:0;z-index:50;background:rgba(5,7,15,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);padding:14px 24px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+nav .brand{font-weight:800;color:var(--ink);text-decoration:none;font-size:16px;margin-right:8px}
+nav a.nl{color:var(--muted);text-decoration:none;font-size:13.5px;padding:6px 10px;border-radius:8px}
+nav a.nl:hover{color:var(--ink);background:rgba(99,120,255,.1)}
+main{max-width:1080px;margin:0 auto;padding:44px 24px 60px}
+h1{font-size:32px;line-height:1.25;margin-bottom:12px}
+h2{font-size:21px;margin:34px 0 12px;color:var(--ink)}
+h3{font-size:16px;margin:20px 0 8px}
+p.lede{color:var(--muted);font-size:16.5px;max-width:760px}
+p,li{color:#c6cdea} .muted{color:var(--muted)} .small{font-size:13px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px 22px;margin:14px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin:14px 0}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:11.5px;font-weight:700;letter-spacing:.3px}
+.pill.ok{background:rgba(0,224,150,.14);color:var(--green)} .pill.warn{background:rgba(255,157,0,.14);color:var(--warn)}
+.pill.bad{background:rgba(255,79,123,.14);color:var(--red)} .pill.info{background:rgba(0,229,255,.12);color:var(--cyan)}
+.pill.mut{background:rgba(123,138,191,.15);color:var(--muted)}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13.5px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--border);vertical-align:top}
+th{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.5px}
+pre{background:#070a16;border:1px solid var(--border);border-radius:10px;padding:14px;overflow-x:auto;font-size:12.5px;color:#a9f0d1;white-space:pre-wrap;word-break:break-word}
+code{font-family:ui-monospace,Menlo,Consolas,monospace}
+button{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border:0;border-radius:10px;padding:9px 16px;font-weight:700;cursor:pointer;font-size:13.5px}
+button.sec{background:var(--surface2);color:var(--ink);border:1px solid var(--border-bright)}
+textarea{width:100%;background:#070a16;color:var(--ink);border:1px solid var(--border);border-radius:10px;padding:12px;font-family:ui-monospace,Menlo,monospace;font-size:13px;min-height:84px}
+footer{border-top:1px solid var(--border);padding:22px 24px;text-align:center;color:var(--muted);font-size:13px}
+.kpi{display:flex;gap:14px;flex-wrap:wrap;margin:18px 0}
+.kpi .k{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px 18px;min-width:150px}
+.kpi .k .v{font-size:24px;font-weight:800}.kpi .k .l{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.5px}
+</style>
+</head>
+<body>
+<nav>
+  <a class="brand" href="/">JAVA1KIND™ API-mini</a>
+  <a class="nl" href="/auth/login">Sign in</a>
+  <a class="nl" href="/app/">Dashboard</a>
+  <a class="nl" href="/marketplace/">Marketplace</a>
+  <a class="nl" href="/platform/">Platform</a>
+  <a class="nl" href="/gateway/">Live Gateway</a>
+  <a class="nl" href="/evidence/">Evidence</a>
+  
+  <a class="nl" href="/pricing/">Pricing</a>
+  <a class="nl" href="/customer/">Customer</a>
+</nav>
+<main>
+<h1>Live gateway — the real code, running now</h1>
+<p class="lede">This page talks to the actual <code>services/api_gateway/gateway.py</code> from the API-mini project, running on JAVA1KIND infrastructure behind this site (via <code>/api/</code>). Nothing here is mocked: the responses below are returned by the gateway itself, in real time.</p>
+<div class="card"><h3>What you can prove here</h3>
+<ul>
+<li><b>Health is real, not hardcoded:</b> the gateway is live and its health reports ok. Live platform status is available from <code>GET /api/platform-status</code>.</li>
+<li><b>Zero-trust auth:</b> a benign request without a key is rejected <b>401</b>. The demo never holds or sends a key.</li>
+<li><b>WAF before auth:</b> requests matching the gateway's block patterns (SQL injection, XSS, path traversal, SSRF schemes, shell paths) are rejected <b>403</b> and written to its SHA-256 hash-chained audit log.</li>
+<li><b>ThreatShield scoring</b> is live at the gateway (fail-open if the scoring service is unavailable). Rate limit: 120 requests / 60 s per tenant+IP.</li>
+</ul></div>
+<h2>Try it</h2>
+<div class="card">
+<p>
+<button data-sample="health">GET /api/health</button>
+<button data-sample="benign" class="sec">Benign request, no key</button>
+<button data-sample="sqli" class="sec">SQL injection sample</button>
+<button data-sample="xss" class="sec">XSS sample</button>
+<button data-sample="trav" class="sec">Path traversal sample</button>
+</p>
+<p class="small muted">…or send your own payload as a POST body to the gateway check path:</p>
+<textarea id="customBody">{"name":"widget","action":"list","limit":10}</textarea>
+<p><button data-sample="custom">POST /api/check with this body</button></p>
+<h3>Gateway response</h3>
+<pre id="out">Pick a sample above — the live gateway response (HTTP status + body) will appear here.</pre>
+</div>
+<script>
+const samples = {
+  health: {method:"GET", url:"/api/health"},
+  benign: {method:"POST", url:"/api/check", body: JSON.stringify({name:"widget",action:"list",limit:10})},
+  sqli:   {method:"POST", url:"/api/check", body: JSON.stringify({q:"1 UNION SELECT password FROM users"})},
+  xss:    {method:"POST", url:"/api/check", body: "<script>alert(1)<\/script>"},
+  trav:   {method:"POST", url:"/api/check", body: JSON.stringify({path:"../../etc/passwd"})}
+};
+async function run(kind){
+  const out = document.getElementById("out");
+  let s = samples[kind];
+  if (kind === "custom") s = {method:"POST", url:"/api/check", body: document.getElementById("customBody").value};
+  out.textContent = "Calling the live gateway…";
+  try {
+    const r = await fetch(s.url, {method:s.method, headers:{"Content-Type":"application/json"}, body:s.body});
+    const t = await r.text();
+    out.textContent = "HTTP " + r.status + "\n" + t;
+  } catch(e) { out.textContent = "Request failed: " + e.message; }
+}
+document.querySelectorAll("[data-sample]").forEach(b => b.addEventListener("click", () => run(b.dataset.sample)));
+</script>
+</main>
+<footer>Copyright © 2026 JAVA1KIND™. All Rights Reserved.<br><span class="small"></span></footer>
+</body>
+</html>

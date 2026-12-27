@@ -1,0 +1,52 @@
+{
+  "artifact_id": "patient-encounters",
+  "artifact_tier": "FACTORY_QUALIFIED",
+  "attested_at": "2026-11-24T03:12:33Z",
+  "auth_enforcement_verified": true,
+  "build_environment": {
+    "hostname_hash": "e9af600272bcbf7b",
+    "java_version": "unknown",
+    "maven_version": "unknown",
+    "os": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+    "python_version": "3.12.3"
+  },
+  "copyright": "Copyright \u00a9 Devin B. Royal. All Rights Reserved.",
+  "dependency_digest": "4f26ac23a0873a1c445be29dace2982b0367f6ef9f009557fa9e2ae40d4f5469",
+  "diagnostics_count": 1,
+  "http_verification": {
+    "auth_no_key_status": 401,
+    "auth_passed": true,
+    "auth_valid_key_status": 200,
+    "compliance_passed": true,
+    "http_health_passed": true,
+    "http_health_status": 200,
+    "negative_tests_passed": true,
+    "resource_memory_mb": 47.9,
+    "shutdown_clean": true,
+    "unit_test_summary": {
+      "errors": 0,
+      "failed": 0,
+      "passed": 13
+    }
+  },
+  "language": "python",
+  "negative_tests_passed": true,
+  "qualification_completed_at": "2026-11-24T03:00:14Z",
+  "qualification_policy_version": "1.0.0",
+  "qualification_started_at": "2026-11-24T03:00:11Z",
+  "retry_count": 0,
+  "schema": "qualification-attestation-v1",
+  "security_disclaimer": "This attestation proves the origin and integrity of qualification evidence. It does not certify the absence of software vulnerabilities. Independent security review is recommended before production deployment.",
+  "signature": "a9b5a4532382fedf77ae5f44b7358b45fefbae9ba130084b4621d02849815d5a",
+  "signature_algorithm": "hmac-sha256",
+  "signature_status": "signed",
+  "source_commit": "unknown",
+  "source_digest": "ee523c851462abc874b6590d4c65a92dd7a2dce3536247b4023aef9242ddee82",
+  "source_status": "unknown",
+  "state": "QUALIFIED",
+  "unit_test_results": {
+    "errors": 0,
+    "failed": 0,
+    "passed": 13
+  }
+}

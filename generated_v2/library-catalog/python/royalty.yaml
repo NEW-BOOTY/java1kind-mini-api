@@ -1,0 +1,7 @@
+# Copyright © Devin B. Royal. All Rights Reserved.
+# Copyright © 2026 Devin B. Royal. All Rights Reserved.
+api: library-catalog
+domain: education
+spec_hash: a1d30e5c0e6716a314069619525a06e02d616516a82db7b085a8d39aaa0939da
+generator: api-factory-v2/0.1.0
+royalty_model: platform-standard

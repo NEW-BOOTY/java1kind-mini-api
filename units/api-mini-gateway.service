@@ -1,0 +1,15 @@
+[Unit]
+Description=JAVA1KIND API-mini Zero-Trust Gateway (services/api_gateway) — public verdict demo
+After=network.target
+# Copyright © 2026 Devin B. Royal. All Rights Reserved.
+
+[Service]
+Type=simple
+WorkingDirectory=/home/hatch/workspace/api-mini-platform/api-mini/services/api_gateway
+EnvironmentFile=/home/hatch/workspace/api-mini-platform/gateway.env
+ExecStart=/usr/bin/python3 /home/hatch/workspace/api-mini-platform/api-mini/services/api_gateway/gateway.py
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,15 @@
+{
+  "domain": "media",
+  "generator": "api-factory-v2/0.1.0",
+  "name": "Media Transcoding API",
+  "persistence": "sqlite",
+  "resources": [
+    "media_assets",
+    "transcode_jobs"
+  ],
+  "rules": 1,
+  "slug": "media-transcoding",
+  "spec_hash": "ef55f892721e368302971604738a0e2a07b539979250dba8b49bf83e7c19202a",
+  "title": "Media Transcoding API",
+  "version": "1.0.0"
+}

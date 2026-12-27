@@ -1,0 +1,52 @@
+{
+  "artifact_id": "fleet-vehicles",
+  "artifact_tier": "FACTORY_QUALIFIED",
+  "attested_at": "2026-11-24T03:12:32Z",
+  "auth_enforcement_verified": true,
+  "build_environment": {
+    "hostname_hash": "e9af600272bcbf7b",
+    "java_version": "unknown",
+    "maven_version": "unknown",
+    "os": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+    "python_version": "3.12.3"
+  },
+  "copyright": "Copyright \u00a9 Devin B. Royal. All Rights Reserved.",
+  "dependency_digest": "4f26ac23a0873a1c445be29dace2982b0367f6ef9f009557fa9e2ae40d4f5469",
+  "diagnostics_count": 2,
+  "http_verification": {
+    "auth_no_key_status": 401,
+    "auth_passed": true,
+    "auth_valid_key_status": 200,
+    "compliance_passed": true,
+    "http_health_passed": true,
+    "http_health_status": 200,
+    "negative_tests_passed": true,
+    "resource_memory_mb": 47.8,
+    "shutdown_clean": true,
+    "unit_test_summary": {
+      "errors": 0,
+      "failed": 0,
+      "passed": 15
+    }
+  },
+  "language": "python",
+  "negative_tests_passed": true,
+  "qualification_completed_at": "2026-11-24T02:59:39Z",
+  "qualification_policy_version": "1.0.0",
+  "qualification_started_at": "2026-11-24T02:59:35Z",
+  "retry_count": 0,
+  "schema": "qualification-attestation-v1",
+  "security_disclaimer": "This attestation proves the origin and integrity of qualification evidence. It does not certify the absence of software vulnerabilities. Independent security review is recommended before production deployment.",
+  "signature": "6abbeff3cff254d5bae9f4aa37f55352f3b5f78034035eaec0d485329ba705ea",
+  "signature_algorithm": "hmac-sha256",
+  "signature_status": "signed",
+  "source_commit": "unknown",
+  "source_digest": "69a2aa3dd4687bac2a92f773a3a5ef784d1129ddc4cd29117eb55d5dc1b21220",
+  "source_status": "unknown",
+  "state": "QUALIFIED",
+  "unit_test_results": {
+    "errors": 0,
+    "failed": 0,
+    "passed": 15
+  }
+}

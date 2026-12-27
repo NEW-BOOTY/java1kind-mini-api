@@ -1,0 +1,36 @@
+{
+  "folder": "appointment-scheduling",
+  "source": "v2",
+  "language": "python",
+  "spec_hash": "41c6ae41401906e600e2d6768b76de2fa7fafee4723785556162a7474c33e655",
+  "tests_passed": "13 passed, 1 warning in 0.48s",
+  "qualification_state": "QUALIFIED",
+  "files": [
+    "attestation/20261124T031230Z-qual-appointment-scheduling.json",
+    "python/Dockerfile",
+    "python/LICENSE",
+    "python/Makefile",
+    "python/Makefile.orig",
+    "python/README.md",
+    "python/app/__init__.py",
+    "python/app/db.py",
+    "python/app/main.py",
+    "python/app/security.py",
+    "python/attestation.json",
+    "python/docker-compose.yml",
+    "python/openapi.metadata.json",
+    "python/requirements.txt",
+    "python/royalty.yaml",
+    "python/spec.json",
+    "python/tests/test_main.py",
+    "qualification.json",
+    "spec.json",
+    "test-results.json"
+  ],
+  "attestation": {
+    "file": "attestation/20261124T031230Z-qual-appointment-scheduling.json",
+    "sha256": "b4dd731e24cdb164dc9fc6f578cc4b4255df71659e5e1a5229809d3f4a076472",
+    "algorithm": "hmac-sha256",
+    "signature_status": "signed"
+  }
+}

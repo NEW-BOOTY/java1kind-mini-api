@@ -1,0 +1,18 @@
+{
+  "slug": "travel-reservations",
+  "domain": "travel",
+  "spec_hash": "502481adca1db98f1589d4946ba6e9c73e496fbae3b7f105954721ce5d61c92a",
+  "gen_secs": 0.002,
+  "pytest_exit": 0,
+  "pytest_summary": "15 passed, 1 warning in 0.42s",
+  "test_secs": 0.86,
+  "smoke": {
+    "create": "PASS",
+    "read": "PASS",
+    "violation": "PASS (missing name -> 422); auth-401 PASS",
+    "persistence": "PASS"
+  },
+  "smoke_ok": true,
+  "smoke_secs": 1.49,
+  "counted": true
+}

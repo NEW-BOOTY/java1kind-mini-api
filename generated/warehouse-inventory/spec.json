@@ -1,0 +1,64 @@
+{
+  "description": "Warehouses and their stock items with quantities and reorder levels.",
+  "domain": "inventory",
+  "name": "Warehouse Inventory API",
+  "resources": [
+    {
+      "fields": [
+        {
+          "name": "code",
+          "required": true,
+          "type": "string",
+          "unique": true
+        },
+        {
+          "name": "name",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "min": 1,
+          "name": "capacity",
+          "required": true,
+          "type": "integer"
+        }
+      ],
+      "name": "warehouse",
+      "plural": "warehouses"
+    },
+    {
+      "fields": [
+        {
+          "name": "warehouse_id",
+          "references": {
+            "resource": "warehouses"
+          },
+          "required": true,
+          "type": "integer"
+        },
+        {
+          "name": "sku",
+          "required": true,
+          "type": "string",
+          "unique": true
+        },
+        {
+          "default": 0,
+          "min": 0,
+          "name": "quantity",
+          "type": "integer"
+        },
+        {
+          "default": 0,
+          "min": 0,
+          "name": "reorder_level",
+          "type": "integer"
+        }
+      ],
+      "name": "stock_item",
+      "plural": "stock_items"
+    }
+  ],
+  "slug": "warehouse-inventory",
+  "version": "1.0.0"
+}

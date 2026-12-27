@@ -1,0 +1,234 @@
+{
+  "schema": "qualification-record-v1",
+  "copyright": "Copyright \u00a9 Devin B. Royal. All Rights Reserved.",
+  "slug": "carbon-ledger",
+  "api_dir": "/home/hatch/workspace/api-mini-platform/api-mini/generated_v2/carbon-ledger/python",
+  "language": "python",
+  "state": "QUALIFIED",
+  "retry_count": 0,
+  "failure_class": null,
+  "created_at": "2026-11-24T02:45:41Z",
+  "updated_at": "2026-11-24T03:12:31Z",
+  "transitions": [
+    {
+      "from": "GENERATED",
+      "to": "BUILDING",
+      "at": "2026-11-24T02:45:42Z",
+      "note": "qualification started"
+    },
+    {
+      "from": "BUILDING",
+      "to": "TESTING",
+      "at": "2026-11-24T02:45:43Z",
+      "note": "unit tests"
+    },
+    {
+      "from": "TESTING",
+      "to": "RUNNING",
+      "at": "2026-11-24T02:45:44Z",
+      "note": "starting application"
+    },
+    {
+      "from": "RUNNING",
+      "to": "VERIFYING",
+      "at": "2026-11-24T02:45:45Z",
+      "note": "HTTP verification"
+    },
+    {
+      "from": "VERIFYING",
+      "to": "QUARANTINED",
+      "at": "2026-11-24T02:45:45Z",
+      "note": "hard failure: authentication enforcement failed"
+    },
+    {
+      "from": "BUILDING",
+      "to": "BUILDING",
+      "at": "2026-11-24T02:55:46Z",
+      "note": "owner-requested requalification via CLI"
+    },
+    {
+      "from": "BUILDING",
+      "to": "QUARANTINED",
+      "at": "2026-11-24T02:56:01Z",
+      "note": "hard failure: dependency resolution failed: mple/fastapi/\nWARNING: Retrying (Retry(total=0, connect=None, read=None, redirect=None, status=None)) after connection broken by 'SSLError(SSLError(1, '[SSL: WRONG_VERSIO"
+    },
+    {
+      "from": "BUILDING",
+      "to": "BUILDING",
+      "at": "2026-11-24T02:59:04Z",
+      "note": "owner-requested requalification via CLI"
+    },
+    {
+      "from": "BUILDING",
+      "to": "TESTING",
+      "at": "2026-11-24T02:59:06Z",
+      "note": "unit tests"
+    },
+    {
+      "from": "TESTING",
+      "to": "RUNNING",
+      "at": "2026-11-24T02:59:07Z",
+      "note": "starting application"
+    },
+    {
+      "from": "RUNNING",
+      "to": "VERIFYING",
+      "at": "2026-11-24T02:59:08Z",
+      "note": "HTTP verification"
+    },
+    {
+      "from": "VERIFYING",
+      "to": "QUALIFIED",
+      "at": "2026-11-24T02:59:09Z",
+      "note": "all 12 steps passed"
+    }
+  ],
+  "diagnostics": [
+    {
+      "level": "ERROR",
+      "message": "authentication enforcement failed",
+      "at": "2026-11-24T02:45:45Z"
+    },
+    {
+      "level": "ERROR",
+      "message": "dependency resolution failed: mple/fastapi/\nWARNING: Retrying (Retry(total=0, connect=None, read=None, redirect=None, status=None)) after connection broken by 'SSLError(SSLError(1, '[SSL: WRONG_VERSION_NUMBER] wrong version number (_ssl.c:1000)'))': /simple/fastapi/\nERROR: Could not find a version that satisfies the requirement fastapi==0.115.12 (from versions: none)\nERROR: No matching distribution found for fastapi==0.115.12\n",
+      "at": "2026-11-24T02:56:01Z"
+    }
+  ],
+  "evidence": {
+    "step_01_03": "passed",
+    "step_04": "passed",
+    "step_06": "ready",
+    "qualification_started_at": "2026-11-24T02:59:04Z",
+    "policy_version": "1.0.0",
+    "step_01_artifact_validation": {
+      "step": "artifact_validation",
+      "missing_files": [],
+      "metadata_valid": true,
+      "metadata_error": "",
+      "source_digest": "6430d598303261c087262265450d270b67ab48077029e6e0b366df91824a6a85",
+      "passed": true
+    },
+    "step_02_dependency_resolution": {
+      "step": "dependency_resolution",
+      "passed": true,
+      "mode": "system-packages-in-process",
+      "versions": {
+        "fastapi": "0.115.12",
+        "uvicorn": "0.54.0",
+        "pytest": "9.2.0",
+        "pydantic": "2.14.4",
+        "httpx": "0.28.1"
+      }
+    },
+    "step_03_source_compilation": {
+      "step": "source_compilation",
+      "passed": true,
+      "returncode": 0,
+      "stdout": "tests/test_main.py::test_health_public\ntests/test_main.py::test_auth_required\ntests/test_main.py::test_emission_sources_create_get_list\ntests/test_main.py::test_emission_sources_persistence_across_clients\ntests/test_main.py::test_emission_sources_missing_required_name\ntests/test_main.py::test_emission_sources_unique_name\ntests/test_main.py::test_emission_sources_enum_category\ntests/test_main.py::test_emission_sources_delete_restricted\ntests/test_main.py::test_emission_records_create_get_list\ntests/test_main.py::test_emission_records_persistence_across_clients\ntests/test_main.py::test_emission_records_missing_required_source_id\ntests/test_main.py::test_emission_records_fk_source_id\ntests/test_main.py::test_emission_records_min_co2_kg\ntests/test_main.py::test_emission_records_delete_flow\n\n=============================== warnings summary ===============================\n../../../../runner-venv/lib/python3.12/site-packages/starlette/testclient.py:37\n  /home/hatch/workspace/api-mini-platform/runner-venv/lib/python3.12/site-packages/starlette/testclient.py:37: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.\n    _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n14 tests collected in 0.36s\n",
+      "stderr": ""
+    },
+    "step_04_unit_tests": {
+      "step": "unit_tests",
+      "passed": true,
+      "returncode": 0,
+      "test_summary": {
+        "passed": 14,
+        "failed": 0,
+        "errors": 0
+      },
+      "stdout": "============================= test session starts ==============================\ncollecting ... collected 14 items\n\ntests/test_main.py::test_health_public PASSED                            [  7%]\ntests/test_main.py::test_auth_required PASSED                            [ 14%]\ntests/test_main.py::test_emission_sources_create_get_list PASSED         [ 21%]\ntests/test_main.py::test_emission_sources_persistence_across_clients PASSED [ 28%]\ntests/test_main.py::test_emission_sources_missing_required_name PASSED   [ 35%]\ntests/test_main.py::test_emission_sources_unique_name PASSED             [ 42%]\ntests/test_main.py::test_emission_sources_enum_category PASSED           [ 50%]\ntests/test_main.py::test_emission_sources_delete_restricted PASSED       [ 57%]\ntests/test_main.py::test_emission_records_create_get_list PASSED         [ 64%]\ntests/test_main.py::test_emission_records_persistence_across_clients PASSED [ 71%]\ntests/test_main.py::test_emission_records_missing_required_source_id PASSED [ 78%]\ntests/test_main.py::test_emission_records_fk_source_id PASSED            [ 85%]\ntests/test_main.py::test_emission_records_min_co2_kg PASSED              [ 92%]\ntests/test_main.py::test_emission_records_delete_flow PASSED             [100%]\n\n=============================== warnings summary ===============================\n../../../../runner-venv/lib/python3.12/site-packages/starlette/testclient.py:37\n  /home/hatch/workspace/api-mini-platform/runner-venv/lib/python3.12/site-packages/starlette/testclient.py:37: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.\n    _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n======================== 14 passed, 1 warning in 0.44s =========================\n",
+      "stderr": ""
+    },
+    "step_05_startup": {
+      "passed": true
+    },
+    "step_06_readiness": {
+      "step": "readiness",
+      "passed": true,
+      "url": "http://127.0.0.1:35861/health",
+      "timeout": 60
+    },
+    "step_07_http_health": {
+      "step": "http_health",
+      "status_code": 200,
+      "body": {
+        "status": "ok",
+        "service": "Carbon Ledger API",
+        "spec_hash": "34dfce2c5af4ad0c8a6f3e7d1971d449a1c497e46aed2a72b48f2a7e7aaed8a9"
+      },
+      "passed": true,
+      "expected_status": 200
+    },
+    "step_08_compliance_validation": {
+      "step": "openapi_validation",
+      "status_code": 200,
+      "body": {
+        "service": "Carbon Ledger API",
+        "spec_hash": "34dfce2c5af4ad0c8a6f3e7d1971d449a1c497e46aed2a72b48f2a7e7aaed8a9",
+        "domain": "sustainability",
+        "resources": [
+          "emission_sources",
+          "emission_records"
+        ],
+        "persistence": "sqlite",
+        "generator": "api-factory-v2/0.1.0",
+        "tenant_aware": false,
+        "metering_enabled": true,
+        "attestation": "attestation.json (unsigned - attestation signing inactive)"
+      },
+      "required_fields": [
+        "service",
+        "tenant_aware",
+        "metering_enabled",
+        "attestation"
+      ],
+      "missing_fields": [],
+      "passed": true
+    },
+    "step_09_auth": {
+      "step": "auth_verification",
+      "probe_route_source": "spec",
+      "items_url": "http://127.0.0.1:35861/api/v1/emission_sources",
+      "no_key_status": 401,
+      "wrong_key_status": 401,
+      "valid_key_status": 200,
+      "no_key_rejected": true,
+      "wrong_key_rejected": true,
+      "valid_key_accepted": true,
+      "passed": true
+    },
+    "step_10_negative_security": {
+      "step": "negative_security_tests",
+      "probe_route_source": "spec",
+      "oversized_input_status": 422,
+      "invalid_enum_status": 422,
+      "empty_name_status": 422,
+      "bad_tenant_status": 200,
+      "oversized_rejected": true,
+      "invalid_enum_rejected": true,
+      "empty_name_rejected": true,
+      "bad_tenant_rejected": false,
+      "passed": true
+    },
+    "step_11_resources": {
+      "step": "resource_verification",
+      "pid": 24741,
+      "memory_mb": 48.0,
+      "cpu_pct": 0.0,
+      "within_bounds": true,
+      "passed": true
+    },
+    "step_12_shutdown": {
+      "step": "graceful_shutdown",
+      "exit_code": -15,
+      "port_free": true,
+      "process_output_tail": "",
+      "passed": true
+    },
+    "qualification_completed_at": "2026-11-24T02:59:09Z"
+  },
+  "attestation_path": "/home/hatch/workspace/api-mini-platform/api-mini/.factory_state/attestations/20261124T031231Z-qual-carbon-ledger.json",
+  "inventory_path": null,
+  "published": false
+}

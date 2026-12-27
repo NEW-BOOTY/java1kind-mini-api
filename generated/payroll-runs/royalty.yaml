@@ -1,0 +1,6 @@
+# Copyright © 2026 Devin B. Royal. All Rights Reserved.
+api: payroll-runs
+domain: hr
+spec_hash: 8c6c1f49a011f37819f96a802fd25aa4a0819b35190920e38547c284bd4dfd95
+generator: api-factory-v2/0.1.0
+royalty_model: platform-standard

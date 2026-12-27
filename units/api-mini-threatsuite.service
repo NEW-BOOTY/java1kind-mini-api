@@ -1,0 +1,16 @@
+[Unit]
+Description=JAVA1KIND API-mini ThreatShield Scoring Service (API-minios/threatsuite) — :8900
+After=network.target
+# Copyright © 2026 Devin B. Royal. All Rights Reserved.
+
+[Service]
+Type=simple
+WorkingDirectory=/home/hatch/workspace/api-mini-platform/threatsuite
+EnvironmentFile=/home/hatch/workspace/api-mini-platform/threatsuite.env
+ExecStart=/home/hatch/workspace/api-mini-platform/threatsuite/.venv/bin/python /home/hatch/workspace/api-mini-platform/threatsuite/app.py
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
+# Copyright © 2026 Devin B. Royal. All Rights Reserved.
